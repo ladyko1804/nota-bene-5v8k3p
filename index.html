@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<!-- версия v60 -->
+<!-- версия v61 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1170,8 +1170,8 @@ main#tabSets{top:0;z-index:24;background:#fff}
     });
     host.innerHTML=html;
   }
-  function msOpen(){msRender();document.getElementById('tabMode').hidden=false;['tabAdd','tabStudy','tabSets','tabResult','tabSettings'].forEach(function(id){document.getElementById(id).hidden=true});document.querySelector('header').style.display='none'}
-  function msClose(){document.getElementById('tabMode').hidden=true;setTab('study')}
+  function msOpen(){store.msFrom=(store.tab||'study');msRender();document.getElementById('tabMode').hidden=false;['tabAdd','tabStudy','tabSets','tabResult','tabSettings'].forEach(function(id){document.getElementById(id).hidden=true});document.querySelector('header').style.display='none'}
+  function msClose(){document.getElementById('tabMode').hidden=true;setTab(store.msFrom||'study')}
   document.getElementById('msBody').addEventListener('click',function(e){
     var t=e.target.closest?e.target.closest('[data-sh],[data-sw],[data-chk],[data-radio]'):null;
     if(!t)return;
