@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<!-- версия v67 -->
+<!-- версия v68 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -462,6 +462,24 @@ main#tabSets{top:0;z-index:24;background:#fff}
 .st3-row .side{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .st3-row .cap svg{width:34px;height:30px}
 .st3-row .bar{width:4px;height:30px;border-radius:2px;background:#c9d3d7}
+
+/* ---- Создать сет ---- */
+.cs-sheet{position:absolute;left:10px;right:10px;top:24px;bottom:96px;background:#fff;border:1.6px solid #c39a52;border-radius:26px;display:flex;flex-direction:column;overflow:hidden;z-index:53}
+.cs-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid #e8dcc0}
+.cs-title{font-size:26px;font-weight:400;color:#22343e}
+.cs-x{width:40px;height:40px;color:#c39a52;background:none;border:0;padding:0}
+.cs-x svg{width:40px;height:40px}
+.cs-body{flex:1;overflow:auto;padding:0 0 14px}
+.cs-in{display:block;width:100%;border:0;border-bottom:1px solid #e8dcc0;font:inherit;font-size:21px;color:#22343e;padding:18px 20px;outline:none;box-sizing:border-box}
+.cs-in::placeholder{color:#9aa8ae}
+.cs-chk{display:flex;align-items:flex-start;gap:12px;padding:16px 20px;font-size:17px;color:#22343e;line-height:1.3}
+.cs-chk input{position:absolute;opacity:0;width:0;height:0}
+.cs-box{flex:0 0 auto;width:22px;height:22px;border:1.6px solid #c39a52;border-radius:3px;margin-top:2px;position:relative}
+.cs-chk input:checked + .cs-box::after{content:"";position:absolute;left:4px;top:1px;width:12px;height:18px;border:solid #2d5262;border-width:0 3px 3px 0;transform:rotate(40deg)}
+#csetXlsRow{padding:0 20px 14px}
+#csetFile{font-size:16px;max-width:100%}
+.cs-hint{font-size:14px;color:#6c7d85;margin-top:8px;line-height:1.3}
+.cs-save{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 20px 0;width:calc(100% - 40px);height:58px;border:0;border-radius:29px;background:#2d5262;color:#fff;font:inherit;font-size:21px}
 
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
@@ -925,6 +943,24 @@ main#tabSets{top:0;z-index:24;background:#fff}
   </button>
 </nav>
 
+<div class="ovl" id="csetOverlay" hidden>
+  <div class="backdrop" id="csetBack"></div>
+  <section class="cs-sheet" role="dialog" aria-label="Создать сет">
+    <div class="cs-head"><span class="cs-title">Создать сет</span>
+      <button class="cs-x" id="csetClose" aria-label="Закрыть"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="16" cy="16" r="13"/><path d="M11 11l10 10M21 11L11 21"/></svg></button></div>
+    <div class="cs-body">
+      <input id="csetName" class="cs-in" placeholder="Название сета" autocomplete="off">
+      <input id="csetDesc" class="cs-in" placeholder="Краткое описание (по желанию)" autocomplete="off">
+      <label class="cs-chk"><input type="checkbox" id="csetDef"><span class="cs-box"></span><span>Использовать этот сет, как "сет по умолчанию" для новых карточек</span></label>
+      <label class="cs-chk"><input type="checkbox" id="csetXlsChk"><span class="cs-box"></span><span>Загрузить карточки из EXCEL файла</span></label>
+      <div id="csetXlsRow" hidden>
+        <input type="file" id="csetFile" accept=".xlsx,.xls,.csv,.txt,text/csv" >
+        <div class="cs-hint" id="csetHint">Файл: две колонки — изучаемое (английский) и базовое (русский). Подойдёт .xlsx из Excel и Google Таблиц или .csv</div>
+      </div>
+      <button class="cs-save" id="csetSave"><span>✓</span> Сохранить</button>
+    </div>
+  </section>
+</div>
 <div class="ovl" id="altOverlay" hidden>
   <div class="backdrop" id="altBack"></div>
   <section class="nsheet" role="dialog" aria-label="Другие переводы">
@@ -1215,18 +1251,21 @@ main#tabSets{top:0;z-index:24;background:#fff}
   function wrCards(){
     var cur=store.curSet||'user';
     var sc=[];
+    var cset=customSet(cur);
+    if(cset){(cset.cards||[]).forEach(function(c,i){sc.push({q:c.ru||'',a:c.en||'',sid:cur,idx:i})});return sc}
     if(cur==='todo_make'||cur==='all'){(SET_TODO.cards||[]).forEach(function(c,i){sc.push({q:c.ru||'',a:c.en||'',sid:'todo_make',idx:i})})}
     if(cur==='user'||cur==='all'){(store.set||[]).forEach(function(c){var q=(c.ru||'').trim(),a=(c.tr||'').trim();if(q&&a)sc.push({q:q,a:a,sid:'user',idx:sc.length})})}
     return sc;
   }
   function setStatus(item,v){
     if(!item)return;
-    if(item.sid==='todo_make'){var st=acStatuses('todo_make');st[item.idx]=v}
+    if(item.sid&&item.sid!=='user'){var st=acStatuses(item.sid);st[item.idx]=v}
     else{store.cst=store.cst||{};store.cst[item.idx]=v}
     save();
   }
   function wrSetName(){
     var cur=store.curSet||'user';
+    var cset2=customSet(cur);if(cset2)return cset2.t;
     if(cur==='todo_make')return 'Глаголы TO DO и TO MAKE';
     if(cur==='all')return 'Все карточки';
     return 'Мои слова';
@@ -1615,8 +1654,15 @@ main#tabSets{top:0;z-index:24;background:#fff}
   /* ---- Все карточки (сет) ---- */
   var AC={items:[],title:'Все карточки',setId:'all',filter:0};
   function acStatuses(id){store.stt=store.stt||{};store.stt[id]=store.stt[id]||{};return store.stt[id]}
+  function customSet(id){var a=(store.sets||[]).filter(function(x){return x.id===id});return a.length?a[0]:null}
   function acItemsFor(setId){
     var items=[];
+    var cs0=customSet(setId);
+    if(cs0){
+      var st0=acStatuses(setId);
+      (cs0.cards||[]).forEach(function(c,i){items.push({en:c.en,ru:c.ru,st:st0[i]||0,sid:setId,i:i})});
+      return items;
+    }
     if(setId==='todo_make'||setId==='all'){
       var stt=acStatuses('todo_make');
       (SET_TODO.cards||[]).forEach(function(c,i){items.push({en:c.en,ru:c.ru,st:stt[i]||0,sid:'todo_make',i:i})});
@@ -1677,6 +1723,10 @@ main#tabSets{top:0;z-index:24;background:#fff}
     if(rep)list.push({t:'Повторить',n:rep,w:0,p:rep,d:'Карточки из всех сетов. Пользуйтесь поиском!',c:'#c9a227',id:'all',f:2});
     var sc=SET_TODO.cards||[];var sw=sc.filter(function(c){return (c.ru||'').indexOf(' ')<0}).length;
     list.push({t:SET_TODO.t,n:sc.length,w:sw,p:sc.length-sw,d:SET_TODO.d||'',c:'#c9a227',id:'todo_make'});
+    (store.sets||[]).forEach(function(cs2){
+      var cc=cs2.cards||[];var cw=cc.filter(function(c){return (c.ru||'').indexOf(' ')<0}).length;
+      list.push({t:cs2.t,n:cc.length,w:cw,p:cc.length-cw,d:cs2.d||'',c:'#c9a227',id:cs2.id});
+    });
     var uc=userCards();var uw=uc.filter(function(c){return c.q.indexOf(' ')<0}).length;
     list.push({t:'Мои слова',n:uc.length,w:uw,p:uc.length-uw,d:'Ваш первый сет для созданных карточек',c:'#c9a227',id:'user'});
     list.forEach(function(o){if(o.id&&o.n===0)o.c='#22343e'});
@@ -1685,6 +1735,137 @@ main#tabSets{top:0;z-index:24;background:#fff}
     var rows=document.getElementById('st3List').querySelectorAll('.st3-row');
     rows.forEach(function(r,i){if(flt[i]&&flt[i].id)r.addEventListener('click',function(){acOpen(flt[i].id,flt[i].f||0)})});
   }
+
+  /* ---- Создать сет + чтение xlsx/csv ---- */
+  function inflateRaw(u8){
+    if(typeof DecompressionStream==='undefined')return Promise.reject(new Error('браузер не умеет распаковку'));
+    var ds=new DecompressionStream('deflate-raw');
+    var b=new Blob([u8]).stream().pipeThrough(ds);
+    return new Response(b).arrayBuffer().then(function(ab){return new Uint8Array(ab)});
+  }
+  function zipEntries(u8){
+    var dv=new DataView(u8.buffer);
+    var eocd=-1;
+    for(var i=u8.length-22;i>=Math.max(0,u8.length-66000);i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break}}
+    if(eocd<0)throw new Error('не похоже на xlsx');
+    var n=dv.getUint16(eocd+10,true), off=dv.getUint32(eocd+16,true);
+    var ents={}, p=off;
+    for(var k=0;k<n;k++){
+      if(dv.getUint32(p,true)!==0x02014b50)break;
+      var method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true), nlen=dv.getUint16(p+28,true), elen=dv.getUint16(p+30,true), clen=dv.getUint16(p+32,true), lho=dv.getUint32(p+42,true);
+      var name='';for(var j=0;j<nlen;j++)name+=String.fromCharCode(u8[p+46+j]);
+      var lname=dv.getUint16(lho+26,true), lext=dv.getUint16(lho+28,true);
+      ents[name]={method:method,start:lho+30+lname+lext,size:csize};
+      p+=46+nlen+elen+clen;
+    }
+    return ents;
+  }
+  function zipGet(u8,ents,name){
+    var e=ents[name];if(!e)return Promise.resolve(null);
+    var data=u8.subarray(e.start,e.start+e.size);
+    if(e.method===0)return Promise.resolve(data);
+    return inflateRaw(data);
+  }
+  function parseXlsxRows(u8){
+    var ents=zipEntries(u8), dec=new TextDecoder('utf-8');
+    function unesc(v){return String(v).replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,function(_,d){return String.fromCharCode(+d)})}
+    return zipGet(u8,ents,'xl/sharedStrings.xml').then(function(ss){
+      var shared=[];
+      if(ss){var x=dec.decode(ss);var re=/<si>([\s\S]*?)<\/si>/g,m;while((m=re.exec(x))){var t='';var re2=/<t[^>]*>([\s\S]*?)<\/t>/g,m2;while((m2=re2.exec(m[1])))t+=unesc(m2[1]);shared.push(t)}}
+      return zipGet(u8,ents,'xl/worksheets/sheet1.xml').then(function(sh){
+        if(!sh)throw new Error('нет листа');
+        var x=dec.decode(sh), out=[];
+        var re=/<row[^>]*>([\s\S]*?)<\/row>/g,m;
+        while((m=re.exec(x))){
+          var cells={},maxc=-1;
+          var cre=/<c[^>]*r="([A-Z]+)\d+"([^>]*)>([\s\S]*?)<\/c>/g,cm;
+          while((cm=cre.exec(m[1]))){
+            var col=colNum(cm[1]),val='';
+            var vm=/<v>([\s\S]*?)<\/v>/.exec(cm[3]);
+            if(vm){val=vm[1];if(/t="s"/.test(cm[2]))val=shared[+val]||''}
+            else{var im=/<is>[\s\S]*?<t[^>]*>([\s\S]*?)<\/t>/.exec(cm[3]);if(im)val=unesc(im[1])}
+            val=unesc(val).trim();
+            if(val){cells[col]=val;if(col>maxc)maxc=col}
+          }
+          if(maxc>=0){var arr=[];for(var i2=0;i2<=maxc;i2++)arr.push(cells[i2]||'');out.push(arr)}
+        }
+        return out;
+      });
+    });
+  }
+  function colNum(let){var n=0;for(var i=0;i<let.length;i++)n=n*26+(let.charCodeAt(i)-64);return n-1}
+  function colToLet(n){var s='';n++;while(n>0){var r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
+  function parseCsv(text){
+    var sep=';';
+    if(text.indexOf('\t')>=0&&text.indexOf('\t')>text.indexOf(';'))sep='\t';
+    else if(text.indexOf(',')>=0&&text.indexOf(';')<0)sep=',';
+    var rows=[],cur=[],val='',q=false;
+    for(var i=0;i<text.length;i++){
+      var c=text[i];
+      if(q){if(c==='"'){if(text[i+1]==='"'){val+='"';i++}else q=false}else val+=c}
+      else if(c==='"')q=true;
+      else if(c===sep){cur.push(val);val=''}
+      else if(c==='\n'){cur.push(val);rows.push(cur);cur=[];val=''}
+      else if(c!=='\r')val+=c;
+    }
+    if(val||cur.length){cur.push(val);rows.push(cur)}
+    return rows;
+  }
+  function rowsToCards(rows){
+    var out=[];
+    rows.forEach(function(r){
+      var a=(r[0]||'').trim(),b=(r[1]||'').trim();
+      if(!a&&!b)return;
+      if(!b){var parts=a.split(/\s*[;—]\s*/);if(parts.length>=2){a=parts[0];b=parts.slice(1).join(' — ')}}
+      if(!a||!b)return;
+      if(/[а-яё]/i.test(a)&&/[a-z]/i.test(b)){var t=a;a=b;b=t}
+      out.push({en:a,ru:b});
+    });
+    return out;
+  }
+  function openCreateSet(){
+    document.getElementById('csetName').value='';
+    document.getElementById('csetDesc').value='';
+    document.getElementById('csetDef').checked=false;
+    document.getElementById('csetXlsChk').checked=false;
+    document.getElementById('csetXlsRow').hidden=true;
+    document.getElementById('csetFile').value='';
+    document.getElementById('csetOverlay').hidden=false;
+  }
+  (function(){
+    var ov=document.getElementById('csetOverlay');
+    document.getElementById('st3Create').addEventListener('click',openCreateSet);
+    ['csetClose','csetBack'].forEach(function(id){document.getElementById(id).addEventListener('click',function(){ov.hidden=true})});
+    document.getElementById('csetXlsChk').addEventListener('change',function(){document.getElementById('csetXlsRow').hidden=!this.checked});
+    document.getElementById('csetSave').addEventListener('click',function(){
+      var name=document.getElementById('csetName').value.trim();
+      if(!name){toast('Напиши название сета');return}
+      var desc=document.getElementById('csetDesc').value.trim();
+      var file=document.getElementById('csetFile').files[0];
+      var finish=function(cards){
+        store.sets=store.sets||[];
+        var id='s'+Date.now();
+        store.sets.push({id:id,t:name,d:desc,cards:cards});
+        if(document.getElementById('csetDef').checked)store.defSet=id;
+        save();ov.hidden=true;
+        toast('Сет создан: '+name+(cards.length?', карточек '+cards.length:''));
+        st3Render();
+      };
+      if(file){
+        var rd=new FileReader();
+        rd.onload=function(){
+          try{
+            var buf=new Uint8Array(rd.result);
+            var isZip=buf[0]===0x50&&buf[1]===0x4b;
+            if(isZip){parseXlsxRows(buf).then(function(rows){finish(rowsToCards(rows))}).catch(function(e){toast('Не прочитал файл: '+e.message)});}
+            else{var txt=new TextDecoder('utf-8').decode(buf);finish(rowsToCards(parseCsv(txt)))}
+          }catch(e){toast('Не прочитал файл: '+e.message)}
+        };
+        rd.readAsArrayBuffer(file);
+      } else finish([]);
+    });
+  })();
+
   function setTab(name){
     for(var k in tabs){document.getElementById(tabs[k]).hidden=(k!==name)}
     var pfx=document.getElementById('tabProfiles'); if(pfx)pfx.hidden=true;
