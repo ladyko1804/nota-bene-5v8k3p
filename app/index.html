@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<!-- версия v59 -->
+<!-- версия v60 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -1808,6 +1808,9 @@ main#tabSets{top:0;z-index:24;background:#fff}
     var w=window.innerWidth, h=window.innerHeight;
     lastW=w; lastH=h;
     var ins=safeInsets();
+    var stand=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+    if(stand&&ins.b<10)ins.b=48;
+    if(stand&&ins.t<6)ins.t=24;
     var availH=Math.max(200,h-ins.t-ins.b);
     var sc=Math.min(w/390, availH/804);
     stage.style.transform='scale('+sc+')';
