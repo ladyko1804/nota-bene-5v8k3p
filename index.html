@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v15 -->
+<!-- версия v20 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -100,6 +100,24 @@ nav button.on svg{color:#3b4d53}
 
 /* ---- заглушки других вкладок ---- */
 .stub{display:flex;align-items:center;justify-content:center;min-height:55vh;padding:30px;text-align:center;color:#93a1a8;font-size:17px;font-weight:300}
+
+
+/* ---- лист «Заметка» ---- */
+#noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
+#noteOverlay .backdrop{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.6)}
+.nsheet{position:absolute;left:19.3px;width:350.9px;top:10px;bottom:0;background:#fff;border:1.8px solid #c39a52;border-radius:30px 30px 0 0;display:flex;flex-direction:column;overflow:hidden;box-shadow:inset 0 0 0 1px #e6d3a8}
+.nsheet .nhead{position:relative;flex:0 0 114.9px;border-bottom:1px solid #d2d0cc}
+.nsheet .nhead .ntitle{position:absolute;left:16px;top:54.2px;font-size:23.4px;font-weight:300;line-height:1;color:#16222a}
+.nsheet .nhead .nclose{position:absolute;right:26.5px;top:49.55px;width:31.5px;height:31.5px;color:#c39c4f}
+.nsheet .nhead .nclose svg{width:31.5px;height:31.5px}
+.nbody{position:relative;flex:1 1 auto}
+.nbody textarea{position:absolute;left:0;top:0;width:100%;height:100%;border:0;outline:0;resize:none;background:transparent;padding:21.4px 20px 0 16.7px;font-family:inherit;font-weight:300;font-size:21px;line-height:25.7px;color:#26343c}
+.nbody .nph{position:absolute;left:16.7px;top:21.4px;right:20px;pointer-events:none;font-weight:300;font-size:21px;line-height:25.7px;color:#8b9089}
+.nbody .nph p{margin:0}
+.nbody .nph p+p{margin-top:25.5px}
+.nfoot{flex:0 0 auto;border-top:1px solid #d2d0cc;padding:15.4px 8.4px 18.6px}
+.nsave{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:50.1px;border-radius:25.1px;background:#2d5262;color:#fff;font-size:18px;font-weight:400;line-height:1}
+.nsave svg{width:18.5px;height:14px}
 
 /* ---- тост ---- */
 #toast{position:absolute;left:50%;bottom:110px;transform:translate(-50%,10px);background:#2d5262;color:#fff;padding:11px 18px;border-radius:22px;font-size:15px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60;max-width:86%;text-align:center}
@@ -249,6 +267,31 @@ nav button.on svg{color:#3b4d53}
   </button>
 </nav>
 
+<div id="noteOverlay" hidden>
+  <div class="backdrop" id="noteBack"></div>
+  <section class="nsheet" role="dialog" aria-label="Заметка">
+    <div class="nhead">
+      <span class="ntitle">Заметка</span>
+      <button class="nclose" id="noteClose" aria-label="Закрыть">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round">
+          <path d="M5.09 22.30 A12.6 12.6 0 1 1 14.25 28.48" stroke-width="2.5"/>
+          <path d="M9.8 9.9 L22.3 22.9 M22.9 9.3 L7.1 25.7" stroke-width="3.4"/>
+        </svg>
+      </button>
+    </div>
+    <div class="nbody">
+      <textarea id="noteText" autocomplete="off" spellcheck="false"></textarea>
+      <div class="nph" id="notePh"><p>👉 Добавляйте в заметку к карточке примеры, транскрипцию, подсказки по произношению или ассоциации.</p><p>👉 Всё, что поможет запомнить слово быстрее!</p></div>
+    </div>
+    <div class="nfoot">
+      <button class="nsave" id="noteSave">
+        <svg viewBox="0 0 19 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1.6 7.2 6.9 12.3 17.4 1.7"/></svg>
+        Сохранить
+      </button>
+    </div>
+  </section>
+</div>
+
 <div id="toast"></div>
 </div>
 
@@ -332,7 +375,21 @@ nav button.on svg{color:#3b4d53}
   document.getElementById('dotsSrc').addEventListener('click',function(){toast('Меню: вставить из буфера, очистить, озвучить')});
   document.getElementById('dotsDst').addEventListener('click',function(){toast('Меню: вставить из буфера, очистить, озвучить')});
   document.getElementById('otherBtn').addEventListener('click',function(){toast('Другие переводы — на следующем шаге')});
-  document.getElementById('infoBtn').addEventListener('click',function(){toast('В карточках сохраняются твои слова и фразы')});
+  var noteOv=document.getElementById('noteOverlay'), noteTa=document.getElementById('noteText'), notePh=document.getElementById('notePh');
+  function noteSync(){notePh.hidden=noteTa.value.length>0}
+  function openNote(){
+    noteTa.value=store.note||'';
+    noteSync();
+    noteOv.hidden=false;
+    setTab('add');
+    setTimeout(function(){try{noteTa.focus()}catch(e){}},50);
+  }
+  function closeNote(){ store.note=noteTa.value; save(); noteTa.blur(); noteOv.hidden=true; }
+  document.getElementById('infoBtn').addEventListener('click',openNote);
+  document.getElementById('noteClose').addEventListener('click',closeNote);
+  document.getElementById('noteBack').addEventListener('click',closeNote);
+  document.getElementById('noteSave').addEventListener('click',function(){closeNote();toast('Заметка сохранена')});
+  noteTa.addEventListener('input',function(){noteSync();store.note=noteTa.value;save()});
   document.getElementById('bulbBtn').addEventListener('click',function(){toast('Напиши слово или фразу и нажми «Перевести»')});
   document.getElementById('volBtn').addEventListener('click',function(){
     var v=dst.value.trim()||src.value.trim();
