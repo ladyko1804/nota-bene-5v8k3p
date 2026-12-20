@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<!-- версия v55 -->
+<!-- версия v56 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -846,6 +846,7 @@ main#tabAbout .st2-row{display:flex;align-items:center;justify-content:space-bet
   <div id="abCopyWrap" hidden style="padding:12px 16px 24px;position:static">
     <textarea id="abCopyText" readonly style="width:100%;height:220px;font-size:13px;padding:10px;border:1px solid #d5dcdf;border-radius:8px;box-sizing:border-box"></textarea>
     <button class="ab-btn" id="abCopyBtn">Скопировать</button>
+    <button class="ab-btn" id="abShare" style="background:#3a6b7d">Отправить в чат</button>
   </div>
 </main>
 <main id="tabProfiles" hidden>
@@ -1653,7 +1654,19 @@ main#tabAbout .st2-row{display:flex;align-items:center;justify-content:space-bet
   });
   document.getElementById('abCopyBtn').addEventListener('click',function(){
     var t=document.getElementById('abCopyText');
-    try{t.select();document.execCommand('copy');toast('Скопировано')}catch(e){toast('Выдели и скопируй вручную')}
+    var txt=t.value;
+    function fallback(){
+      try{t.removeAttribute('readonly');t.focus();t.select();t.setSelectionRange(0,txt.length);var ok=document.execCommand('copy');t.setAttribute('readonly','');toast(ok?'Скопировано':'Не вышло — выдели текст долгим тапом и нажми «Копировать»')}
+      catch(e){toast('Выдели текст долгим тапом и нажми «Копировать»')}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){toast('Скопировано')},fallback);
+    } else fallback();
+  });
+  document.getElementById('abShare').addEventListener('click',function(){
+    var txt=document.getElementById('abCopyText').value;
+    if(navigator.share){navigator.share({title:'Nota Bene — копия',text:txt}).catch(function(){})}
+    else toast('Нет «Поделиться» — скопируй кнопкой выше');
   });
 
   document.getElementById('abExport').addEventListener('click',function(){
