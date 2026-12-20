@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#ffffff">
 <title>Nota Bene</title>
@@ -10,8 +10,10 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<!-- версия v70 -->
+<!-- версия v71 -->
 <style>
+html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
+
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -2022,6 +2024,11 @@ main#tabSets{top:0;z-index:24;background:#fff}
       }).catch(function(){});
     },1200);
   })();
+
+
+  document.addEventListener('gesturestart',function(e){e.preventDefault()}, {passive:false});
+  document.addEventListener('dblclick',function(e){e.preventDefault()}, {passive:false});
+  (function(){var last=0;document.addEventListener('touchend',function(e){var n=Date.now();if(n-last<350){e.preventDefault()}last=n},{passive:false})})();
 
   var stage=document.getElementById('stage');
   var lastW=0, lastH=0;
