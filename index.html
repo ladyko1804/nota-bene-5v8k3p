@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v24 -->
+<!-- версия v25 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -239,6 +239,52 @@ main#tabWriteSet, main#tabWrite{top:0;bottom:0;z-index:26;background:#fff}
 .wr-arrows button.on{color:#7f929c}
 .wr-arrows svg{width:32px;height:20px}
 
+
+/* ---- Учить на ходу: лист настройки и плеер ---- */
+main#tabWalkSet, main#tabWalk{top:0;bottom:0;z-index:40}
+.wk-bg{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(120,120,120,.45)}
+.gsh{position:absolute;left:12px;right:12px;top:10px;bottom:10px;background:#fff;border:1.8px solid #c39a52;border-radius:22px;box-shadow:inset 0 0 0 1px #e6d3a8;display:flex;flex-direction:column;overflow:hidden}
+.gsh .gh{position:relative;flex:0 0 64px;display:flex;align-items:center;padding:0 18px}
+.gsh .gh .gt{font-size:24px;font-weight:300;line-height:1;color:#22343e}
+.gsh .gh .gx{position:absolute;right:14px;top:16px;width:32px;height:32px;color:#c39c4f}
+.gsh .gh .gx svg{width:32px;height:32px}
+.gsh .gl{height:1px;background:#e9e2cf;margin:0}
+.gsh .gb{flex:1 1 auto;overflow-y:auto;padding:4px 0 8px}
+.wk-row{position:relative;display:flex;align-items:center;padding:12px 16px 12px 18px}
+.wk-row .wk-t{font-size:19.5px;font-weight:300;line-height:1.25;color:#22343e}
+.wk-row .wk-gear{margin-left:auto;color:#a8a49a;display:flex}
+.wk-row .wk-gear svg{width:24px;height:24px}
+.wk-row.b::before{content:"";position:absolute;left:12px;top:50%;margin-top:-4px;width:8px;height:8px;border-radius:50%;background:#c9a227}
+.wk-row.b{padding-left:30px}
+.wk-sub{padding:8px 18px;font-size:19.5px;font-weight:300;color:#22343e}
+.wk-sub .wk-cap{display:block;margin-bottom:8px}
+.wk-sub .wk-pair{display:flex;align-items:center;gap:10px;font-size:19px;line-height:1.3}
+.wk-flag{width:24px;height:17px;border-radius:2px;display:inline-block}
+.wk-flag.ru{background:linear-gradient(#fff 33%,#2a4ba0 33% 66%,#d6383c 66%)}
+.wk-flag.en{background:linear-gradient(180deg,#1f3a93 0 45%,#fff 45%)}
+.wk-go{flex:0 0 auto;padding:12px 14px 16px}
+.wk-ok{display:block;width:100%;height:52px;border-radius:26px;background:#2d5262;color:#fff;font-size:20px}
+/* плеер */
+.wk-top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-top:1px solid #e9e2cf;border-bottom:1px solid #e9e2cf;font-size:19px;color:#22343e}
+.wk-top .a{display:flex;align-items:center;gap:8px}
+.wk-top svg{width:22px;height:22px}
+.wk-btnrow{display:flex;align-items:flex-start;justify-content:space-between;padding:12px 20px 6px}
+.wk-btnrow .u{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:17px;color:#22343e}
+.wk-btnrow .u .bx{width:30px;height:30px;border:1.6px solid #6e7d86;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.wk-btnrow .u .bx.on{background:#2d5262;border-color:#2d5262;color:#fff}
+.wk-sorthead{display:flex;align-items:center;padding:8px 18px 0}
+.wk-sorthead .wk-t{font-size:19.5px}
+.wk-swap{margin-left:auto;color:#8a9aa5}
+.wk-swap svg{width:30px;height:30px}
+.wk-slider{padding:6px 18px 10px}
+.wk-slider .v{font-size:18px;color:#22343e;margin:2px 0 6px 16px}
+.wk-slider input{width:100%;accent-color:#2d5262;height:20px}
+.wk-num{display:inline-block;min-width:24px;height:24px;border:1.4px solid #a9b2b6;border-radius:5px;text-align:center;font-size:16px;line-height:22px;color:#22343e}
+.wk-foot{flex:0 0 auto;border-top:1px solid #e9e2cf;display:flex;align-items:center;justify-content:space-around;padding:10px 8px 12px}
+.wk-foot button{width:56px;height:46px;display:flex;align-items:center;justify-content:center;color:#22343e}
+.wk-foot button svg{width:28px;height:28px}
+.wk-foot button.eye{background:#c9a227;border-radius:6px;color:#fff}
+
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
 #noteOverlay .backdrop{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.6)}
@@ -418,6 +464,60 @@ main#tabWriteSet, main#tabWrite{top:0;bottom:0;z-index:26;background:#fff}
 </main>
 <main id="tabSets" hidden><div class="stub">Раздел «Сеты» соберём, когда пришлёшь его скрин</div></main>
 <main id="tabResult" hidden><div class="stub">Раздел «Результат» соберём, когда пришлёшь его скрин</div></main>
+<main id="tabWalkSet" hidden>
+  <div class="wk-bg"></div>
+  <section class="gsh">
+    <div class="gh"><span class="gt">Учить на ходу</span><button class="gx" id="wkClose1" aria-label="Закрыть"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.1 22.3A12.6 12.6 0 1 1 14.3 28.5" stroke-width="2.5"/><path d="M9.8 9.9 22.3 22.9M22.9 9.3 7.1 25.7" stroke-width="3.4"/></svg></button></div>
+    <div class="gl"></div>
+    <div class="gb">
+      <div class="wk-row"><span class="wk-t">Карточек отобрано: <span id="wkCount">0</span></span></div>
+      <div class="gl"></div>
+      <div class="wk-row"><span class="wk-t">Из сетов:</span><span class="wk-gear"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="3"/><path d="M11 1.6v2.8M11 17.6v2.8M1.6 11h2.8M17.6 11h2.8M4.4 4.4l2 2M15.6 15.6l2 2M17.6 4.4l-2 2M6.4 15.6l-2 2"/></svg></span></div>
+      <div class="wk-row b"><span class="wk-t" id="wkSet">Мои слова</span></div>
+      <div class="gl"></div>
+      <div class="wk-row"><span class="wk-t">Настройки:</span><span class="wk-gear"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="3"/><path d="M11 1.6v2.8M11 17.6v2.8M1.6 11h2.8M17.6 11h2.8M4.4 4.4l2 2M15.6 15.6l2 2M17.6 4.4l-2 2M6.4 15.6l-2 2"/></svg></span></div>
+      <div class="wk-row b"><span class="wk-t" id="wkStats">Знаю - 0 &nbsp; Сложно - 0<br>Слов - 0 &nbsp; Фраз - 0</span></div>
+      <div class="wk-row b"><span class="wk-t">Карточки со статусом «Знаю»? Да</span></div>
+    </div>
+    <div class="wk-go"><button class="wk-ok" id="wkOk">Ок</button></div>
+  </section>
+</main>
+
+<main id="tabWalk" hidden>
+  <div class="wk-bg"></div>
+  <section class="gsh">
+    <div class="gh"><span class="gt">Учить на ходу</span><button class="gx" id="wkClose2" aria-label="Закрыть"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.1 22.3A12.6 12.6 0 1 1 14.3 28.5" stroke-width="2.5"/><path d="M9.8 9.9 22.3 22.9M22.9 9.3 7.1 25.7" stroke-width="3.4"/></svg></button></div>
+    <div class="gl"></div>
+    <div class="wk-top">
+      <span class="a"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="5" width="10.5" height="15" rx="1.4" transform="rotate(-14 9 12)"/><rect x="7.6" y="3.4" width="10.5" height="15" rx="1.4" transform="rotate(14 13 11)"/><rect x="8.4" y="3.2" width="10.5" height="15" rx="1.4"/></svg><span id="wkPos">1/1</span></span>
+      <span class="a"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 10.4A9.6 9.6 0 0 1 23 7.2M23.2 2.4v5.4h-5.4"/><path d="M22.6 17.6A9.6 9.6 0 0 1 5 20.8M4.8 25.6v-5.4h5.4"/></svg></span>
+      <span class="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 7.4a4.6 4.6 0 0 0-2.7 8.3c.4.3.6.8.6 1.3v.6h4.2V17c0-.5.2-1 .6-1.3A4.6 4.6 0 0 0 12 7.4Z"/><path d="M10 20h4M10.5 22h3"/></svg></span>
+    </div>
+    <div class="gb">
+      <div class="wk-sub"><span class="wk-cap">Язык сначала и количество повторов:</span>
+        <div class="wk-pair"><span class="wk-flag ru"></span><span>Ru</span><span id="wkChk1">✓</span><span class="wk-num" id="wkRep1" style="margin-left:6px">1</span><span class="wk-flag ru" style="margin-left:22px"></span><span>Ru</span><span class="wk-num" id="wkRep2" style="margin-left:auto">3</span></div>
+      </div>
+      <div class="gl"></div>
+      <div class="wk-sorthead"><span class="wk-t">Сортировать:</span><span class="wk-swap"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h18l-4-4M25 20H7l4 4"/></svg></span></div>
+      <div class="wk-btnrow">
+        <span class="u"><span class="bx on" data-sort="num">№</span><span>№</span></span>
+        <span class="u"><span class="bx" data-sort="l1">Ru</span><span>Ru</span></span>
+        <span class="u"><span class="bx" data-sort="l2">Ru</span><span>Ru</span></span>
+        <span class="u"><span class="bx" data-sort="shuf">⇄</span><span>⇄</span></span>
+      </div>
+      <div class="gl"></div>
+      <div class="wk-slider"><div class="wk-t">Пауза между языками:</div><div class="v"><span id="wkPauseVal">2</span> сек</div>
+        <input type="range" id="wkPause" min="1" max="10" step="1" value="2"></div>
+    </div>
+    <div class="wk-foot">
+      <button id="wkPlay" aria-label="Играть"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 2.6v18.8L21 12z"/></svg></button>
+      <button id="wkPauseBtn" aria-label="Пауза"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h4.6v18H5zM14.4 3H19v18h-4.6z"/></svg></button>
+      <button class="eye" id="wkEye" aria-label="Показать"><svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1.4 10C4.8 4 8.9 1.6 14 1.6S23.2 4 26.6 10c-3.4 6-7.5 8.4-12.6 8.4S4.8 16 1.4 10Z"/><circle cx="14" cy="10" r="3.6"/></svg></button>
+      <button id="wkStop" aria-label="Стоп"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="1.5"/></svg></button>
+    </div>
+  </section>
+</main>
+
 <main id="tabWriteSet" hidden>
   <div class="ws-head">
     <button class="ws-back" id="wsBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button>
@@ -640,7 +740,9 @@ main#tabWriteSet, main#tabWrite{top:0;bottom:0;z-index:26;background:#fff}
   var modeBtns=document.querySelectorAll('#tabStudy [data-mode]');
   for(var mi=0;mi<modeBtns.length;mi++){
     modeBtns[mi].addEventListener('click',function(){
-      if(this.getAttribute('data-mode')==='write'){wrOpenSetup();return}
+      var md=this.getAttribute('data-mode');
+      if(md==='write'){wrOpenSetup();return}
+      if(md==='walk'){wkOpenSetup();return}
       var nm=this.querySelector('.st-btxt').textContent;
       toast('Режим «'+nm+'» — соберём следующим шагом');
     });
@@ -835,6 +937,59 @@ main#tabWriteSet, main#tabWrite{top:0;bottom:0;z-index:26;background:#fff}
     if(WR.i<WR.list.length-1){WR.i++;wrRender()}
     else{document.getElementById('tabWrite').hidden=true;setTab('study')}
   });
+
+
+  /* ---------- Учить на ходу ---------- */
+  var WK={list:[],i:0,on:false,stop:false,rep1:1,rep2:3,pause:2,show:false};
+  function wkShow(el){document.getElementById('tabWalkSet').hidden=el!=='set';document.getElementById('tabWalk').hidden=el!=='play';if(el){['tabAdd','tabStudy','tabSets','tabResult','tabSettings','tabMode','tabWrite','tabWriteSet'].forEach(function(id){document.getElementById(id).hidden=true});document.querySelector('header').style.display='none'}}
+  function wkWrongOpen(){if(window.location){/* noop */}}
+  function wkOpenSetup(){
+    var c=wrCards();
+    document.getElementById('wkCount').textContent=c.length;
+    document.getElementById('wkSet').textContent=wrSetName();
+    var words=c.filter(function(x){return x.q.indexOf(' ')<0}).length;
+    document.getElementById('wkStats').innerHTML='Знаю - 0 &nbsp; Сложно - '+c.length+'<br>Слов - '+words+' &nbsp; Фраз - '+(c.length-words);
+    wkShow('set');
+  }
+  function wkSpeak(t,lang,cb){
+    if(!window.speechSynthesis){setTimeout(cb,400);return}
+    try{window.speechSynthesis.cancel()}catch(e){}
+    var u=new SpeechSynthesisUtterance(t);u.lang=lang||'ru-RU';u.onend=cb;u.onerror=cb;window.speechSynthesis.speak(u);
+  }
+  function wkPauseMs(){return WK.pause*1000}
+  function wkStep(){
+    if(!WK.on||WK.stop)return;
+    if(WK.i>=WK.list.length){WK.i=0}
+    var c=WK.list[WK.i],k=0;
+    function sayBase(){ if(!WK.on||WK.stop)return; if(k<WK.rep1){k++;wkSpeak(c.q,'ru-RU',sayBase)} else setTimeout(sayTarget,wkPauseMs()) }
+    var m=0;
+    function sayTarget(){ if(!WK.on||WK.stop)return; if(m<WK.rep2){m++;wkSpeak(c.a,'ru-RU',sayTarget)} else {WK.i++;document.getElementById('wkPos').textContent=(WK.i%WK.list.length+1)+'/'+WK.list.length;setTimeout(wkStep,300)} }
+    document.getElementById('wkPos').textContent=(WK.i+1)+'/'+WK.list.length;
+    sayBase();
+  }
+  function wkStart(){
+    var c=wrCards();
+    if(!c.length){toast('В сете пока нет карточек');return}
+    WK.list=c;WK.i=0;WK.stop=false;WK.on=true;
+    wkShow('play');
+    document.getElementById('wkPos').textContent='1/'+c.length;
+    setTimeout(wkStep,300);
+  }
+  function wkHalt(){WK.on=false;WK.stop=true;try{speechSynthesis.cancel()}catch(e){}}
+  document.getElementById('wkClose1').addEventListener('click',function(){document.getElementById('tabWalkSet').hidden=true;setTab('study')});
+  document.getElementById('wkClose2').addEventListener('click',function(){wkHalt();document.getElementById('tabWalk').hidden=true;setTab('study')});
+  document.getElementById('wkOk').addEventListener('click',wkStart);
+  document.getElementById('wkPlay').addEventListener('click',function(){if(!WK.on){wkStart();return}WK.on=true;WK.stop=false;wkStep()});
+  document.getElementById('wkPauseBtn').addEventListener('click',function(){WK.on=false;WK.stop=true;try{speechSynthesis.pause()}catch(e){}});
+  document.getElementById('wkStop').addEventListener('click',function(){wkHalt();WK.i=0;document.getElementById('wkPos').textContent='1/'+(WK.list.length||1)});
+  document.getElementById('wkPause').addEventListener('input',function(){WK.pause=parseInt(this.value,10);document.getElementById('wkPauseVal').textContent=WK.pause});
+  var wkBoxes=document.querySelectorAll('#tabWalk [data-sort]');
+  for(var wi=0;wi<wkBoxes.length;wi++){wkBoxes[wi].addEventListener('click',function(){
+    for(var j=0;j<wkBoxes.length;j++)wkBoxes[j].classList.toggle('on',wkBoxes[j]===this);
+    var k=this.getAttribute('data-sort');
+    if(k==='shuf'){WK.list=WK.list.slice().sort(function(){return Math.random()-.5});WK.i=0}
+    document.getElementById('wkPos').textContent='1/'+(WK.list.length||1);
+  })}
 
   document.getElementById('bulbBtn').addEventListener('click',function(){toast('Напиши слово или фразу и нажми «Перевести»')});
   document.getElementById('volBtn').addEventListener('click',function(){
