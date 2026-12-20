@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v31 -->
+<!-- версия v33 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -370,12 +370,16 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
 .qz-q .aa{position:absolute;right:12px;bottom:30px;font-size:15px;color:#7d8a90;line-height:1}
 .qz-q .inf{position:absolute;right:14px;bottom:8px;font-family:Georgia,serif;font-style:italic;font-size:18px;color:#5c6a72;line-height:1}
 .qz-opts{position:absolute;left:16px;right:16px;top:250px;bottom:100px;overflow:auto;display:flex;flex-direction:column;gap:8px}
-.qz-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e6e9ea;border-radius:6px;padding:14px 14px 14px 16px;font-size:19px;color:#22343e;text-align:left;line-height:1.25}
+.qz-opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid #e6e9ea;border-radius:8px;padding:20px 16px 20px 18px;font-size:19px;min-height:64px;color:#22343e;text-align:left;line-height:1.25}
 .qz-opt .sp{color:#9aa8ae;display:flex;flex:0 0 auto}
 .qz-opt .sp svg{width:22px;height:20px}
 .qz-opt.ok{border-color:#2f7d32;background:#eaf6ea;color:#1f5f22}
 .qz-opt.bad{border-color:#a05a2c;background:#fbeee6;color:#8b4a22}
 .qz-opt.ok .sp{color:#2f7d32}
+
+
+.qz-ear{display:flex;align-items:center;justify-content:center;padding:6px 0}
+.qz-ear svg{width:56px;height:62px}
 
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
@@ -569,6 +573,8 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
     <div class="ws-row b"><span class="ws-t" id="csStats">Знаю - 0 &nbsp; Сложно - 0<br>Слов - 0 &nbsp; Фраз - 0</span></div>
     <div class="ws-row b"><span class="ws-t">Показ сторон: базовый → изучаемый</span></div>
     <div class="ws-row b"><span class="ws-t">Перемешивать карточки Вкл</span></div>
+    <div class="ws-row b" id="csExtra1"><span class="ws-t">Только карточки со статусом Знаю? Нет</span></div>
+    <div class="ws-row b" id="csExtra2"><span class="ws-t">Ответы из тех же сетов: Нет</span></div>
     <button class="ws-go" id="csGo">Вперёд!</button>
   </div>
 </main>
@@ -610,7 +616,7 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
     <span class="cd-sync"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 10.4A9.6 9.6 0 0 1 23 7.2M23.2 2.4v5.4h-5.4"/><path d="M22.6 17.6A9.6 9.6 0 0 1 5 20.8M4.8 25.6v-5.4h5.4"/></svg></span>
     <span class="cd-cnt cap"><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.4 .9 8.6 12 13.8l11.1-5.2L12 3.4Z"/><path d="M5.4 11v4.4c0 1.5 3 2.7 6.6 2.7s6.6-1.2 6.6-2.7V11"/></svg><span id="qzKnow">0/1</span></span>
   </div>
-  <div class="qz-q"><div class="t" id="qzQ"></div>
+  <div class="qz-q"><div class="qz-ear" id="qzEar" hidden><svg viewBox="0 0 40 44" fill="none" stroke="#c9a227" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20c0-7 4.6-12 11-12s11 5 11 12c0 5-2.6 7.4-4.6 9.6-1.6 1.8-2.4 3.2-2.4 5.4 0 3-2 5-4.6 5-2.4 0-4-1.6-4.4-4"/><path d="M13.4 20c0-3.6 2.4-6 5.6-6s5.6 2.4 5.6 6"/></svg></div><div class="t" id="qzQ"></div>
     <span class="pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 20.6c1.2-2.8 2.5-4.6 4.6-5.4l8.4-8.4 2.8 2.2-8.4 8.4c-.8 2.1-2.7 3.2-5.4 4z"/><path d="M15.2 6.6l2.8 2.2"/></svg></span>
     <span class="aa">Aa</span><span class="inf">i</span></div>
   <div class="qz-opts" id="qzOpts"></div>
@@ -1230,6 +1236,9 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
     document.getElementById('cdTitle').textContent=CD.mode==='listen'?'На слух':'Карточки';
     document.getElementById('cdHint').style.display=CD.mode==='listen'?'':'none';
     document.getElementById('cdEar').style.display=CD.mode==='listen'?'flex':'none';
+    document.getElementById('csExtra1').style.display='none';
+    document.getElementById('csExtra2').style.display='none';
+    document.getElementById('csGo').textContent='Вперёд!';
     var c=wrCards();
     document.getElementById('csCount').textContent=c.length;
     document.getElementById('csSet').textContent=wrSetName();
@@ -1285,7 +1294,8 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
     document.getElementById('csGo').addEventListener('click',cdStart);
     document.querySelectorAll('#tabStudy [data-mode]').forEach(function(b){
       var md=b.getAttribute('data-mode');
-      if(md==='cards'||md==='listen'){var cl=b.cloneNode(true);b.parentNode.replaceChild(cl,b);cl.addEventListener('click',function(){cdOpenSetup(md)})}
+      if(md==='cards'){var cl=b.cloneNode(true);b.parentNode.replaceChild(cl,b);cl.addEventListener('click',function(){cdOpenSetup('cards')})}
+      if(md==='listen'){var c2=b.cloneNode(true);b.parentNode.replaceChild(c2,b);c2.addEventListener('click',lnOpenSetup)}
     });
   })();
 
@@ -1298,6 +1308,9 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
     document.getElementById('cdTitle').textContent='Выбираю';
     document.getElementById('cdHint').style.display='none';
     document.getElementById('cdEar').style.display='none';
+    document.getElementById('csExtra1').style.display='none';
+    document.getElementById('csExtra2').style.display='none';
+    document.getElementById('csGo').textContent='Вперёд!';
     var c=wrCards();
     document.getElementById('csCount').textContent=c.length;
     document.getElementById('csSet').textContent=wrSetName();
@@ -1319,24 +1332,61 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
     cdHideAll('tabQuiz');qzRender();
   }
   function qzPick(){return QZ.list[QZ.i]||{q:'',a:'',opts:[]}}
+
+  var LN={};
+  function lnOpenSetup(){
+    CD.mode='listen';CD.show=false;
+    document.getElementById('csTitle').textContent='На слух';
+    document.getElementById('cdTitle').textContent='На слух';
+    document.getElementById('cdHint').style.display='none';
+    document.getElementById('cdEar').style.display='none';
+    var c=wrCards();
+    document.getElementById('csCount').textContent=c.length;
+    document.getElementById('csSet').textContent=wrSetName();
+    var words=c.filter(function(x){return x.q.indexOf(' ')<0}).length;
+    document.getElementById('csStats').innerHTML='Знаю - 0 &nbsp; Сложно - '+c.length+'<br>Слов - '+words+' &nbsp; Фраз - '+(c.length-words);
+    document.getElementById('csExtra1').style.display='';
+    document.getElementById('csExtra2').style.display='';
+    document.getElementById('csGo').textContent='Квиз';
+    cdHideAll('tabCardsSet');
+    document.getElementById('csGo').onclick=lnStart;
+  }
+  function lnStart(){
+    var all=wrCards();if(!all.length){toast('В сете нет карточек с определением');return}
+    QZ.listen=true;
+    QZ.list=all.map(function(c,idx){
+      var wrong=[];for(var k=0;k<all.length;k++){if(k!==idx&&all[k].a!==c.a)wrong.push(all[k].a)}
+      wrong.sort(function(){return Math.random()-.5});
+      var opts=[c.a].concat(wrong.slice(0,2)).sort(function(){return Math.random()-.5});
+      return {q:c.q,a:c.a,opts:opts};
+    });
+    QZ.i=0;QZ.ok=0;QZ.lock=false;
+    document.getElementById('qzTitle').textContent='На слух';
+    cdHideAll('tabQuiz');qzRender();
+  }
+
   function qzRender(){
     var n=QZ.list.length,c=qzPick();
     document.getElementById('qzPos').textContent=(QZ.i+1)+'/'+n;
     document.getElementById('qzKnow').textContent=QZ.ok+'/'+n;
-    document.getElementById('qzQ').textContent=c.q;
+    var ear=document.getElementById('qzEar');
+    if(QZ.listen){ear.hidden=false;document.getElementById('qzQ').textContent='';
+      try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(c.a);u.lang='en-US';u.rate=.95;speechSynthesis.speak(u)}catch(_){}
+    } else {ear.hidden=true;document.getElementById('qzQ').textContent=c.q}
     var sp='<span class="sp"><svg viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7.4h3.6L11 3.2v13.6L5.6 12.6H2z"/><path d="M14.6 6.6c1.1 1.1 1.7 2.3 1.7 3.6s-.6 2.5-1.7 3.6"/></svg></span>';
     var box=document.getElementById('qzOpts');box.innerHTML='';
     c.opts.forEach(function(o){
       var b=document.createElement('button');b.className='qz-opt';b.innerHTML='<span>'+o.replace(/</g,'&lt;')+'</span>'+sp;
       b.addEventListener('click',function(){
         if(QZ.lock)return;QZ.lock=true;
-        if(o===c.a){b.classList.add('ok');QZ.ok++}else{b.classList.add('bad');
+        if(o===c.a){b.classList.add('ok');QZ.ok++;
+          if(QZ.listen){document.getElementById('qzEar').hidden=true;document.getElementById('qzQ').textContent=c.a}}else{b.classList.add('bad');
           Array.prototype.forEach.call(box.children,function(el){if(el.textContent.trim()===c.a)el.classList.add('ok')})}
         document.getElementById('qzKnow').textContent=QZ.ok+'/'+n;
         setTimeout(function(){
           QZ.lock=false;
           if(QZ.i<n-1){QZ.i++;qzRender()}
-          else{toast('Тест пройден: верно '+QZ.ok+' из '+n);qzOpenSetup();document.getElementById('csCount').textContent=n;
+          else{toast('Тест пройден: верно '+QZ.ok+' из '+n);if(QZ.listen)lnOpenSetup();else qzOpenSetup();document.getElementById('csCount').textContent=n;
             document.getElementById('csStats').innerHTML='Знаю - '+QZ.ok+' &nbsp; Сложно - '+(n-QZ.ok)+'<br>Слов - '+QZ.list.filter(function(x){return x.q.indexOf(' ')<0}).length+' &nbsp; Фраз - '+QZ.list.filter(function(x){return x.q.indexOf(' ')>=0}).length}
         },950);
       });
@@ -1344,7 +1394,7 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
     });
   }
   (function(){
-    document.getElementById('qzBack').addEventListener('click',qzOpenSetup);
+    document.getElementById('qzBack').addEventListener('click',function(){if(QZ.listen)lnOpenSetup();else qzOpenSetup()});
     document.querySelectorAll('#tabStudy [data-mode]').forEach(function(b){
       if(b.getAttribute('data-mode')==='quiz'){var cl=b.cloneNode(true);b.parentNode.replaceChild(cl,b);cl.addEventListener('click',qzOpenSetup)}
     });
