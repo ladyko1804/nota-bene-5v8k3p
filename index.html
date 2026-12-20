@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v20 -->
+<!-- версия v21 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -102,6 +102,41 @@ nav button.on svg{color:#3b4d53}
 .stub{display:flex;align-items:center;justify-content:center;min-height:55vh;padding:30px;text-align:center;color:#93a1a8;font-size:17px;font-weight:300}
 
 
+
+/* ---- вкладка «Учить» ---- */
+main#tabStudy{top:0;z-index:25}
+.st-page{position:absolute;left:0;top:0;right:0;bottom:0}
+.st-title{margin:0;position:absolute;left:0;right:0;top:14.4px;text-align:center;font-size:24px;font-weight:300;line-height:1;color:#1c313a}
+.st-div{position:absolute;left:0;right:0;height:1px;background:#e9ecec}
+.st-cap{position:absolute;left:23.3px;top:71px;font-size:19px;font-weight:300;line-height:1;color:#2c5160}
+.st-cap2{top:670px}
+.st-sets{position:absolute;left:0;top:0;right:0;height:130px}
+.st-srow{position:absolute;left:25.5px;top:99px;display:flex;align-items:center}
+.st-gear{width:16px;height:16px;color:#2d5262;display:flex;flex:0 0 16px}
+.st-gear svg{width:16px;height:16px}
+.st-sname{margin-left:13px;font-size:16.5px;font-weight:400;line-height:1;color:#2c5160}
+.st-schev{display:flex;color:#2d5262;margin-left:10px}
+.st-schev svg{width:9px;height:14px}
+.st-sets .st-schev{position:absolute;left:169.5px;top:2px;margin:0}
+.st-bulb{position:absolute;right:41.7px;top:74px;width:43.3px;height:47px;color:#c9a227}
+.st-bulb svg{width:43.3px;height:47px}
+.st-sec{position:absolute;left:0;right:0;text-align:center;font-size:20.5px;font-weight:300;line-height:1;color:#7f878b}
+.st-btn{position:absolute;width:173.5px;height:81px;border-radius:15px;background:#fff;border:1px solid #e7eaeb;box-shadow:0 1px 3px rgba(45,70,82,.10);display:flex;align-items:center;justify-content:center;gap:13px}
+.st-ico{display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.st-ico.eye{color:#8a7057;width:37px;height:24px}
+.st-ico.eye svg{width:37px;height:24px}
+.st-ico.ear{color:#a06f3a;width:23px;height:29px}
+.st-ico.ear svg{width:23px;height:29px}
+.st-btxt{font-size:18.5px;font-weight:400;line-height:1;color:#2d5262}
+.st-wide{position:absolute;left:55.2px;width:280px;height:75px;border-radius:24px;background:#fff;border:1px solid #e7eaeb;box-shadow:0 1px 3px rgba(45,70,82,.10);display:flex;align-items:center;justify-content:center;gap:14px}
+.st-ico.spk{color:#7d6a55;width:27px;height:25px}
+.st-ico.spk svg{width:27px;height:25px}
+.st-ico.pen{color:#7d6a55;width:29px;height:27px}
+.st-ico.pen svg{width:29px;height:27px}
+.st-edit{position:absolute;left:25px;top:697px;display:flex;align-items:center}
+.st-etxt{margin-left:13px;font-size:16.5px;font-weight:400;line-height:1;color:#2c5160}
+.st-edit .st-schev{color:#2d5262;margin-left:34px}
+
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
 #noteOverlay .backdrop{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.6)}
@@ -131,7 +166,7 @@ nav button.on svg{color:#3b4d53}
   <button class="back" id="back" aria-label="Назад">
     <svg viewBox="0 0 13 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 1.7 2 18l8.7 16.3"/></svg>
   </button>
-  <h1>Карточка<span class="bulb" id="bulbBtn" role="button" aria-label="Подсказка">
+  <h1><span id="hdrTitle">Карточка</span><span class="bulb" id="bulbBtn" role="button" aria-label="Подсказка">
       <svg viewBox="2 0 20.5 27" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 3.4a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.7v.8h5.4v-.8c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3.4Z"/>
         <path d="M9.7 19.3h4.6M10.4 21.9h3.2"/>
@@ -219,7 +254,66 @@ nav button.on svg{color:#3b4d53}
   </div>
 </main>
 
-<main id="tabStudy" hidden><div class="stub">Раздел «Учить» соберём, когда пришлёшь его скрин</div></main>
+<main id="tabStudy" hidden>
+  <div class="st-page">
+    <h2 class="st-title">Учить</h2>
+    <div class="st-div" style="top:59.2px"></div>
+
+    <button class="st-sets" id="stSetsBtn">
+      <span class="st-cap">Выбор сетов:</span>
+      <span class="st-srow">
+        <span class="st-gear"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="2.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M15.8 4.2l-1.7 1.7M5.9 14.1l-1.7 1.7"/></svg></span>
+        <span class="st-sname" id="stSetName">Мои слова</span>
+        <span class="st-schev"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 2l5 6-5 6"/></svg></span>
+      </span>
+    </button>
+    <span class="st-bulb"><svg viewBox="0 0 44 49" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 8.4a10 10 0 0 0-5.6 18.2c.6.5.9 1.2.9 2v1.6h9.4v-1.6c0-.8.3-1.5.9-2A10 10 0 0 0 22 8.4Z" fill="#f3e3a6"/>
+      <path d="M18.6 32.4h6.8M19.6 36.2h4.8"/>
+      <path d="M22 2.2v2.6M9.4 6.4l1.9 1.9M34.6 6.4l-1.9 1.9M2.4 18.6h2.6M39 18.6h2.6M6 30.2l1.9-1.9M38 30.2l-1.9-1.9"/>
+    </svg></span>
+
+    <div class="st-div" style="top:130.5px"></div>
+    <div class="st-sec" style="top:145.1px">Запоминание</div>
+
+    <button class="st-btn" style="left:17px;top:170.6px" data-mode="cards">
+      <span class="st-ico eye"><svg viewBox="0 0 37 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.6 12C6 4.8 11.6 2 18.5 2S31 4.8 35.4 12c-4.4 7.2-10 10-16.9 10S6 19.2 1.6 12Z"/><circle cx="18.5" cy="12" r="4.6"/></svg></span>
+      <span class="st-btxt">Карточки</span>
+    </button>
+    <button class="st-btn" style="left:199px;top:170.6px" data-mode="listen">
+      <span class="st-ico ear"><svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12.6 2.2c-4 0-6.8 2.6-6.8 6.6 0 2.2.8 3.6.8 5.6 0 1.6-.9 2.6-.9 4.4 0 1.8 1.2 3 3 3"/><path d="M12.8 2.2c4.1 0 6.7 2.8 6.7 6.9 0 2.9-1.4 4.4-2.6 5.9-1 1.2-1.5 2.2-1.5 3.6 0 3.2-1.6 5.2-4.2 5.2-2 0-3.2-1-3.6-2.4"/></svg></span>
+      <span class="st-btxt">На слух</span>
+    </button>
+    <button class="st-wide" style="top:286.3px" data-mode="walk">
+      <span class="st-ico spk"><svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.4h4.6L13 4.2v15.6l-6.4-5.2H2z"/><path d="M17 8.2c1.3 1.3 2 2.8 2 4.4s-.7 3.1-2 4.4M20.6 5c2.2 2.2 3.4 4.7 3.4 7.6s-1.2 5.4-3.4 7.6"/></svg></span>
+      <span class="st-btxt">Учить на ходу</span>
+    </button>
+
+    <div class="st-div" style="top:393.4px"></div>
+    <div class="st-sec" style="top:407.6px">Тестирование</div>
+
+    <button class="st-btn" style="left:17px;top:434.7px" data-mode="quiz">
+      <span class="st-ico eye"><svg viewBox="0 0 37 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.6 12C6 4.8 11.6 2 18.5 2S31 4.8 35.4 12c-4.4 7.2-10 10-16.9 10S6 19.2 1.6 12Z"/><circle cx="18.5" cy="12" r="4.6"/></svg></span>
+      <span class="st-btxt">Квиз</span>
+    </button>
+    <button class="st-btn" style="left:199px;top:434.7px" data-mode="quizlistens">
+      <span class="st-ico ear"><svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12.6 2.2c-4 0-6.8 2.6-6.8 6.6 0 2.2.8 3.6.8 5.6 0 1.6-.9 2.6-.9 4.4 0 1.8 1.2 3 3 3"/><path d="M12.8 2.2c4.1 0 6.7 2.8 6.7 6.9 0 2.9-1.4 4.4-2.6 5.9-1 1.2-1.5 2.2-1.5 3.6 0 3.2-1.6 5.2-4.2 5.2-2 0-3.2-1-3.6-2.4"/></svg></span>
+      <span class="st-btxt">На слух</span>
+    </button>
+    <button class="st-wide" style="top:552px" data-mode="write">
+      <span class="st-ico pen"><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 23c1.5-3.4 3-5.7 5.6-6.6L19.8 5.2l3.4 2.6L11.8 19c-1 2.7-3.3 4.2-6.6 5.1z"/><path d="M17.6 7.2l3.6 2.7M2.6 24.4c2.4-.5 4.4-1.4 6-2.6"/></svg></span>
+      <span class="st-btxt">Пишем</span>
+    </button>
+
+    <div class="st-div" style="top:654.9px"></div>
+    <div class="st-cap st-cap2" style="top:670px">Настройки режимов:</div>
+    <button class="st-edit" id="stEditBtn">
+      <span class="st-gear"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10" cy="10" r="2.6"/><path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M15.8 4.2l-1.7 1.7M5.9 14.1l-1.7 1.7"/></svg></span>
+      <span class="st-etxt">Изменить</span>
+      <span class="st-schev"><svg viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M2 2l5 6-5 6"/></svg></span>
+    </button>
+  </div>
+</main>
 <main id="tabSets" hidden><div class="stub">Раздел «Сеты» соберём, когда пришлёшь его скрин</div></main>
 <main id="tabResult" hidden><div class="stub">Раздел «Результат» соберём, когда пришлёшь его скрин</div></main>
 <main id="tabSettings" hidden><div class="stub">Раздел «Настройки» соберём, когда пришлёшь его скрин</div></main>
@@ -390,6 +484,16 @@ nav button.on svg{color:#3b4d53}
   document.getElementById('noteBack').addEventListener('click',closeNote);
   document.getElementById('noteSave').addEventListener('click',function(){closeNote();toast('Заметка сохранена')});
   noteTa.addEventListener('input',function(){noteSync();store.note=noteTa.value;save()});
+  ['stSetsBtn','stEditBtn'].forEach(function(id){
+    document.getElementById(id).addEventListener('click',function(){toast('Экран «'+(id==='stSetsBtn'?'Выбор сета':'Настройки режимов')+'» — пришли скрин или видео этого раздела')});
+  });
+  var modeBtns=document.querySelectorAll('#tabStudy [data-mode]');
+  for(var mi=0;mi<modeBtns.length;mi++){
+    modeBtns[mi].addEventListener('click',function(){
+      var nm=this.querySelector('.st-btxt').textContent;
+      toast('Режим «'+nm+'» — соберём следующим шагом');
+    });
+  }
   document.getElementById('bulbBtn').addEventListener('click',function(){toast('Напиши слово или фразу и нажми «Перевести»')});
   document.getElementById('volBtn').addEventListener('click',function(){
     var v=dst.value.trim()||src.value.trim();
@@ -412,6 +516,13 @@ nav button.on svg{color:#3b4d53}
     for(var k in tabs){document.getElementById(tabs[k]).hidden=(k!==name)}
     var bs=document.querySelectorAll('#nav button');
     for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-tab')===name)}
+    var hdr=document.querySelector('header');
+    if(name==='study'){hdr.style.display='none'}else{
+      hdr.style.display='';
+      document.getElementById('hdrTitle').textContent=({add:'Карточка',sets:'Сеты',result:'Результат',settings:'Настройки'})[name]||'Карточка';
+      document.getElementById('back').style.visibility=(name==='add')?'visible':'hidden';
+      document.getElementById('bulbBtn').style.visibility=(name==='add')?'visible':'hidden';
+    }
     window.scrollTo(0,0);
     store.tab=name;save();
   }
