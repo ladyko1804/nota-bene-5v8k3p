@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v1 -->
+<!-- версия v2 -->
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -293,15 +293,8 @@ nav button span{font-size:14px}
   document.getElementById('micDst').addEventListener('click',function(){mic(dst)});
 
   document.getElementById('translateBtn').addEventListener('click',function(){
-    var t=src.value.trim();
-    if(!t){toast('Сначала напиши текст');src.focus();return}
-    toast('Перевожу…');
-    var u='https://api.mymemory.translated.net/get?langpair=ru|en&q='+encodeURIComponent(t.slice(0,480));
-    fetch(u).then(function(r){return r.json()}).then(function(j){
-      var tr=j&&j.responseData&&j.responseData.translatedText;
-      if(!tr){toast('Перевод не пришёл');return}
-      dst.value=tr;persist();toast('Готово');
-    }).catch(function(){toast('Нет связи с переводчиком')});
+    if(!src.value.trim()&&!dst.value.trim()){toast('Сначала напиши слово и его определение');src.focus();return}
+    toast('Перевод не нужен: здесь определения на русском');
   });
 
   document.getElementById('dotsSrc').addEventListener('click',function(){toast('Меню: вставить из буфера, очистить, озвучить')});
