@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<!-- версия v52 -->
+<!-- версия v53 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -837,6 +837,9 @@ main#tabAbout .st2-row{display:flex;align-items:center;justify-content:space-bet
     <button class="st2-row" id="abLang"><span class="t">Язык интерфейса</span><span class="ab-v" id="abLangV">Русский</span></button>
     <button class="st2-row" id="abTheme"><span class="t">Тема</span><span class="ab-v" id="abThemeV">Светлая</span></button>
     <button class="st2-row" id="abUpdate"><span class="t">Проверить обновление</span><span class="ab-v">↻</span></button>
+    <button class="st2-row" id="abExport"><span class="t">Сохранить копию</span><span class="ab-v">↓</span></button>
+    <button class="st2-row" id="abImport"><span class="t">Восстановить из копии</span><span class="ab-v">↑</span></button>
+    <input type="file" id="abFile" accept="application/json,.json" hidden>
   </div>
 </main>
 <main id="tabProfiles" hidden>
@@ -1634,6 +1637,32 @@ main#tabAbout .st2-row{display:flex;align-items:center;justify-content:space-bet
   document.getElementById('abBack').addEventListener('click',function(){document.getElementById('tabAbout').hidden=true;setTab('settings')});
   document.getElementById('abLang').addEventListener('click',function(){store.lang=store.lang==='en'?'ru':'en';save();document.getElementById('abLangV').textContent=store.lang==='en'?'English':'Русский';toast(store.lang==='en'?'Язык: English (пока только подпись)':'Язык: Русский')});
   document.getElementById('abTheme').addEventListener('click',function(){store.theme=store.theme==='dark'?'light':'dark';save();document.getElementById('abThemeV').textContent=store.theme==='dark'?'Тёмная':'Светлая';toast(store.theme==='dark'?'Тёмная тема — в разработке':'Тема: светлая')});
+
+  document.getElementById('abExport').addEventListener('click',function(){
+    try{
+      var data=JSON.stringify(store);
+      var blob=new Blob([data],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download='notabene-kopiya.json';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},2000);
+      toast('Копия сохранена в «Загрузки»');
+    }catch(e){toast('Не удалось сохранить: '+e.message)}
+  });
+  document.getElementById('abImport').addEventListener('click',function(){document.getElementById('abFile').click()});
+  document.getElementById('abFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var d=JSON.parse(r.result);
+        if(!d||typeof d!=='object')throw new Error('плохой файл');
+        store=d;save();toast('Восстановлено');setTimeout(function(){location.reload()},600);
+      }catch(e){toast('Файл не подошёл: '+e.message)}
+    };
+    r.readAsText(f);
+  });
+
   document.getElementById('abUpdate').addEventListener('click',function(){
     toast('Проверяю обновление…');
     if(navigator.serviceWorker){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()})}
