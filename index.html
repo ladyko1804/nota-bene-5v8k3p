@@ -8,178 +8,179 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v3 -->
+<!-- версия v10 -->
 <style>
+@font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{background:#fff;color:#26343c;font-family:Roboto,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+body{background:#fff;color:#26343c;font-family:'Roboto',-apple-system,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 svg{display:block}
+[hidden]{display:none!important}
 
-/* ---------- шапка ---------- */
-header{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:62px;padding:0 12px;background:#fff;border-bottom:1px solid #eceeee}
-header .back{display:flex;align-items:center;justify-content:center;width:40px;height:40px;color:#8496a0}
-header .back svg{width:26px;height:26px}
-header h1{margin:0;text-align:center;font-size:23px;font-weight:300;letter-spacing:.2px;color:#23323a;display:flex;align-items:center;justify-content:center;gap:8px}
-header h1 .bulb{width:26px;height:26px;color:#c9a227;display:flex;align-items:center;justify-content:center}
+/* ---- шапка: 56px ---- */
+header{position:sticky;top:0;z-index:20;height:56px;background:#fff;border-bottom:1px solid #eceeee}
+header .back{position:absolute;left:19.4px;top:7px;width:13px;height:35px;color:#7d919c}
+header .back svg{width:13px;height:35px}
+header h1{position:absolute;left:0;right:0;top:12.1px;margin:0;padding-left:20.2px;display:flex;justify-content:center;align-items:flex-start;gap:7.5px;font-size:25px;font-weight:300;line-height:1;color:#16222a;letter-spacing:.14px;white-space:nowrap}
+header h1 .bulb{width:21.4px;height:28.4px;margin-top:-8.7px;color:#c9a227;flex:0 0 21.4px}
+header h1 .bulb svg{width:21.4px;height:28.4px}
 
-/* ---------- карточка ---------- */
-.screen{padding:6px 20px 0}
-.card{position:relative;z-index:1;background:#fff;border-radius:10px;box-shadow:0 2px 9px rgba(45,70,82,.13);min-height:264px;display:flex;flex-direction:column;padding:14px 18px 0}
-.card::before{content:"";position:absolute;z-index:-1;left:-9px;right:9px;bottom:-10px;height:36px;background:#eef1f3;border-radius:0 0 12px 12px}
-.card::after{content:"";position:absolute;z-index:-2;left:-18px;right:18px;bottom:-20px;height:36px;background:#e6eaed;border-radius:0 0 12px 12px}
-.row{display:flex;gap:0;flex:1}
-.lang{flex:0 0 52px;font-size:15px;color:#9aa8ae;line-height:1.2;padding-top:6px}
-textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:transparent;font:300 25px/1.18 Roboto,-apple-system,"Segoe UI",Arial,sans-serif;color:#26343c;min-height:80px;padding:2px 34px 0 8px;margin-right:-34px;overflow:hidden}
-textarea::placeholder{color:#b9c2c7;opacity:1}
-.x{position:absolute;top:42px;right:16px;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:#33454f}
-.x svg{width:22px;height:22px}
+/* ---- карточки: точные высоты ---- */
+main.screen{position:relative;display:block;padding-top:14px}
+.card{position:relative;margin:0 21px;background:#fff;border-radius:8px;box-shadow:0 1px 7px rgba(45,70,82,.13)}
+.card::before{content:"";position:absolute;z-index:-1;left:9px;right:6px;bottom:-9px;height:30px;background:#e9eef1;border-radius:0 0 10px 10px}
+.card::after{content:"";position:absolute;z-index:-2;left:19px;right:13px;bottom:-18px;height:30px;background:#e2e9ed;border-radius:0 0 10px 10px}
+.c1{height:261.7px;margin-top:0}
+.c2{height:294.1px;margin-top:6.1px}
 
-.tools{position:relative;height:56px}
-.copy{position:absolute;left:-10px;top:6px;width:40px;height:34px;color:#3f5560;display:flex;align-items:center;justify-content:center}
-.copy svg{width:34px;height:24px}
-.mic{position:absolute;right:-10px;top:0;width:40px;height:40px;color:#3f5560;display:flex;align-items:center;justify-content:center}
-.mic svg{width:26px;height:30px}
+.lang{position:absolute;left:20.4px;top:18.2px;font-size:16px;line-height:1;color:#b9c1c4}
+.card textarea{position:absolute;left:66px;width:204px;top:9px;height:120px;border:0;outline:0;resize:none;background:transparent;padding:0;font-family:inherit;font-weight:300;font-size:24.4px;line-height:31.2px;color:#26343c;overflow:hidden}
+.card textarea::placeholder{color:#b6bebf;opacity:1}
+.x{position:absolute;left:307.1px;top:35.9px;width:27.5px;height:27.5px;color:#405156}
+.x svg{width:27.5px;height:27.5px}
+.copy{position:absolute;left:8px;width:40px;height:25px;color:#3b4d53}
+.copy svg{width:40px;height:25px}
+.mic{position:absolute;left:308.3px;width:22px;height:27px;color:#3b4d51}
+.mic svg{width:22px;height:27px}
+.chev{position:absolute;left:308.7px;top:200.6px;width:21.5px;height:20.6px;color:#cbd3d7}
+.chev svg{width:21.5px;height:20.6px}
+.dots{position:absolute;left:0.6px;width:54px;height:53.8px;background:#2d5262;border-radius:2px 4px 4px 6px;display:flex;align-items:center;justify-content:center;gap:3px}
+.dots i{display:block;width:4px;height:4px;border-radius:50%;background:#fff}
+.c1 .copy{top:116.5px}
+.c1 .mic{top:117px}
+.c1 .dots{bottom:1px}
+.c2 .mic{top:98.7px}
+.c2 .lang{top:36.6px}
+.c2 textarea{top:62.4px}
+.c2 .copy{top:136px}
+.c2 .dots{top:227.1px}
+.other{position:absolute;left:65.4px;top:244.5px;display:flex;align-items:center;gap:7px;font-size:19.3px;font-weight:300;letter-spacing:.4px;line-height:1;color:#c2c9cb;white-space:nowrap}
+.other svg{width:15px;height:13px;flex:0 0 15px}
+.vol{position:absolute;left:307px;top:164.5px;width:27px;height:29.4px;color:#4d595c}
+.vol svg{width:27px;height:29.4px}
+.info{position:absolute;left:309.2px;top:232.1px;width:17px;height:35.4px;color:#465356}
+.info svg{width:17px;height:35.4px}
 
-.foot{position:relative;height:64px;margin:0 -18px}
-.dots{position:absolute;left:2px;bottom:0;width:56px;height:52px;background:#2d5262;border-radius:6px 6px 4px 4px;display:flex;align-items:center;justify-content:center;gap:3px}
-.dots i{width:4px;height:4px;border-radius:50%;background:#fff;display:block}
-.foot .chev{position:absolute;right:2px;bottom:16px;color:#cbd3d7;display:flex}
-.foot .chev svg{width:34px;height:16px}
-.foot .other{position:absolute;left:64px;bottom:12px;font-size:18px;color:#aab6bc;font-weight:300;display:flex;align-items:center;gap:2px}
-.foot .other svg{width:26px;height:12px}
-.foot .vol{position:absolute;right:2px;bottom:56px;color:#3f5560}
-.foot .vol svg{width:32px;height:28px}
-.foot .info{position:absolute;right:6px;bottom:6px;color:#3f5560}
-.foot .info svg{width:24px;height:30px}
+/* ---- кнопка Перевести: 231x63 ---- */
+.pillwrap{position:absolute;left:0;right:0;top:268.7px;height:0;display:flex;justify-content:center;z-index:3;pointer-events:none}
+.pill{pointer-events:auto;position:relative;display:flex;align-items:center;width:231.2px;height:62.8px;padding:0 0 0 39.3px;border-radius:31.4px;background:#fff;box-shadow:0 3px 15px rgba(30,50,60,.20);color:#324b54;font-size:20.5px;font-weight:400;letter-spacing:.35px;line-height:1}
+.pill .rf{width:31.3px;height:27px;flex:0 0 31.3px}
+.pill .rf svg{width:31.3px;height:27px}
+.pill .pt{margin-left:10.1px}
+.pill .pt sup{font-size:11px;vertical-align:super;margin-left:2px;font-weight:300}
 
-/* кнопка Перевести */
-.pillwrap{display:flex;justify-content:center;margin:-25px 0 -25px;position:relative;z-index:3;pointer-events:none}
-.pill{pointer-events:auto;position:relative;display:flex;align-items:center;gap:12px;height:48px;padding:0 26px 0 22px;border-radius:999px;background:#fff;box-shadow:0 3px 16px rgba(30,50,60,.22);color:#2d5262;font-size:19px;font-weight:400}
-.pill svg{width:26px;height:26px}
+/* ---- сохранить в сет: 293 + 67 ---- */
+.save{position:relative;margin:16.4px 12.5px 0 12px;height:69.5px}
+.savebox{position:absolute;left:0;top:0;bottom:0;width:293px;border-radius:8px;background:#fff;box-shadow:0 1px 7px rgba(45,70,82,.13);padding:4.4px 14px 0 12.6px;text-align:left}
+.savebox small{display:block;font-size:15.5px;line-height:1;color:#929da2}
+.savebox b{display:block;margin-top:3.5px;font-size:18.5px;font-weight:400;line-height:1;color:#2c4249;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.check{position:absolute;right:0;top:0;bottom:0;width:67px;border-radius:8px;background:#fff;box-shadow:0 1px 7px rgba(45,70,82,.13);display:flex;align-items:center;justify-content:center;color:#2e4e5d}
+.check svg{width:46px;height:29.5px;transform:translateY(-1.5px)}
 
-/* сохранение в сет */
-.save{display:flex;gap:10px;margin-top:24px}
-.savebox{flex:1;min-width:0;background:#fff;border-radius:8px;box-shadow:0 2px 9px rgba(45,70,82,.13);padding:9px 14px 10px;text-align:left}
-.savebox small{display:block;font-size:15px;color:#98a6ac;line-height:1.2}
-.savebox b{display:block;font-size:20px;font-weight:500;color:#26343c;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.check{flex:0 0 72px;background:#fff;border-radius:8px;box-shadow:0 2px 9px rgba(45,70,82,.13);display:flex;align-items:center;justify-content:center;color:#2d5262}
-.check svg{width:42px;height:34px}
+/* ---- нижнее меню ---- */
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:calc(87.5px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -2px 8px rgba(45,70,82,.10);display:grid;grid-template-columns:76fr 75fr 74fr 73fr 72fr;padding:0 10px}
+nav button{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;padding:24.3px 2px 0;border-radius:26px;color:#4a575b;font-size:13px;line-height:1}
+nav button svg{width:26px;height:24px;color:#5c686c}
+nav button span{font-size:14px;margin-top:4.7px;white-space:nowrap}
+nav button.on{color:#1f2f38}
+nav button .paper{fill:#fff}
+nav button.on .paper{fill:#f5f9fa}
+nav button.on::before{content:"";position:absolute;z-index:-1;left:-1px;right:-1px;top:9px;bottom:0;background:#f5f9fa;border-radius:28px}
+nav button.on span{font-weight:700}
+nav button.on svg{color:#3b4d53}
+body{padding-bottom:88px}
 
-/* ---------- нижнее меню ---------- */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;box-shadow:0 -2px 10px rgba(45,70,82,.10);display:flex;justify-content:space-around;align-items:flex-end;padding:4px 6px calc(6px + max(env(safe-area-inset-bottom),12px))}
-nav button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:9px 8px 7px;border-radius:28px;color:#3b4a52;font-size:14px;line-height:1;white-space:nowrap}
-nav button svg{width:26px;height:26px}
-nav button.on{background:#eef3f6;font-weight:700;color:#1f2f38}
-nav button span{font-size:14px}
-
-/* ---------- заглушки других вкладок ---------- */
+/* ---- заглушки других вкладок ---- */
 .stub{display:flex;align-items:center;justify-content:center;min-height:55vh;padding:30px;text-align:center;color:#93a1a8;font-size:17px;font-weight:300}
 
-/* ---------- тост ---------- */
-#toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:#2d5262;color:#fff;padding:11px 18px;border-radius:22px;font-size:15px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60;max-width:86%;text-align:center}
+/* ---- тост ---- */
+#toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,10px);background:#2d5262;color:#fff;padding:11px 18px;border-radius:22px;font-size:15px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60;max-width:86%;text-align:center}
 #toast.show{opacity:.96;transform:translate(-50%,0)}
-[hidden]{display:none!important}
 </style>
 </head>
 <body>
 
 <header>
   <button class="back" id="back" aria-label="Назад">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3.5 6 12l9.5 8.5"/></svg>
+    <svg viewBox="0 0 13 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.9 1.7 2 18l8.9 16.3"/></svg>
   </button>
-  <h1>Карточка
-    <span class="bulb" id="bulbBtn" role="button" aria-label="Подсказка">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 3.2a5.3 5.3 0 0 0-3.1 9.6c.5.4.8 1 .8 1.6v.6h4.6v-.6c0-.6.3-1.2.8-1.6A5.3 5.3 0 0 0 12 3.2Z"/>
-        <path d="M10 17.2h4M10.6 19.4h2.8"/>
-        <path d="M12 1v.8M4.4 3.6l.6.6M19.6 3.6l-.6.6M1 11h.8M22.2 11H21"/>
-      </svg>
-    </span>
-  </h1>
-  <span></span>
+  <h1>Карточка<span class="bulb" id="bulbBtn" role="button" aria-label="Подсказка">
+      <svg viewBox="2 0 20.5 27" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.4a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.7v.8h5.4v-.8c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3.4Z"/>
+        <path d="M9.7 19.3h4.6M10.4 21.9h3.2"/>
+        <path d="M12 1v.9M3.6 3.9l.7.7M20.4 3.9l-.7.7M.9 12.3h.9M22.2 12.3h.9"/>
+      </svg></span></h1>
 </header>
 
 <main class="screen" id="tabAdd">
-  <section class="card">
-    <div class="row">
-      <span class="lang">ru</span>
-      <textarea id="src" placeholder="Текст на базовом языке" autocomplete="off" autocapitalize="sentences"></textarea>
-    </div>
+
+  <section class="card c1">
+    <span class="lang">ru</span>
+    <textarea id="src" placeholder="Текст на базовом языке" autocomplete="off" autocapitalize="sentences"></textarea>
     <button class="x" id="clearSrc" aria-label="Очистить">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M3.5 3.5l17 17M20.5 3.5l-17 17"/></svg>
     </button>
-    <div class="tools">
-      <button class="copy" id="copySrc" aria-label="Копировать">
-        <svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
-          <rect x="2" y="4" width="13" height="17" rx="1.5"/>
-          <path d="M8 4V2h13v17h-6"/>
-          <path d="M20 8.5 23.5 12 20 15.5M25 8.5 28.5 12 25 15.5"/>
-        </svg>
-      </button>
-      <button class="mic" id="micSrc" aria-label="Наговорить">
-        <svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <rect x="8" y="1.5" width="8" height="15" rx="4"/>
-          <path d="M4 14c0 4.4 3.6 8 8 8s8-3.6 8-8M12 22v6M8 28h8"/>
-        </svg>
-      </button>
-    </div>
-    <div class="foot">
-      <button class="dots" id="dotsSrc" aria-label="Ещё"><i></i><i></i><i></i></button>
-      <span class="chev"><svg viewBox="0 0 34 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l5 5-5 5M12 3l5 5-5 5M21 3l5 5-5 5M30 3l3 5-3 5"/></svg></span>
-    </div>
+    <button class="copy" id="copySrc" aria-label="Копировать">
+      <svg viewBox="0 0 40 25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="1.2" y="5.2" width="14.5" height="18.6" rx="1.6"/>
+        <path d="M7.5 5.2V1.2h15v18.6h-7"/>
+        <path d="M23.4 6.2 27.6 10.4 23.4 14.6M29.2 6.2 33.4 10.4 29.2 14.6M35 6.2 39.2 10.4 35 14.6"/>
+      </svg>
+    </button>
+    <button class="mic" id="micSrc" aria-label="Наговорить">
+      <svg viewBox="0 0 22 27" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+        <rect x="7.3" y="1.2" width="7.4" height="14.8" rx="3.7"/>
+        <path d="M1.4 12c0 4.4 4.3 8 9.6 8s9.6-3.6 9.6-8M11 20v4.2M7.2 25.8h7.6"/>
+      </svg>
+    </button>
+    <span class="chev"><svg viewBox="0 0 21 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.4 1.6 7 9l-5.6 7.4M7.9 1.6 13.5 9l-5.6 7.4M14.4 1.6 20 9l-5.6 7.4"/></svg></span>
+    <button class="dots" id="dotsSrc" aria-label="Ещё"><i></i><i></i><i></i></button>
   </section>
 
   <div class="pillwrap">
     <button class="pill" id="translateBtn">
-      <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M5.5 9.5A8 8 0 0 1 20 7"/><path d="M20 2.5V7.5h-5"/>
-        <path d="M20.5 16.5A8 8 0 0 1 6 19"/><path d="M6 23.5V18.5h5"/>
-      </svg>
-      Перевести
+      <span class="rf"><svg viewBox="0 0 25 26" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(-40 12.5 13)">
+          <path d="M3.74 11.45 A8.9 8.9 0 0 1 20.96 10.25 M20.96 10.25 L22.67 6.41 M20.96 10.25 L17.33 8.15"/>
+          <path d="M21.26 14.55 A8.9 8.9 0 0 1 4.04 15.75 M4.04 15.75 L2.33 19.59 M4.04 15.75 L7.67 17.85"/>
+        </g>
+      </svg></span>
+      <span class="pt">Перевести</span>
     </button>
   </div>
 
-  <section class="card">
-    <div class="row">
-      <span class="lang">ru</span>
-      <textarea id="dst" placeholder="Текст на изучаемом языке" autocomplete="off"></textarea>
-    </div>
+  <section class="card c2">
+    <span class="lang">ru</span>
+    <textarea id="dst" placeholder="Текст на изучаемом языке" autocomplete="off"></textarea>
     <button class="x" id="clearDst" aria-label="Очистить">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5l17 17M20.5 3.5l-17 17"/></svg>
     </button>
-    <div class="tools">
-      <button class="copy" id="copyDst" aria-label="Копировать">
-        <svg viewBox="0 0 34 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
-          <rect x="2" y="4" width="13" height="17" rx="1.5"/>
-          <path d="M8 4V2h13v17h-6"/>
-          <path d="M20 8.5 23.5 12 20 15.5M25 8.5 28.5 12 25 15.5"/>
-        </svg>
-      </button>
-      <button class="mic" id="micDst" aria-label="Наговорить">
-        <svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-          <rect x="8" y="1.5" width="8" height="15" rx="4"/>
-          <path d="M4 14c0 4.4 3.6 8 8 8s8-3.6 8-8M12 22v6M8 28h8"/>
-        </svg>
-      </button>
-    </div>
-    <div class="foot">
-      <button class="dots" id="dotsDst" aria-label="Ещё"><i></i><i></i><i></i></button>
-      <button class="other" id="otherBtn">Другие переводы
-        <svg viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l4 4-4 4M11 3l4 4-4 4M18 3l4 4-4 4"/></svg>
-      </button>
-      <button class="vol" id="volBtn" aria-label="Произнести">
-        <svg viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10h6l7-6v20l-7-6H3z"/>
-          <path d="M21 9c1.6 1.6 2.4 3.2 2.4 5s-.8 3.4-2.4 5M25.5 5.5c2.6 2.6 4 5.4 4 8.5s-1.4 5.9-4 8.5"/>
-        </svg>
-      </button>
-      <button class="info" id="infoBtn" aria-label="О переводе">
-        <svg viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <text x="10" y="23" font-family="Georgia,serif" font-style="italic" font-size="26" fill="currentColor" stroke="none">i</text>
-        </svg>
-      </button>
-    </div>
+    <button class="copy" id="copyDst" aria-label="Копировать">
+      <svg viewBox="0 0 40 25" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="1.2" y="5.2" width="14.5" height="18.6" rx="1.6"/>
+        <path d="M7.5 5.2V1.2h15v18.6h-7"/>
+        <path d="M23.4 6.2 27.6 10.4 23.4 14.6M29.2 6.2 33.4 10.4 29.2 14.6M35 6.2 39.2 10.4 35 14.6"/>
+      </svg>
+    </button>
+    <button class="mic" id="micDst" aria-label="Наговорить">
+      <svg viewBox="0 0 22 27" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round">
+        <rect x="7.3" y="1.2" width="7.4" height="14.8" rx="3.7"/>
+        <path d="M1.4 12c0 4.4 4.3 8 9.6 8s9.6-3.6 9.6-8M11 20v4.2M7.2 25.8h7.6"/>
+      </svg>
+    </button>
+    <button class="other" id="otherBtn">Другие переводы<svg viewBox="0 0 15 13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1.5l3.2 5-3.2 5M5.6 1.5l3.2 5-3.2 5M10.2 1.5l3.2 5-3.2 5"/></svg></button>
+    <button class="vol" id="volBtn" aria-label="Произнести">
+      <svg viewBox="0 0 28 26" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1.5 9.5h5l6.5-6v19l-6.5-6h-5z"/>
+        <path d="M18.6 8.4c1.4 1.4 2.2 2.9 2.2 4.6s-.8 3.2-2.2 4.6M22.8 4.8c2.4 2.4 3.7 5 3.7 8.2s-1.3 5.8-3.7 8.2"/>
+      </svg>
+    </button>
+    <button class="info" id="infoBtn" aria-label="О переводе">
+      <svg viewBox="0 0 14 29" fill="currentColor"><path d="M8.6 1.2c1.4 0 2.4 1 2.4 2.4 0 1.5-1.1 2.6-2.6 2.6-1.4 0-2.4-1-2.4-2.4 0-1.5 1.1-2.6 2.6-2.6ZM5.4 11.8l3.4-3 3 .6-3.2 9.6c-.3 1-.1 1.4.5 1.4.7 0 1.5-.6 2.3-1.7l1.2.9c-1.3 2.2-2.9 3.4-4.9 3.4-2 0-3-1.2-2.4-3.3l2.3-6.9c.2-.7 0-1-.6-1h-1.6Z" transform="rotate(-8 7 14)"/></svg>
+    </button>
+    <button class="dots" id="dotsDst" aria-label="Ещё"><i></i><i></i><i></i></button>
   </section>
 
   <div class="save">
@@ -188,7 +189,7 @@ nav button span{font-size:14px}
       <b id="setName">Мои слова</b>
     </button>
     <button class="check" id="saveCheck" aria-label="Сохранить карточку">
-      <svg viewBox="0 0 42 34" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 15 29 39 4"/></svg>
+      <svg viewBox="0 0 46 29.5" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 15.6 15.6 28 42.6 3.2"/></svg>
     </button>
   </div>
 </main>
@@ -200,41 +201,44 @@ nav button span{font-size:14px}
 
 <nav id="nav">
   <button data-tab="add" class="on">
-    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-      <rect x="4.5" y="6.5" width="13" height="15" rx="1.5" transform="rotate(8 4.5 6.5)"/>
-      <rect x="8" y="4.5" width="13" height="15" rx="1.5"/>
+    <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+      <rect class="paper" x="4.6" y="5.4" width="8.2" height="14.6" rx="1.5" transform="rotate(-30 8.7 20.4)"/>
+      <rect class="paper" x="8.4" y="4.2" width="8.4" height="14.8" rx="1.5" transform="rotate(-9 12.6 19)"/>
+      <rect class="paper" x="12.6" y="3.8" width="8.4" height="14.8" rx="1.5" transform="rotate(13 16.8 18.4)"/>
     </svg>
     <span>Добавить</span>
   </button>
   <button data-tab="study">
-    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M13 5 2.5 10 13 15l10.5-5L13 5Z"/>
-      <path d="M6.5 12.3v5.2c0 1.6 2.9 3 6.5 3s6.5-1.4 6.5-3v-5.2M23.5 10v6"/>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M12 4 .9 9.2 12 14.4l11.1-5.2L12 4Z"/>
+      <path d="M5.4 11.4v4.4c0 1.5 3 2.7 6.6 2.7s6.6-1.2 6.6-2.7v-4.4M23.1 9.2v5.2"/>
     </svg>
     <span>Учить</span>
   </button>
   <button data-tab="sets">
-    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-      <rect x="5" y="3.5" width="16" height="19" rx="2"/>
-      <path d="M9 9h8M9 13h6M9 17h4"/>
+    <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M15.2 5.4h3.6a1.5 1.5 0 0 1 1.5 1.5v12.4a1.5 1.5 0 0 1-1.5 1.5h-.6"/>
+      <rect class="paper" x="5.2" y="1.6" width="13.4" height="19.2" rx="1.6"/>
+      <path d="M9 7.4h6M9 11.6h4.8M9 15.8h3.4"/>
     </svg>
     <span>Сеты</span>
   </button>
   <button data-tab="result">
-    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M3.5 22h19M6 22v-7M11 22v-11M16 22v-6M21 22V9"/>
-      <path d="M4 12l5-4 5 3 7-7"/>
+    <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M4 22.4h20M4 22.4V3.4"/>
+      <path d="M4 12.6 9.4 7.6l3.6 2.8 6.6-6"/>
+      <path d="M8 22.4v-6.2M12.2 22.4v-9.4M16.4 22.4v-5.2"/>
     </svg>
     <span>Результат</span>
   </button>
   <button data-tab="settings">
-    <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
-      <path d="M3 7h20M3 13h20M3 19h20"/>
-      <circle cx="9" cy="7" r="2.4" fill="#fff"/>
-      <circle cx="17" cy="13" r="2.4" fill="#fff"/>
-      <circle cx="11" cy="19" r="2.4" fill="#fff"/>
+    <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+      <path d="M6.6 5.4h17.8M1.4 12h17.6M8.8 18.6h15.6"/>
+      <circle class="paper" cx="6.6" cy="5.4" r="2.5"/>
+      <circle class="paper" cx="18.4" cy="12" r="2.5"/>
+      <circle class="paper" cx="8.8" cy="18.6" r="2.5"/>
     </svg>
-    <span>Настройки</span>
+    <span>Настрой...</span>
   </button>
 </nav>
 
