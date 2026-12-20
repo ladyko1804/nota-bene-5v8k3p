@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v38 -->
+<!-- версия v39 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -421,6 +421,18 @@ main#tabSets{top:0;z-index:24;background:#fff}
 .st3-row .side{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .st3-row .cap svg{width:34px;height:30px}
 .st3-row .bar{width:4px;height:30px;border-radius:2px;background:#c9d3d7}
+
+
+.ovl{position:absolute;left:0;top:0;right:0;bottom:0;z-index:52}
+.ovl .nbody{display:flex;flex-direction:column;padding:18px 20px;gap:12px;flex:1;overflow:auto}
+.alt-sel{width:100%;font:inherit;font-size:19px;padding:14px 12px;border:1px solid #d9dee0;border-radius:10px;background:#fff;color:#22343e}
+.alt-row{display:flex;gap:8px}
+.alt-row input{flex:1;font:inherit;font-size:17px;padding:12px;border:1px solid #d9dee0;border-radius:10px;outline:none;color:#22343e}
+.alt-row button{width:44px;font-size:24px;border:1px solid #d9dee0;border-radius:10px;background:#fff;color:#2d5262}
+.nbtn{margin-top:auto;align-self:center;width:100%;max-width:300px;height:50px;border:0;border-radius:25px;background:#c9a227;color:#fff;font:inherit;font-size:19px}
+.pos-list{display:flex;flex-direction:column;gap:8px}
+.pos-opt{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid #e3e7e8;border-radius:10px;background:#fff;font:inherit;font-size:19px;color:#22343e;padding:14px 16px;text-align:left}
+.pos-opt.on{border-color:#c9a227;background:#fdf6e3}
 
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
@@ -852,6 +864,31 @@ main#tabSets{top:0;z-index:24;background:#fff}
   </button>
 </nav>
 
+<div class="ovl" id="altOverlay" hidden>
+  <div class="backdrop" id="altBack"></div>
+  <section class="nsheet" role="dialog" aria-label="Другие переводы">
+    <div class="nhead"><span class="ntitle">Другие переводы</span>
+      <button class="nclose" id="altClose" aria-label="Закрыть"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.09 22.30 A12.6 12.6 0 1 1 14.25 28.48" stroke-width="2.5"/><path d="M9.8 9.9 L22.3 22.9 M22.9 9.3 L7.1 25.7" stroke-width="3.4"/></svg></button>
+    </div>
+    <div class="nbody">
+      <select id="altSelect" class="alt-sel"></select>
+      <div class="alt-row"><input id="altNew" placeholder="Свой вариант…" autocomplete="off"><button id="altAdd">+</button></div>
+      <button class="nbtn" id="altApply">✓ Применить</button>
+    </div>
+  </section>
+</div>
+<div class="ovl" id="posOverlay" hidden>
+  <div class="backdrop" id="posBack"></div>
+  <section class="nsheet" role="dialog" aria-label="Часть речи">
+    <div class="nhead"><span class="ntitle">Часть речи</span>
+      <button class="nclose" id="posClose" aria-label="Закрыть"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.09 22.30 A12.6 12.6 0 1 1 14.25 28.48" stroke-width="2.5"/><path d="M9.8 9.9 L22.3 22.9 M22.9 9.3 L7.1 25.7" stroke-width="3.4"/></svg></button>
+    </div>
+    <div class="nbody">
+      <div id="posList" class="pos-list"></div>
+      <button class="nbtn" id="posOk">✓ Подтвердить</button>
+    </div>
+  </section>
+</div>
 <div id="noteOverlay" hidden>
   <div class="backdrop" id="noteBack"></div>
   <section class="nsheet" role="dialog" aria-label="Заметка">
@@ -959,7 +996,7 @@ main#tabSets{top:0;z-index:24;background:#fff}
 
   document.getElementById('dotsSrc').addEventListener('click',function(){toast('Меню: вставить из буфера, очистить, озвучить')});
   document.getElementById('dotsDst').addEventListener('click',function(){toast('Меню: вставить из буфера, очистить, озвучить')});
-  document.getElementById('otherBtn').addEventListener('click',function(){toast('Другие переводы — на следующем шаге')});
+
   var noteOv=document.getElementById('noteOverlay'), noteTa=document.getElementById('noteText'), notePh=document.getElementById('notePh');
   function noteSync(){notePh.hidden=noteTa.value.length>0}
   function openNote(){
@@ -1519,6 +1556,43 @@ main#tabSets{top:0;z-index:24;background:#fff}
   }
   (function(){
     var q=document.getElementById('st3q');if(q)q.addEventListener('input',st3Render);
+  })();
+
+
+  /* ---- Другие переводы и Часть речи ---- */
+  var POS=['Существительное','Прилагательное','Глагол','Местоимение','Наречие','Союз','Фраза'];
+  (function(){
+    var altOv=document.getElementById('altOverlay'),posOv=document.getElementById('posOverlay');
+    function alts(){store.alts=store.alts||[];return store.alts}
+    function fillAlt(){
+      var sel=document.getElementById('altSelect'),cur=(document.getElementById('dst').value||'').trim();
+      var list=alts().slice();
+      if(cur&&list.indexOf(cur)<0)list.unshift(cur);
+      sel.innerHTML=list.map(function(a){return '<option>'+a.replace(/</g,'&lt;')+'</option>'}).join('');
+    }
+    document.getElementById('otherBtn').onclick=function(){fillAlt();altOv.hidden=false};
+    ['altClose','altBack'].forEach(function(id){document.getElementById(id).onclick=function(){altOv.hidden=true}});
+    document.getElementById('altAdd').onclick=function(){
+      var v=document.getElementById('altNew').value.trim();if(!v)return;
+      if(alts().indexOf(v)<0)alts().push(v);document.getElementById('altNew').value='';fillAlt();
+      document.getElementById('altSelect').value=v;save();
+    };
+    document.getElementById('altApply').onclick=function(){
+      var v=document.getElementById('altSelect').value||'';
+      document.getElementById('dst').value=v;altOv.hidden=true;toast('Перевод применён');
+    };
+    function fillPos(){
+      var cur=store.pos||'';
+      document.getElementById('posList').innerHTML=POS.map(function(p){
+        return '<button class="pos-opt'+(p===cur?' on':'')+'" data-p="'+p+'"><span>'+p+'</span>'+(p===cur?'<span>✓</span>':'')+'</button>'}).join('');
+      document.getElementById('posList').querySelectorAll('.pos-opt').forEach(function(b){
+        b.onclick=function(){store.pos=b.getAttribute('data-p');save();fillPos()};
+      });
+    }
+    function openPos(){fillPos();posOv.hidden=false}
+    ['posClose','posBack'].forEach(function(id){document.getElementById(id).onclick=function(){posOv.hidden=true}});
+    document.getElementById('posOk').onclick=function(){posOv.hidden=true;toast(store.pos?('Часть речи: '+store.pos):'Часть речи не выбрана')};
+    var dd=document.getElementById('dotsDst');if(dd)dd.addEventListener('click',openPos);
   })();
 
   function setTab(name){
