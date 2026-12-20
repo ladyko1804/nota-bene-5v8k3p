@@ -1,7 +1,7 @@
 {
  "name": "Nota Bene — карточки",
  "short_name": "Nota Bene",
- "start_url": "./?src=pwa",
+ "start_url": "./?src=pwa&v=2",
  "scope": "./",
  "display": "standalone",
  "display_override": [
@@ -27,5 +27,5 @@
    "purpose": "maskable"
   }
  ],
- "id": "./?app=1"
+ "id": "./?app=2"
 }
