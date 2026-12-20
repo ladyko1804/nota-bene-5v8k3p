@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<!-- версия v78 -->
+<!-- версия v79 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -1366,7 +1366,7 @@ main#tabSets{top:0;z-index:24;background:#fff}
 
 
   /* ---------- Учить на ходу ---------- */
-  var WK={list:[],i:0,on:false,stop:false,rep1:1,rep2:3,pause:2,show:false};
+  var WK={list:[],i:0,on:false,stop:false,rep1:1,rep2:3,pause:2,show:false,gen:0};
   function wkShow(el){document.getElementById('tabWalkSet').hidden=el!=='set';document.getElementById('tabWalk').hidden=el!=='play';if(el){['tabAdd','tabStudy','tabSets','tabResult','tabSettings','tabMode','tabWrite','tabWriteSet'].forEach(function(id){document.getElementById(id).hidden=true});document.querySelector('header').style.display='none'}}
   function wkWrongOpen(){if(window.location){/* noop */}}
   function wkOpenSetup(){
@@ -1378,35 +1378,55 @@ main#tabSets{top:0;z-index:24;background:#fff}
     wkShow('set');
   }
   function wkSpeak(t,lang,cb){
-    if(!window.speechSynthesis){setTimeout(cb,400);return}
-    try{window.speechSynthesis.cancel()}catch(e){}
-    var u=new SpeechSynthesisUtterance(t);u.lang=lang||'ru-RU';u.onend=cb;u.onerror=cb;window.speechSynthesis.speak(u);
+    var g=WK.gen;
+    if(!window.speechSynthesis){setTimeout(function(){if(WK.gen===g&&WK.on)cb()},300);return}
+    var done=false;
+    function fin(){if(done)return;done=true;if(WK.gen!==g||!WK.on)return;setTimeout(cb,140)}
+    try{
+      var u=new SpeechSynthesisUtterance(t);
+      u.lang=lang||'ru-RU';u.rate=0.95;u.volume=1;
+      u.onend=fin;u.onerror=fin;
+      window.speechSynthesis.speak(u);
+      setTimeout(function(){if(!done)fin()},9000);
+    }catch(e){fin()}
   }
-  function wkPauseMs(){return WK.pause*1000}
   function wkStep(){
-    if(!WK.on||WK.stop)return;
-    if(WK.i>=WK.list.length){WK.i=0}
-    var c=WK.list[WK.i],k=0;
-    function sayBase(){ if(!WK.on||WK.stop)return; if(k<WK.rep1){k++;wkSpeak(c.q,'ru-RU',sayBase)} else setTimeout(sayTarget,wkPauseMs()) }
-    var m=0;
-    function sayTarget(){ if(!WK.on||WK.stop)return; if(m<WK.rep2){m++;wkSpeak(c.a,'ru-RU',sayTarget)} else {WK.i++;document.getElementById('wkPos').textContent=(WK.i%WK.list.length+1)+'/'+WK.list.length;setTimeout(wkStep,300)} }
+    if(!WK.on)return;
+    var g=WK.gen,c=WK.list[WK.i];if(!c)return;
     document.getElementById('wkPos').textContent=(WK.i+1)+'/'+WK.list.length;
-    sayBase();
+    var seq=[],i;
+    for(i=0;i<Math.max(1,WK.rep1);i++)seq.push({t:c.q,l:'ru-RU'});
+    seq.push({pause:WK.pause|0});
+    for(i=0;i<Math.max(1,WK.rep2);i++)seq.push({t:c.a,l:'en-US'});
+    var p=0;
+    function run(){
+      if(WK.gen!==g||!WK.on)return;
+      if(p>=seq.length){WK.i=(WK.i+1)%WK.list.length;setTimeout(wkStep,320);return}
+      var it=seq[p++];
+      if(it.pause)setTimeout(run,it.pause*1000);
+      else wkSpeak(it.t,it.l,run);
+    }
+    run();
   }
   function wkStart(){
     var c=wrCards();
     if(!c.length){toast('В сете пока нет карточек');return}
-    WK.list=c;WK.i=0;WK.stop=false;WK.on=true;
+    try{speechSynthesis.cancel()}catch(e){}
+    WK.gen=(WK.gen||0)+1;WK.list=c;WK.i=0;WK.stop=false;WK.on=true;
     wkShow('play');
     document.getElementById('wkPos').textContent='1/'+c.length;
-    setTimeout(wkStep,300);
+    setTimeout(wkStep,350);
   }
-  function wkHalt(){WK.on=false;WK.stop=true;try{speechSynthesis.cancel()}catch(e){}}
+  function wkHalt(){WK.on=false;WK.stop=true;WK.gen=(WK.gen||0)+1;try{speechSynthesis.cancel()}catch(e){}}
   document.getElementById('wkClose1').addEventListener('click',function(){document.getElementById('tabWalkSet').hidden=true;setTab('study')});
   document.getElementById('wkClose2').addEventListener('click',function(){wkHalt();document.getElementById('tabWalk').hidden=true;setTab('study')});
   document.getElementById('wkOk').addEventListener('click',wkStart);
-  document.getElementById('wkPlay').addEventListener('click',function(){if(!WK.on){wkStart();return}WK.on=true;WK.stop=false;wkStep()});
-  document.getElementById('wkPauseBtn').addEventListener('click',function(){WK.on=false;WK.stop=true;try{speechSynthesis.pause()}catch(e){}});
+  document.getElementById('wkPlay').addEventListener('click',function(){
+    if(WK.on)return;
+    if(!WK.list.length||WK.i>=WK.list.length){wkStart();return}
+    WK.on=true;WK.stop=false;WK.gen=(WK.gen||0)+1;try{speechSynthesis.resume()}catch(e){};wkStep();
+  });
+  document.getElementById('wkPauseBtn').addEventListener('click',function(){WK.on=false;WK.stop=true;WK.gen=(WK.gen||0)+1;try{speechSynthesis.cancel()}catch(e){}});
   document.getElementById('wkStop').addEventListener('click',function(){wkHalt();WK.i=0;document.getElementById('wkPos').textContent='1/'+(WK.list.length||1)});
   document.getElementById('wkPause').addEventListener('input',function(){WK.pause=parseInt(this.value,10);document.getElementById('wkPauseVal').textContent=WK.pause});
   var wkBoxes=document.querySelectorAll('#tabWalk [data-sort]');
