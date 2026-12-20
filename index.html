@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v21 -->
+<!-- версия v22 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -136,6 +136,51 @@ main#tabStudy{top:0;z-index:25}
 .st-edit{position:absolute;left:25px;top:697px;display:flex;align-items:center}
 .st-etxt{margin-left:13px;font-size:16.5px;font-weight:400;line-height:1;color:#2c5160}
 .st-edit .st-schev{color:#2d5262;margin-left:34px}
+
+
+/* ---- Настройки режимов ---- */
+main#tabMode{top:0;bottom:0;z-index:26;background:#fff}
+.ms-screen{position:absolute;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;background:#fff}
+.ms-head{flex:0 0 62px;position:relative;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.07);z-index:2}
+.ms-head h2{margin:0;font-size:26.5px;font-weight:300;line-height:1;color:#1c313a}
+.ms-back{position:absolute;left:14px;top:0;bottom:0;width:36px;display:flex;align-items:center;justify-content:center;color:#8fa2ac}
+.ms-back svg{width:15px;height:30px}
+.ms-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px}
+.ms-sec{border-top:1px solid #e8e3d4}
+.ms-sec:first-child{border-top:0}
+.ms-sh{display:flex;align-items:center;width:100%;text-align:left;padding:19px 12px 8px 10px}
+.ms-sh .ms-t{font-size:20.5px;font-weight:400;line-height:1.2;color:#22343e}
+.ms-sh .ms-gt{margin-right:7px}
+.ms-chev{margin-left:auto;color:#c9a227;display:flex;transition:transform .2s}
+.ms-chev svg{width:17px;height:9px}
+.ms-sec.closed .ms-chev{transform:rotate(180deg)}
+.ms-sec.closed .ms-sb{display:none}
+.ms-sb{padding:2px 0 8px}
+.ms-row{position:relative;padding:11px 16px 11px 30px}
+.ms-row.b::before{content:"";position:absolute;left:9px;top:18px;width:8px;height:8px;border-radius:50%;background:#7d8f7b}
+.ms-lab{font-size:20px;font-weight:400;line-height:1.3;color:#22343e;padding-right:132px}
+.ms-lab.narrow{padding-right:96px}
+.ms-ctl{position:absolute;right:16px;top:14px;display:flex;align-items:center;gap:13px}
+.ms-ctl.mid{top:50%;transform:translateY(-50%)}
+.ms-ico{color:#c9a227;display:flex}
+.ms-ico.eye svg{width:35.4px;height:19.1px}
+.ms-ico.ear svg{width:22px;height:27px}
+.ms-sw{position:relative;width:70px;height:37px;border-radius:19px;background:#c9a227;flex:0 0 70px;transition:background .15s}
+.ms-sw::after{content:"";position:absolute;top:4px;right:4px;width:29px;height:29px;border-radius:50%;background:#fff;transition:right .15s,left .15s}
+.ms-sw.off{background:#fff;box-shadow:inset 0 0 0 2.5px #c9a227}
+.ms-sw.off::after{right:auto;left:4px;box-shadow:inset 0 0 0 2.5px #c9a227}
+.ms-opt{display:flex;align-items:center;padding:8px 0 8px 30px}
+.ms-opt span{font-size:20px;font-weight:400;line-height:1.2;color:#a9ada8}
+.ms-opt.on.dark span{color:#22343e}
+.ms-opt .ms-chk{margin-left:auto;margin-right:36px;display:flex;color:#cfd0cd}
+.ms-opt.on .ms-chk{color:#2d5262}
+.ms-opt .ms-chk svg{width:25.3px;height:16.3px}
+.ms-val{font-size:19px;color:#22343e;margin:6px 0 10px 30px}
+.ms-trackwrap{position:relative;margin:0 20px 6px 39px;height:26px}
+.ms-track{position:absolute;left:0;right:0;top:11px;height:4px;border-radius:2px;background:#dedede}
+.ms-fill{position:absolute;left:0;top:11px;height:4px;border-radius:2px;background:#2d5262}
+.ms-knob{position:absolute;top:13px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.28);transform:translate(-50%,-50%)}
+.ms-rng{position:absolute;left:-10px;right:-10px;top:0;width:calc(100% + 20px);height:26px;opacity:0}
 
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
@@ -316,6 +361,15 @@ main#tabStudy{top:0;z-index:25}
 </main>
 <main id="tabSets" hidden><div class="stub">Раздел «Сеты» соберём, когда пришлёшь его скрин</div></main>
 <main id="tabResult" hidden><div class="stub">Раздел «Результат» соберём, когда пришлёшь его скрин</div></main>
+<main id="tabMode" hidden>
+  <div class="ms-screen">
+    <div class="ms-head">
+      <button class="ms-back" id="msBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button>
+      <h2>Настройки режимов</h2>
+    </div>
+    <div class="ms-body" id="msBody"></div>
+  </div>
+</main>
 <main id="tabSettings" hidden><div class="stub">Раздел «Настройки» соберём, когда пришлёшь его скрин</div></main>
 
 <nav id="nav">
@@ -484,8 +538,10 @@ main#tabStudy{top:0;z-index:25}
   document.getElementById('noteBack').addEventListener('click',closeNote);
   document.getElementById('noteSave').addEventListener('click',function(){closeNote();toast('Заметка сохранена')});
   noteTa.addEventListener('input',function(){noteSync();store.note=noteTa.value;save()});
-  ['stSetsBtn','stEditBtn'].forEach(function(id){
-    document.getElementById(id).addEventListener('click',function(){toast('Экран «'+(id==='stSetsBtn'?'Выбор сета':'Настройки режимов')+'» — пришли скрин или видео этого раздела')});
+  document.getElementById('stSetsBtn').addEventListener('click',function(){toast('Экран «Выбор сета» — соберём следующим шагом')});
+  document.getElementById('stEditBtn').addEventListener('click',msOpen);
+  document.getElementById('tabMode').addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('.ms-rng'))return;
   });
   var modeBtns=document.querySelectorAll('#tabStudy [data-mode]');
   for(var mi=0;mi<modeBtns.length;mi++){
@@ -494,6 +550,122 @@ main#tabStudy{top:0;z-index:25}
       toast('Режим «'+nm+'» — соберём следующим шагом');
     });
   }
+
+  /* ---------- Настройки режимов ---------- */
+  var MS_IC={
+    eye:'<svg viewBox="0 0 37 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1.6 12C6 4.8 11.6 2 18.5 2S31 4.8 35.4 12c-4.4 7.2-10 10-16.9 10S6 19.2 1.6 12Z"/><circle cx="18.5" cy="12" r="4.6"/></svg>',
+    ear:'<svg viewBox="0 0 22 27" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M11.6 2c-3.7 0-6.2 2.4-6.2 6 0 2 .8 3.3.8 5.1 0 1.4-.8 2.4-.8 4 0 1.6 1 2.7 2.7 2.7"/><path d="M11.8 2c3.8 0 6.1 2.5 6.1 6.3 0 2.6-1.3 4-2.4 5.3-.9 1.1-1.4 2-1.4 3.2 0 2.9-1.4 4.7-3.8 4.7-1.8 0-2.9-.9-3.3-2.2"/></svg>'
+  };
+  var MS_CHK='<span class="ms-chk"><svg viewBox="0 0 26 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.6 8.8 15 24 2"/></svg></span>';
+  var MS_CHEV='<span class="ms-chev"><svg viewBox="0 0 17 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 7.5 8.5 1.5l7 6"/></svg></span>';
+  var MS=[
+    {id:'gen',t:'Общие настройки',rows:[
+      {t:'modes',label:'Учить в режимах:',opts:['слова','фразы']},
+      {t:'sw',label:'Перемешивать карточки',on:1}
+    ]},
+    {id:'cards',t:'Карточки',rows:[
+      {t:'range',label:'Количество карточек в сеансе:',ic:['eye'],val:35},
+      {t:'sw',label:'Не показывать выученные слова',ic:['eye'],on:1},
+      {t:'radio',label:'Показывать карточки',ic:['eye'],opts:['базовый язык → изучаемый','изучаемый язык → базовый','чередование сторон','умный алгоритм'],sel:0}
+    ]},
+    {id:'listen',t:'Карточки на слух',rows:[
+      {t:'range',label:'Количество карточек в сеансе:',ic:['ear'],val:25},
+      {t:'sw',label:'Не показывать выученные слова',ic:['ear'],on:1}
+    ]},
+    {id:'quiz',t:'Квиз &amp; Квиз на слух',rows:[
+      {t:'range',label:'Количество карточек в сеансе:',ic:['eye','ear'],val:75},
+      {t:'sw',label:'Варианты ответов из тех же сетов',ic:['eye','ear'],on:0},
+      {t:'sw',label:'Только карточки со статусом "Знаю"',ic:['eye','ear'],on:0}
+    ]},
+    {id:'walk',t:'Учить на ходу',rows:[
+      {t:'sw',label:'Включать карточки со статусом «Знаю»',on:1}
+    ]},
+    {id:'write',t:'Пишем',rows:[
+      {t:'modes',label:'Учить в режимах:',opts:['слова','фразы']},
+      {t:'sw',label:'Только карточки со статусом "Знаю"',on:0},
+      {t:'sw',label:'Исключать правильно написанные',on:1},
+      {t:'range',label:'Количество карточек в сеансе:',val:65},
+      {t:'sw',label:'Перемешивать карточки',on:0}
+    ]}
+  ];
+  function msIcons(ic){return (ic||[]).map(function(n){return '<span class="ms-ico '+n+'">'+MS_IC[n]+'</span>'}).join('')}
+  function msState(){if(!store.ms)store.ms={};return store.ms}
+  function msRender(){
+    var st=msState(),host=document.getElementById('msBody'),html='';
+    MS.forEach(function(sec,si){
+      var closed=!!st['c_'+sec.id];
+      html+='<section class="ms-sec'+(closed?' closed':'')+'" data-sec="'+sec.id+'">';
+      html+='<button class="ms-sh" data-sh="'+sec.id+'"><span class="ms-gt">&gt;</span><span class="ms-t">'+sec.t+'</span>'+MS_CHEV+'</button><div class="ms-sb">';
+      sec.rows.forEach(function(row,ri){
+        var key=sec.id+'_'+ri;
+        if(row.t==='sw'){
+          var on=st[key]===undefined?row.on:st[key];
+          var pr=row.ic?(row.ic.length===2?176:126):92;
+          html+='<div class="ms-row b"><div class="ms-lab" style="padding-right:'+pr+'px">'+row.label+'</div>'+
+                '<div class="ms-ctl mid">'+msIcons(row.ic)+'<span class="ms-sw'+(on?'':' off')+'" data-sw="'+key+'" role="switch"></span></div></div>';
+        }else if(row.t==='modes'){
+          html+='<div class="ms-row b"><div class="ms-lab">'+row.label+'</div></div>';
+          row.opts.forEach(function(o,oi){
+            var ok=st[key+'_'+oi]===undefined?1:st[key+'_'+oi];
+            html+='<div class="ms-opt'+(ok?' on':'')+'" data-chk="'+key+'_'+oi+'"><span>'+o+'</span>'+MS_CHK+'</div>';
+          });
+        }else if(row.t==='radio'){
+          var sel=st[key]===undefined?row.sel:st[key];
+          html+='<div class="ms-row b"><div class="ms-lab" style="padding-right:90px">'+row.label+'</div><div class="ms-ctl mid">'+msIcons(row.ic)+'</div></div>';
+          row.opts.forEach(function(o,oi){
+            html+='<div class="ms-opt dark'+(sel===oi?' on':'')+'" data-radio="'+key+'_'+oi+'"><span>'+o+'</span>'+MS_CHK+'</div>';
+          });
+        }else if(row.t==='range'){
+          var v=st[key]===undefined?row.val:st[key];
+          var pct=(v-5)/175;
+          var pr2=row.ic?(row.ic.length===2?110:70):16;
+          html+='<div class="ms-row b"><div class="ms-lab" style="padding-right:'+pr2+'px">'+row.label+'</div><div class="ms-ctl mid">'+msIcons(row.ic)+'</div></div>'+
+                '<div class="ms-val" data-val="'+key+'" style="margin-left:'+(39+316*pct-10)+'px">'+v+'</div>'+
+                '<div class="ms-trackwrap" data-tr="'+key+'"><div class="ms-track"></div>'+
+                '<div class="ms-fill" style="width:'+(316*pct)+'px"></div>'+
+                '<div class="ms-knob" style="left:'+(316*pct)+'px"></div>'+
+                '<input class="ms-rng" type="range" min="5" max="180" step="5" value="'+v+'" data-rng="'+key+'"></div>';
+        }
+      });
+      html+='</div></section>';
+    });
+    host.innerHTML=html;
+  }
+  function msOpen(){msRender();document.getElementById('tabMode').hidden=false;['tabAdd','tabStudy','tabSets','tabResult','tabSettings'].forEach(function(id){document.getElementById(id).hidden=true});document.querySelector('header').style.display='none'}
+  function msClose(){document.getElementById('tabMode').hidden=true;setTab('study')}
+  document.getElementById('msBody').addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('[data-sh],[data-sw],[data-chk],[data-radio]'):null;
+    if(!t)return;
+    var st=msState();
+    if(t.hasAttribute('data-sh')){
+      var id=t.getAttribute('data-sh');st['c_'+id]=!st['c_'+id];save();
+      var sec=t.parentNode;sec.classList.toggle('closed',!!st['c_'+id]);
+    }else if(t.hasAttribute('data-sw')){
+      var k=t.getAttribute('data-sw');var off=!t.classList.contains('off');
+      t.classList.toggle('off',off);st[k]=!off;save();
+    }else if(t.hasAttribute('data-chk')){
+      var k2=t.getAttribute('data-chk');var on=!t.classList.contains('on');
+      t.classList.toggle('on',on);st[k2]=on?1:0;save();
+    }else if(t.hasAttribute('data-radio')){
+      var parts=t.getAttribute('data-radio').split('_');var base=parts[0]+'_'+parts[1];
+      st[base]=parseInt(parts[2],10);
+      var opts=t.parentNode.querySelectorAll('[data-radio]');
+      for(var i=0;i<opts.length;i++)opts[i].classList.toggle('on',opts[i]===t);
+      save();
+    }
+  });
+  document.getElementById('msBody').addEventListener('input',function(e){
+    var r=e.target;if(!r.hasAttribute||!r.hasAttribute('data-rng'))return;
+    var key=r.getAttribute('data-rng'),st=msState(),v=parseInt(r.value,10);
+    st[key]=v;save();
+    var wrap=r.parentNode,pct=(v-5)/175;
+    wrap.querySelector('.ms-fill').style.width=(316*pct)+'px';
+    wrap.querySelector('.ms-knob').style.left=(316*pct)+'px';
+    var val=document.querySelector('[data-val="'+key+'"]');
+    if(val){val.textContent=v;val.style.marginLeft=(39+316*pct-10)+'px'}
+  });
+  document.getElementById('msBack').addEventListener('click',msClose);
+
   document.getElementById('bulbBtn').addEventListener('click',function(){toast('Напиши слово или фразу и нажми «Перевести»')});
   document.getElementById('volBtn').addEventListener('click',function(){
     var v=dst.value.trim()||src.value.trim();
