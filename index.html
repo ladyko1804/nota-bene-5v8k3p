@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v33 -->
+<!-- версия v36 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -381,6 +381,23 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
 .qz-ear{display:flex;align-items:center;justify-content:center;padding:6px 0}
 .qz-ear svg{width:56px;height:62px}
 
+
+/* ---- Результат ---- */
+.rs-page{position:absolute;left:0;right:0;top:0;bottom:0;overflow:auto;padding:18px 16px 100px;background:#fff}
+.rs-h{margin:0 0 16px;text-align:center;font-size:23px;font-weight:300;color:#1c313a}
+.rs-rings{display:flex;justify-content:space-between;gap:8px;margin-bottom:18px}
+.rs-ring{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center}
+.rs-ring svg{width:88px;height:88px}
+.rs-num{position:absolute;top:26px;font-size:23px;font-weight:300;color:#1c313a}
+.rs-cap{font-size:15px;color:#8d9aa1;margin-top:-4px}
+.rs-board{border:1px solid #e3e7e8;border-radius:8px;overflow:hidden;background:#fff;margin-bottom:16px}
+.rs-bh{display:flex;align-items:center;justify-content:space-between;background:#1c313a;color:#fff;font-size:15px;letter-spacing:.4px;padding:12px 14px}
+.rs-bh b{font-size:19px;font-weight:500}
+.rs-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid #eef1f2;font-size:17px;color:#22343e}
+.rs-row b{font-weight:400}
+.rs-views{text-align:center;font-size:17px;color:#22343e;padding:10px 0 0}
+.rs-vrow{display:flex;justify-content:space-around;margin-top:12px;font-size:19px;font-weight:300;color:#1c313a}
+
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
 #noteOverlay .backdrop{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.6)}
@@ -559,7 +576,26 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
   </div>
 </main>
 <main id="tabSets" hidden><div class="stub">Раздел «Сеты» соберём, когда пришлёшь его скрин</div></main>
-<main id="tabResult" hidden><div class="stub">Раздел «Результат» соберём, когда пришлёшь его скрин</div></main>
+<main id="tabResult" hidden>
+  <div class="rs-page">
+    <h3 class="rs-h">Выполнение плана</h3>
+    <div class="rs-rings">
+      <div class="rs-ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e7ecee" stroke-width="7"/><circle id="rsR1" cx="48" cy="48" r="42" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 48 48)"/></svg><span id="rsD" class="rs-num">0</span><span class="rs-cap">Сегодня</span></div>
+      <div class="rs-ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e7ecee" stroke-width="7"/><circle id="rsR2" cx="48" cy="48" r="42" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 48 48)"/></svg><span id="rsW" class="rs-num">0</span><span class="rs-cap">Неделя</span></div>
+      <div class="rs-ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e7ecee" stroke-width="7"/><circle id="rsR3" cx="48" cy="48" r="42" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 48 48)"/></svg><span id="rsM" class="rs-num">0</span><span class="rs-cap">Месяц</span></div>
+    </div>
+    <div class="rs-board">
+      <div class="rs-bh">ТЕКУЩИЙ РЕЗУЛЬТАТ <b id="rsTotal">0</b></div>
+      <div class="rs-row"><span>Создано</span><b id="rsCreated">0</b></div>
+      <div class="rs-row"><span>Сложно</span><b id="rsHard">0</b></div>
+      <div class="rs-row"><span>Пройдено</span><b id="rsDone">0</b></div>
+      <div class="rs-row"><span>Изучено</span><b id="rsLearned">0</b></div>
+    </div>
+    <div class="rs-views">Просмотры карточек
+      <div class="rs-vrow"><span id="rsV1">0</span><span id="rsV2">0</span><span id="rsV3">0</span></div>
+    </div>
+  </div>
+</main>
 <main id="tabCardsSet" hidden>
   <div class="ws-head">
     <button class="ws-back" id="csBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button>
@@ -1272,7 +1308,7 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
     zt.classList.toggle('up',st===1);zb.classList.toggle('down',st===-1);
   }
   function cdMark(v){
-    CD.st[CD.i]=v;CD.side=0;
+    CD.st[CD.i]=v;CD.side=0;store.cst=CD.st;store.done=(store.done||0)+1;store.views=(store.views||0)+1;save();
     if(CD.i<CD.list.length-1)CD.i++;else{toast('Колода пройдена: знаю '+Object.keys(CD.st).filter(function(k){return CD.st[k]===1}).length+' из '+CD.list.length);CD.i=0}
     cdRender();
   }
@@ -1379,7 +1415,7 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
       var b=document.createElement('button');b.className='qz-opt';b.innerHTML='<span>'+o.replace(/</g,'&lt;')+'</span>'+sp;
       b.addEventListener('click',function(){
         if(QZ.lock)return;QZ.lock=true;
-        if(o===c.a){b.classList.add('ok');QZ.ok++;
+        if(o===c.a){b.classList.add('ok');QZ.ok++;store.done=(store.done||0)+1;store.views=(store.views||0)+1;save();
           if(QZ.listen){document.getElementById('qzEar').hidden=true;document.getElementById('qzQ').textContent=c.a}}else{b.classList.add('bad');
           Array.prototype.forEach.call(box.children,function(el){if(el.textContent.trim()===c.a)el.classList.add('ok')})}
         document.getElementById('qzKnow').textContent=QZ.ok+'/'+n;
@@ -1400,6 +1436,31 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
     });
   })();
 
+
+  /* ---- Результат ---- */
+  function rsRender(){
+    var cards=(store.set||[]).filter(function(c){return (c.ru||'').trim()&&(c.tr||'').trim()});
+    var st=store.cst||{},known=0,hard=0;
+    Object.keys(st).forEach(function(k){if(st[k]===1)known++;if(st[k]===-1)hard++});
+    var done=store.done||0, views=store.views||0;
+    document.getElementById('rsCreated').textContent=cards.length;
+    document.getElementById('rsHard').textContent=hard;
+    document.getElementById('rsDone').textContent=done;
+    document.getElementById('rsLearned').textContent=known;
+    var total=known||done||cards.length;
+    document.getElementById('rsTotal').textContent=total;
+    var d=store.day||{n:0},w=store.week||{n:0},m=store.month||{n:0};
+    document.getElementById('rsD').textContent=d.n||0;
+    document.getElementById('rsW').textContent=w.n||0;
+    document.getElementById('rsM').textContent=m.n||0;
+    [['rsR1',d.n||0],['rsR2',w.n||0],['rsR3',m.n||0]].forEach(function(x){
+      var el=document.getElementById(x[0]);var p=Math.max(0,Math.min(1,(x[1]||0)/26));el.setAttribute('stroke-dashoffset',String(264*(1-p)));
+    });
+    document.getElementById('rsV1').textContent=views;
+    document.getElementById('rsV2').textContent=views;
+    document.getElementById('rsV3').textContent=views;
+  }
+
   function setTab(name){
     for(var k in tabs){document.getElementById(tabs[k]).hidden=(k!==name)}
     var pfx=document.getElementById('tabProfiles'); if(pfx)pfx.hidden=true;
@@ -1412,6 +1473,7 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
       document.getElementById('back').style.visibility=(name==='add')?'visible':'hidden';
       document.getElementById('bulbBtn').style.visibility=(name==='add')?'visible':'hidden';
     }
+    if(name==='result')rsRender();
     window.scrollTo(0,0);
     store.tab=name;save();
   }
