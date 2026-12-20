@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
 <link rel="apple-touch-icon" href="icon-180.png?v=2">
-<!-- версия v58 -->
+<!-- версия v59 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -439,6 +439,29 @@ main#tabAbout .st2-row{display:flex;align-items:center;justify-content:space-bet
 
 .ver-tag{position:absolute;right:18px;bottom:12px;font-size:15px;color:#9aa8ae}
 .st2-head{position:relative}
+
+/* ---- Сеты карточек ---- */
+main#tabSets{top:0;z-index:24;background:#fff}
+.st3-head{position:relative;height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #e9ecec}
+.st3-head h2{margin:0;font-size:24px;font-weight:300;color:#1c313a;display:flex;align-items:center;gap:6px;line-height:1}
+.st3-bulb{color:#c9a227;display:flex}.st3-bulb svg{width:22px;height:22px}
+.st3-act{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:#22343e;width:64px}
+.st3-ic{display:flex;color:#2d5262}.st3-ic svg{width:30px;height:30px}
+.st3-search{display:flex;align-items:center;gap:10px;margin:14px 14px 10px;background:#eef1f2;border-radius:22px;padding:11px 16px;color:#8fa2ac}
+.st3-search svg{width:19px;height:19px;flex:0 0 auto}
+.st3-search input{flex:1;border:0;background:none;font:inherit;font-size:19px;color:#22343e;outline:none}
+.st3-search input::placeholder{color:#9fb0b8}
+.st3-list{position:absolute;left:0;right:0;top:148px;bottom:0;overflow:auto;padding-bottom:104px}
+.st3-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px 14px 16px;border-bottom:1px solid #f0f2f2}
+.st3-row .tt{font-size:22px;font-weight:400;color:#22343e;line-height:1.15}
+.st3-row .meta{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:16px;color:#22343e}
+.st3-row .meta span{display:flex;align-items:center;gap:5px}
+.st3-row .meta svg{width:19px;height:19px;color:#2d5262}
+.st3-row .meta .aa{color:#2d5262;font-size:17px}
+.st3-row .ds{font-size:16px;color:#6c7d85;line-height:1.25;margin-top:4px}
+.st3-row .side{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.st3-row .cap svg{width:34px;height:30px}
+.st3-row .bar{width:4px;height:30px;border-radius:2px;background:#c9d3d7}
 
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
