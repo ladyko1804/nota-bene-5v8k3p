@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v39 -->
+<!-- версия v40 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -383,57 +383,31 @@ main#tabQuiz{top:0;bottom:0;z-index:40;background:#fff}
 
 
 /* ---- Результат ---- */
-.rs-page{position:absolute;left:0;right:0;top:0;bottom:0;overflow:auto;padding:18px 16px 100px;background:#fff}
-.rs-h{margin:0 0 16px;text-align:center;font-size:23px;font-weight:300;color:#1c313a}
-.rs-rings{display:flex;justify-content:space-between;gap:8px;margin-bottom:18px}
+.rs-page{position:absolute;left:0;right:0;top:56px;bottom:0;overflow:auto;padding:6px 14px 90px;background:#fff}
+.rs-h{margin:2px 0 12px;text-align:center;font-size:26px;font-weight:400;color:#2d5262;letter-spacing:.2px}
+.rs-rings{display:flex;justify-content:space-between;gap:6px;margin-bottom:10px}
 .rs-ring{position:relative;flex:1 1 0;display:flex;flex-direction:column;align-items:center}
-.rs-ring svg{width:88px;height:88px}
-.rs-num{position:absolute;top:26px;font-size:23px;font-weight:300;color:#1c313a}
-.rs-cap{font-size:15px;color:#8d9aa1;margin-top:-4px}
-.rs-board{border:1px solid #e3e7e8;border-radius:8px;overflow:hidden;background:#fff;margin-bottom:16px}
-.rs-bh{display:flex;align-items:center;justify-content:space-between;background:#1c313a;color:#fff;font-size:15px;letter-spacing:.4px;padding:12px 14px}
-.rs-bh b{font-size:19px;font-weight:500}
-.rs-row{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-top:1px solid #eef1f2;font-size:17px;color:#22343e}
-.rs-row b{font-weight:400}
-.rs-views{text-align:center;font-size:17px;color:#22343e;padding:10px 0 0}
-.rs-vrow{display:flex;justify-content:space-around;margin-top:12px;font-size:19px;font-weight:300;color:#1c313a}
-
-
-/* ---- Сеты карточек ---- */
-main#tabSets{top:0;z-index:24;background:#fff}
-.st3-head{position:relative;height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid #e9ecec}
-.st3-head h2{margin:0;font-size:24px;font-weight:300;color:#1c313a;display:flex;align-items:center;gap:6px;line-height:1}
-.st3-bulb{color:#c9a227;display:flex}.st3-bulb svg{width:22px;height:22px}
-.st3-act{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:#22343e;width:64px}
-.st3-ic{display:flex;color:#2d5262}.st3-ic svg{width:30px;height:30px}
-.st3-search{display:flex;align-items:center;gap:10px;margin:14px 14px 10px;background:#eef1f2;border-radius:22px;padding:11px 16px;color:#8fa2ac}
-.st3-search svg{width:19px;height:19px;flex:0 0 auto}
-.st3-search input{flex:1;border:0;background:none;font:inherit;font-size:19px;color:#22343e;outline:none}
-.st3-search input::placeholder{color:#9fb0b8}
-.st3-list{position:absolute;left:0;right:0;top:148px;bottom:0;overflow:auto}
-.st3-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 12px 14px 16px;border-bottom:1px solid #f0f2f2}
-.st3-row .tt{font-size:22px;font-weight:400;color:#22343e;line-height:1.15}
-.st3-row .meta{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:16px;color:#22343e}
-.st3-row .meta span{display:flex;align-items:center;gap:5px}
-.st3-row .meta svg{width:19px;height:19px;color:#2d5262}
-.st3-row .meta .aa{color:#2d5262;font-size:17px}
-.st3-row .ds{font-size:16px;color:#6c7d85;line-height:1.25;margin-top:4px}
-.st3-row .side{display:flex;align-items:center;gap:8px;flex:0 0 auto}
-.st3-row .cap svg{width:34px;height:30px}
-.st3-row .bar{width:4px;height:30px;border-radius:2px;background:#c9d3d7}
-
-
-.ovl{position:absolute;left:0;top:0;right:0;bottom:0;z-index:52}
-.ovl .nbody{display:flex;flex-direction:column;padding:18px 20px;gap:12px;flex:1;overflow:auto}
-.alt-sel{width:100%;font:inherit;font-size:19px;padding:14px 12px;border:1px solid #d9dee0;border-radius:10px;background:#fff;color:#22343e}
-.alt-row{display:flex;gap:8px}
-.alt-row input{flex:1;font:inherit;font-size:17px;padding:12px;border:1px solid #d9dee0;border-radius:10px;outline:none;color:#22343e}
-.alt-row button{width:44px;font-size:24px;border:1px solid #d9dee0;border-radius:10px;background:#fff;color:#2d5262}
-.nbtn{margin-top:auto;align-self:center;width:100%;max-width:300px;height:50px;border:0;border-radius:25px;background:#c9a227;color:#fff;font:inherit;font-size:19px}
-.pos-list{display:flex;flex-direction:column;gap:8px}
-.pos-opt{display:flex;align-items:center;justify-content:space-between;width:100%;border:1px solid #e3e7e8;border-radius:10px;background:#fff;font:inherit;font-size:19px;color:#22343e;padding:14px 16px;text-align:left}
-.pos-opt.on{border-color:#c9a227;background:#fdf6e3}
-
+.rs-ring svg{width:86px;height:86px}
+.rs-num{position:absolute;top:27px;font-size:23px;font-weight:400;color:#2d5262}
+.rs-cap{font-size:17px;color:#22343e;margin-top:2px}
+.rs-tbl{border:1.6px solid #2d5262;background:#fff}
+.rs-thead{display:flex;align-items:stretch;border-bottom:1.6px solid #2d5262;font-size:20px;color:#2d5262}
+.rs-thead span{flex:1;padding:12px 10px;letter-spacing:.6px;display:flex;align-items:center}
+.rs-thead b{width:120px;background:#2d5262;color:#fff;font-size:22px;font-weight:400;display:flex;align-items:center;justify-content:center}
+.rs-trow{display:flex;align-items:center;border-bottom:1.6px solid #2d5262;font-size:21px;color:#22343e;min-height:52px}
+.rs-trow:last-child{border-bottom:0}
+.rs-trow span{flex:1;padding:10px 10px}
+.rs-trow b{width:120px;text-align:center;font-weight:400;font-size:26px;color:#22343e;border-left:1.6px solid #2d5262;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.rs-trow.rs-th{color:#2d5262;min-height:48px}
+.rs-trow.rs-th span:first-child{border-right:0}
+.rs-trow.rs-th span:last-child{width:120px;flex:0 0 120px;text-align:right;border-left:1.6px solid #2d5262;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-size:21px}
+.rs-views{text-align:center;font-size:26px;font-weight:400;color:#2d5262;margin-top:16px}
+.rs-vrow{display:flex;align-items:center;justify-content:space-around;margin-top:8px}
+.rs-vl,.rs-vr{display:flex;flex-direction:column;align-items:center;font-size:20px;gap:2px}
+.rs-vl small,.rs-vr small{font-size:16px}
+.rs-vl{color:#2d5262}.rs-vl b{font-weight:400;font-size:24px}
+.rs-vr{color:#e0806a}.rs-vr b{font-weight:400;font-size:24px}
+.rs-vring svg{width:54px;height:54px}
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
 #noteOverlay .backdrop{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.6)}
@@ -624,19 +598,23 @@ main#tabSets{top:0;z-index:24;background:#fff}
   <div class="rs-page">
     <h3 class="rs-h">Выполнение плана</h3>
     <div class="rs-rings">
-      <div class="rs-ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e7ecee" stroke-width="7"/><circle id="rsR1" cx="48" cy="48" r="42" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 48 48)"/></svg><span id="rsD" class="rs-num">0</span><span class="rs-cap">Сегодня</span></div>
-      <div class="rs-ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e7ecee" stroke-width="7"/><circle id="rsR2" cx="48" cy="48" r="42" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 48 48)"/></svg><span id="rsW" class="rs-num">0</span><span class="rs-cap">Неделя</span></div>
-      <div class="rs-ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="42" fill="none" stroke="#e7ecee" stroke-width="7"/><circle id="rsR3" cx="48" cy="48" r="42" fill="none" stroke="#c9a227" stroke-width="7" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 48 48)"/></svg><span id="rsM" class="rs-num">0</span><span class="rs-cap">Месяц</span></div>
+      <div class="rs-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#e3e8ea" stroke-width="9"/><circle id="rsR1" cx="50" cy="50" r="42" fill="none" stroke="#c9a227" stroke-width="9" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg><span id="rsD" class="rs-num">0</span><span class="rs-cap">Сегодня</span></div>
+      <div class="rs-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#e3e8ea" stroke-width="9"/><circle id="rsR2" cx="50" cy="50" r="42" fill="none" stroke="#a03a3a" stroke-width="9" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg><span id="rsW" class="rs-num">0</span><span class="rs-cap">Неделя</span></div>
+      <div class="rs-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#e3e8ea" stroke-width="9"/><circle id="rsR3" cx="50" cy="50" r="42" fill="none" stroke="#2d5262" stroke-width="9" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)"/></svg><span id="rsM" class="rs-num">0</span><span class="rs-cap">Месяц</span></div>
     </div>
-    <div class="rs-board">
-      <div class="rs-bh">ТЕКУЩИЙ РЕЗУЛЬТАТ <b id="rsTotal">0</b></div>
-      <div class="rs-row"><span>Создано</span><b id="rsCreated">0</b></div>
-      <div class="rs-row"><span>Сложно</span><b id="rsHard">0</b></div>
-      <div class="rs-row"><span>Пройдено</span><b id="rsDone">0</b></div>
-      <div class="rs-row"><span>Изучено</span><b id="rsLearned">0</b></div>
+    <div class="rs-tbl">
+      <div class="rs-thead"><span>ТЕКУЩИЙ РЕЗУЛЬТАТ</span><b id="rsTotal">0</b></div>
+      <div class="rs-trow rs-th"><span></span><span>Карточек</span></div>
+      <div class="rs-trow"><span>Создано</span><b id="rsCreated">0</b></div>
+      <div class="rs-trow"><span>Скачано</span><b id="rsDl">0</b></div>
+      <div class="rs-trow"><span>Просмотрено</span><b id="rsViewed">0</b></div>
+      <div class="rs-trow"><span>Выучено</span><b id="rsLearned">0</b></div>
     </div>
-    <div class="rs-views">Просмотры карточек
-      <div class="rs-vrow"><span id="rsV1">0</span><span id="rsV2">0</span><span id="rsV3">0</span></div>
+    <div class="rs-views">Просмотры карточек</div>
+    <div class="rs-vrow">
+      <span class="rs-vl"><small>Тестирование</small><b id="rsV1">0</b></span>
+      <span class="rs-vring"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="20" fill="none" stroke="#e3e8ea" stroke-width="6"/><circle id="rsVA" cx="26" cy="26" r="20" fill="none" stroke="#2d5262" stroke-width="6" stroke-dasharray="126" stroke-dashoffset="126" transform="rotate(-90 26 26)"/><circle id="rsVB" cx="26" cy="26" r="20" fill="none" stroke="#e0806a" stroke-width="6" stroke-dasharray="126" stroke-dashoffset="126" transform="rotate(-90 26 26)"/></svg></span>
+      <span class="rs-vr"><small>Запоминание</small><b id="rsV2">0</b></span>
     </div>
   </div>
 </main>
@@ -1377,7 +1355,7 @@ main#tabSets{top:0;z-index:24;background:#fff}
     zt.classList.toggle('up',st===1);zb.classList.toggle('down',st===-1);
   }
   function cdMark(v){
-    CD.st[CD.i]=v;CD.side=0;store.cst=CD.st;store.done=(store.done||0)+1;store.views=(store.views||0)+1;save();
+    CD.st[CD.i]=v;CD.side=0;store.cst=CD.st;store.done=(store.done||0)+1;store.views=(store.views||0)+1;store.vm=(store.vm||0)+1;save();
     if(CD.i<CD.list.length-1)CD.i++;else{toast('Колода пройдена: знаю '+Object.keys(CD.st).filter(function(k){return CD.st[k]===1}).length+' из '+CD.list.length);CD.i=0}
     cdRender();
   }
@@ -1484,7 +1462,7 @@ main#tabSets{top:0;z-index:24;background:#fff}
       var b=document.createElement('button');b.className='qz-opt';b.innerHTML='<span>'+o.replace(/</g,'&lt;')+'</span>'+sp;
       b.addEventListener('click',function(){
         if(QZ.lock)return;QZ.lock=true;
-        if(o===c.a){b.classList.add('ok');QZ.ok++;store.done=(store.done||0)+1;store.views=(store.views||0)+1;save();
+        if(o===c.a){b.classList.add('ok');QZ.ok++;store.done=(store.done||0)+1;store.views=(store.views||0)+1;store.vt=(store.vt||0)+1;save();
           if(QZ.listen){document.getElementById('qzEar').hidden=true;document.getElementById('qzQ').textContent=c.a}}else{b.classList.add('bad');
           Array.prototype.forEach.call(box.children,function(el){if(el.textContent.trim()===c.a)el.classList.add('ok')})}
         document.getElementById('qzKnow').textContent=QZ.ok+'/'+n;
@@ -1509,92 +1487,29 @@ main#tabSets{top:0;z-index:24;background:#fff}
   /* ---- Результат ---- */
   function rsRender(){
     var cards=(store.set||[]).filter(function(c){return (c.ru||'').trim()&&(c.tr||'').trim()});
-    var st=store.cst||{},known=0,hard=0;
-    Object.keys(st).forEach(function(k){if(st[k]===1)known++;if(st[k]===-1)hard++});
-    var done=store.done||0, views=store.views||0;
+    var st=store.cst||{},known=0;
+    Object.keys(st).forEach(function(k){if(st[k]===1)known++});
+    var done=store.done||0, views=store.views||0, vt=store.vt||0, vm=store.vm||0;
     document.getElementById('rsCreated').textContent=cards.length;
-    document.getElementById('rsHard').textContent=hard;
-    document.getElementById('rsDone').textContent=done;
+    document.getElementById('rsDl').textContent=(store.dl||0);
+    document.getElementById('rsViewed').textContent=views;
     document.getElementById('rsLearned').textContent=known;
-    var total=known||done||cards.length;
-    document.getElementById('rsTotal').textContent=total;
+    document.getElementById('rsTotal').textContent=done;
     var d=store.day||{n:0},w=store.week||{n:0},m=store.month||{n:0};
     document.getElementById('rsD').textContent=d.n||0;
     document.getElementById('rsW').textContent=w.n||0;
     document.getElementById('rsM').textContent=m.n||0;
-    [['rsR1',d.n||0],['rsR2',w.n||0],['rsR3',m.n||0]].forEach(function(x){
-      var el=document.getElementById(x[0]);var p=Math.max(0,Math.min(1,(x[1]||0)/26));el.setAttribute('stroke-dashoffset',String(264*(1-p)));
+    [['rsR1',d.n||0,41],['rsR2',w.n||0,26],['rsR3',m.n||0,26]].forEach(function(x){
+      var el=document.getElementById(x[0]);var p=Math.max(0,Math.min(1,(x[1]||0)/x[2]));el.setAttribute('stroke-dashoffset',String(264*(1-p*0.75)));
     });
-    document.getElementById('rsV1').textContent=views;
-    document.getElementById('rsV2').textContent=views;
-    document.getElementById('rsV3').textContent=views;
+    document.getElementById('rsV1').textContent=vt;
+    document.getElementById('rsV2').textContent=vm;
+    var tot=vt+vm||1;
+    var a=document.getElementById('rsVA'),b2=document.getElementById('rsVB');
+    a.setAttribute('stroke-dashoffset',String(126*(1-Math.min(1,vt/tot))));
+    b2.setAttribute('stroke-dasharray',String(126*Math.min(1,vt/tot))+' 126');
+    b2.setAttribute('stroke-dashoffset',String(-126*Math.min(1,vt/tot)));
   }
-
-
-  /* ---- Сеты карточек ---- */
-  var CAPSVG='<svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M18 5 2.6 12.6 18 20.2l15.4-7.6L18 5Z"/><path d="M8.4 16.6v5.2c0 2 4.3 3.6 9.6 3.6s9.6-1.6 9.6-3.6v-5.2"/></svg>';
-  function st3Row(o){
-    var m='<span><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="5" width="10.5" height="15" rx="1.4" transform="rotate(-14 9 12)"/><rect x="7.6" y="3.4" width="10.5" height="15" rx="1.4" transform="rotate(14 13 11)"/><rect x="8.4" y="3.2" width="10.5" height="15" rx="1.4"/></svg>'+o.n+'</span>'+
-      '<span class="aa">Aa '+o.w+'</span>'+
-      '<span><svg viewBox="0 0 24 22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.6c5 0 9 3.4 9 7.6s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L4.4 21l1-4.2C4 15.4 3 13.4 3 11.2c0-4.2 4-7.6 9-7.6Z"/></svg>'+o.p+'</span>';
-    return '<div class="st3-row"><div><div class="tt">'+o.t+'</div>'+(o.d?'<div class="ds">'+o.d+'</div>':'')+'<div class="meta">'+(o.pre?o.pre:'')+m+'</div></div>'+
-      '<div class="side"><span class="cap" style="color:'+o.c+'">'+CAPSVG+'</span><span class="bar" style="background:'+o.c+'"></span></div></div>';
-  }
-  function st3Render(){
-    var cards=(store.set||[]).filter(function(c){return (c.ru||'').trim()&&(c.tr||'').trim()});
-    var st=store.cst||{},k=0,h=0,rep=0;
-    Object.keys(st).forEach(function(i){if(st[i]===1)k++;else if(st[i]===-1)h++;else if(st[i]===2)rep++});
-    var words=cards.filter(function(c){return c.ru.indexOf(' ')<0}).length;
-    var q=(document.getElementById('st3q').value||'').toLowerCase();
-    var all=[{t:'Все карточки',n:cards.length,w:words,p:cards.length-words,d:'Карточки из всех сетов. Пользуйтесь поиском!',c:'#2d5262'}];
-    if(k)all.push({t:'Знаю',n:k,w:0,p:k,d:'Карточки из всех сетов. Пользуйтесь поиском!',c:'#3f8a44'});
-    if(h)all.push({t:'Сложно',n:h,w:0,p:h,d:'Карточки из всех сетов. Пользуйтесь поиском!',c:'#a05a2c'});
-    if(rep)all.push({t:'Повторить',n:rep,w:0,p:rep,d:'Карточки из всех сетов. Пользуйтесь поиском!',c:'#c9a227'});
-    (store.sets||[]).forEach(function(st2){all.push({t:st2.t,n:st2.n||0,w:st2.w||0,p:(st2.n||0)-(st2.w||0),d:st2.d||'',c:'#8d9aa1'})});
-    all.push({t:'Мои слова',n:cards.length,w:words,p:cards.length-words,d:'Ваш первый сет для созданных карточек',c:'#c9a227'});
-    document.getElementById('st3List').innerHTML=all.filter(function(o){return !q||o.t.toLowerCase().indexOf(q)>=0}).map(st3Row).join('');
-  }
-  (function(){
-    var q=document.getElementById('st3q');if(q)q.addEventListener('input',st3Render);
-  })();
-
-
-  /* ---- Другие переводы и Часть речи ---- */
-  var POS=['Существительное','Прилагательное','Глагол','Местоимение','Наречие','Союз','Фраза'];
-  (function(){
-    var altOv=document.getElementById('altOverlay'),posOv=document.getElementById('posOverlay');
-    function alts(){store.alts=store.alts||[];return store.alts}
-    function fillAlt(){
-      var sel=document.getElementById('altSelect'),cur=(document.getElementById('dst').value||'').trim();
-      var list=alts().slice();
-      if(cur&&list.indexOf(cur)<0)list.unshift(cur);
-      sel.innerHTML=list.map(function(a){return '<option>'+a.replace(/</g,'&lt;')+'</option>'}).join('');
-    }
-    document.getElementById('otherBtn').onclick=function(){fillAlt();altOv.hidden=false};
-    ['altClose','altBack'].forEach(function(id){document.getElementById(id).onclick=function(){altOv.hidden=true}});
-    document.getElementById('altAdd').onclick=function(){
-      var v=document.getElementById('altNew').value.trim();if(!v)return;
-      if(alts().indexOf(v)<0)alts().push(v);document.getElementById('altNew').value='';fillAlt();
-      document.getElementById('altSelect').value=v;save();
-    };
-    document.getElementById('altApply').onclick=function(){
-      var v=document.getElementById('altSelect').value||'';
-      document.getElementById('dst').value=v;altOv.hidden=true;toast('Перевод применён');
-    };
-    function fillPos(){
-      var cur=store.pos||'';
-      document.getElementById('posList').innerHTML=POS.map(function(p){
-        return '<button class="pos-opt'+(p===cur?' on':'')+'" data-p="'+p+'"><span>'+p+'</span>'+(p===cur?'<span>✓</span>':'')+'</button>'}).join('');
-      document.getElementById('posList').querySelectorAll('.pos-opt').forEach(function(b){
-        b.onclick=function(){store.pos=b.getAttribute('data-p');save();fillPos()};
-      });
-    }
-    function openPos(){fillPos();posOv.hidden=false}
-    ['posClose','posBack'].forEach(function(id){document.getElementById(id).onclick=function(){posOv.hidden=true}});
-    document.getElementById('posOk').onclick=function(){posOv.hidden=true;toast(store.pos?('Часть речи: '+store.pos):'Часть речи не выбрана')};
-    var dd=document.getElementById('dotsDst');if(dd)dd.addEventListener('click',openPos);
-  })();
-
   function setTab(name){
     for(var k in tabs){document.getElementById(tabs[k]).hidden=(k!==name)}
     var pfx=document.getElementById('tabProfiles'); if(pfx)pfx.hidden=true;
