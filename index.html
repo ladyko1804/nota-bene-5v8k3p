@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v10 -->
+<!-- версия v12 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -23,7 +23,7 @@ svg{display:block}
 header{position:sticky;top:0;z-index:20;height:56px;background:#fff;border-bottom:1px solid #eceeee}
 header .back{position:absolute;left:19.4px;top:7px;width:13px;height:35px;color:#7d919c}
 header .back svg{width:13px;height:35px}
-header h1{position:absolute;left:0;right:0;top:12.1px;margin:0;padding-left:20.2px;display:flex;justify-content:center;align-items:flex-start;gap:7.5px;font-size:25px;font-weight:300;line-height:1;color:#16222a;letter-spacing:.14px;white-space:nowrap}
+header h1{position:absolute;left:0;right:0;top:12.1px;margin:0;padding-left:21.4px;display:flex;justify-content:center;align-items:flex-start;gap:8px;font-size:25.35px;font-weight:300;line-height:1;color:#16222a;letter-spacing:-.05px;white-space:nowrap}
 header h1 .bulb{width:21.4px;height:28.4px;margin-top:-8.7px;color:#c9a227;flex:0 0 21.4px}
 header h1 .bulb svg{width:21.4px;height:28.4px}
 
@@ -35,15 +35,15 @@ main.screen{position:relative;display:block;padding-top:14px}
 .c1{height:261.7px;margin-top:0}
 .c2{height:294.1px;margin-top:6.1px}
 
-.lang{position:absolute;left:20.4px;top:18.2px;font-size:16px;line-height:1;color:#b9c1c4}
+.lang{position:absolute;left:20.4px;top:17.8px;font-size:17px;line-height:1;color:#b9c1c4}
 .card textarea{position:absolute;left:66px;width:204px;top:9px;height:120px;border:0;outline:0;resize:none;background:transparent;padding:0;font-family:inherit;font-weight:300;font-size:24.4px;line-height:31.2px;color:#26343c;overflow:hidden}
 .card textarea::placeholder{color:#b6bebf;opacity:1}
 .x{position:absolute;left:307.1px;top:35.9px;width:27.5px;height:27.5px;color:#405156}
 .x svg{width:27.5px;height:27.5px}
-.copy{position:absolute;left:8px;width:40px;height:25px;color:#3b4d53}
-.copy svg{width:40px;height:25px}
-.mic{position:absolute;left:308.3px;width:22px;height:27px;color:#3b4d51}
-.mic svg{width:22px;height:27px}
+.copy{position:absolute;left:7.6px;width:41.8px;height:26.2px;color:#3b4d53}
+.copy svg{width:41.8px;height:26.2px}
+.mic{position:absolute;left:307.9px;width:23.2px;height:27px;color:#3b4d51}
+.mic svg{width:23.2px;height:27px}
 .chev{position:absolute;left:308.7px;top:200.6px;width:21.5px;height:20.6px;color:#cbd3d7}
 .chev svg{width:21.5px;height:20.6px}
 .dots{position:absolute;left:0.6px;width:54px;height:53.8px;background:#2d5262;border-radius:2px 4px 4px 6px;display:flex;align-items:center;justify-content:center;gap:3px}
@@ -65,17 +65,17 @@ main.screen{position:relative;display:block;padding-top:14px}
 
 /* ---- кнопка Перевести: 231x63 ---- */
 .pillwrap{position:absolute;left:0;right:0;top:268.7px;height:0;display:flex;justify-content:center;z-index:3;pointer-events:none}
-.pill{pointer-events:auto;position:relative;display:flex;align-items:center;width:231.2px;height:62.8px;padding:0 0 0 39.3px;border-radius:31.4px;background:#fff;box-shadow:0 3px 15px rgba(30,50,60,.20);color:#324b54;font-size:20.5px;font-weight:400;letter-spacing:.35px;line-height:1}
+.pill{pointer-events:auto;position:relative;display:flex;align-items:center;width:231.2px;height:62.8px;padding:0 0 0 39.3px;border-radius:31.4px;background:#fff;box-shadow:0 3px 15px rgba(30,50,60,.20);color:#324b54;font-size:21.3px;font-weight:400;letter-spacing:.35px;line-height:1}
 .pill .rf{width:31.3px;height:27px;flex:0 0 31.3px}
 .pill .rf svg{width:31.3px;height:27px}
-.pill .pt{margin-left:10.1px}
+.pill .pt{margin-left:9.4px}
 .pill .pt sup{font-size:11px;vertical-align:super;margin-left:2px;font-weight:300}
 
 /* ---- сохранить в сет: 293 + 67 ---- */
 .save{position:relative;margin:16.4px 12.5px 0 12px;height:69.5px}
 .savebox{position:absolute;left:0;top:0;bottom:0;width:293px;border-radius:8px;background:#fff;box-shadow:0 1px 7px rgba(45,70,82,.13);padding:4.4px 14px 0 12.6px;text-align:left}
 .savebox small{display:block;font-size:15.5px;line-height:1;color:#929da2}
-.savebox b{display:block;margin-top:3.5px;font-size:18.5px;font-weight:400;line-height:1;color:#2c4249;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.savebox b{display:block;margin-top:3.5px;font-size:19px;font-weight:500;line-height:1;color:#2c4249;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .check{position:absolute;right:0;top:0;bottom:0;width:67px;border-radius:8px;background:#fff;box-shadow:0 1px 7px rgba(45,70,82,.13);display:flex;align-items:center;justify-content:center;color:#2e4e5d}
 .check svg{width:46px;height:29.5px;transform:translateY(-1.5px)}
 
@@ -104,7 +104,7 @@ body{padding-bottom:88px}
 
 <header>
   <button class="back" id="back" aria-label="Назад">
-    <svg viewBox="0 0 13 36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.9 1.7 2 18l8.9 16.3"/></svg>
+    <svg viewBox="0 0 13 36" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.7 1.7 2 18l8.7 16.3"/></svg>
   </button>
   <h1>Карточка<span class="bulb" id="bulbBtn" role="button" aria-label="Подсказка">
       <svg viewBox="2 0 20.5 27" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
