@@ -8,7 +8,7 @@
 <title>Nota Bene</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg">
-<!-- версия v25 -->
+<!-- версия v26 -->
 <style>
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Roboto';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/roboto-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -284,6 +284,36 @@ main#tabWalkSet, main#tabWalk{top:0;bottom:0;z-index:40}
 .wk-foot button{width:56px;height:46px;display:flex;align-items:center;justify-content:center;color:#22343e}
 .wk-foot button svg{width:28px;height:28px}
 .wk-foot button.eye{background:#c9a227;border-radius:6px;color:#fff}
+
+
+/* ---- вкладка «Настройки» и «Профили языков» ---- */
+#tabSettings{position:absolute;left:0;right:0;top:0;bottom:0;z-index:24;background:#fff}
+.st2-head{position:absolute;left:0;right:0;top:0;height:62px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.07);z-index:2}
+.st2-head h2{margin:0;font-size:26.5px;font-weight:300;line-height:1;color:#1c313a}
+.st2-head .b{position:absolute;left:14px;top:0;bottom:0;width:36px;display:flex;align-items:center;justify-content:center;color:#8fa2ac}
+.st2-head .b svg{width:15px;height:30px}
+.st2-head .create{position:absolute;right:10px;top:0;bottom:0;padding:0 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#8a969c;font-size:11px;line-height:1}
+.st2-head .create svg{width:24px;height:24px}
+.st2-list{position:absolute;left:0;right:0;top:62px;bottom:87.5px;overflow-y:auto}
+.st2-row{display:flex;align-items:center;width:100%;text-align:left;padding:20px 16px 20px 20px;border-bottom:1px solid #efe6cf}
+.st2-row .t{font-size:21px;font-weight:300;line-height:1.2;color:#22343e}
+.st2-row .ch{margin-left:auto;display:flex}
+.st2-row .ch svg{width:10px;height:18px}
+.st2-row .rf{margin-left:auto;width:42px;height:42px;border-radius:8px;background:#a83b3b;color:#fff;display:flex;align-items:center;justify-content:center}
+.st2-row .rf svg{width:28px;height:28px}
+#tabProfiles{position:absolute;left:0;top:0;right:0;bottom:0;z-index:25;background:#fff}
+.pf-item{padding:8px 16px 10px 48px;position:relative;border-bottom:1px solid #efe6cf}
+.pf-star{position:absolute;left:14px;top:12px;width:26px;height:26px;color:#c9c9c4}
+.pf-star.on{color:#d9a72b}
+.pf-star svg{width:26px;height:26px}
+.pf-name{font-size:21.5px;font-weight:300;line-height:1.2;color:#22343e}
+.pf-edit{position:absolute;right:14px;top:10px;width:30px;height:30px;color:#6f7c84}
+.pf-edit svg{width:30px;height:30px}
+.pf-line{display:flex;align-items:center;padding:5px 0;font-size:17px;color:#9aa1a4}
+.pf-line .v{margin-left:auto;color:#22343e;font-size:19px;display:flex;align-items:center;gap:8px}
+.pf-line .fl{font-size:18px}
+.pf-stats{display:flex;gap:22px;font-size:16.5px;color:#b3b6b3;padding:6px 0 2px}
+.pf-stats b{font-weight:400;color:#8e9496;margin-left:4px}
 
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
@@ -564,7 +594,24 @@ main#tabWalkSet, main#tabWalk{top:0;bottom:0;z-index:40}
     <div class="ms-body" id="msBody"></div>
   </div>
 </main>
-<main id="tabSettings" hidden><div class="stub">Раздел «Настройки» соберём, когда пришлёшь его скрин</div></main>
+<main id="tabSettings" hidden>
+  <div class="st2-head"><h2>Настройки</h2></div>
+  <div class="st2-list">
+    <button class="st2-row" id="stProfiles"><span class="t">Языковые профили</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
+    <button class="st2-row" id="stModes"><span class="t">Запоминание &amp; Тестирование</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#a53a3a" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
+    <button class="st2-row" id="stRemind"><span class="t">Напоминания и цели</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#a53a3a" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
+    <button class="st2-row" id="stVer"><span class="t">Версия, язык, тема</span><span class="rf"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 10.4A9.6 9.6 0 0 1 23 7.2M23.2 2.4v5.4h-5.4"/><path d="M22.6 17.6A9.6 9.6 0 0 1 5 20.8M4.8 25.6v-5.4h5.4"/></svg></span></button>
+  </div>
+</main>
+<main id="tabProfiles" hidden>
+  <div class="st2-head">
+    <button class="b" id="pfBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button>
+    <h2>Профили языков</h2>
+    <button class="create" id="pfCreate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.6h10l4 4v12.8H5z"/><path d="M15 3.6v4h4M12 10.4v6M9 13.4h6"/></svg>Создать</button>
+  </div>
+  <div class="st2-list" id="pfList"></div>
+</main>
+
 
 <nav id="nav">
   <button data-tab="add" class="on">
@@ -991,6 +1038,48 @@ main#tabWalkSet, main#tabWalk{top:0;bottom:0;z-index:40}
     document.getElementById('wkPos').textContent='1/'+(WK.list.length||1);
   })}
 
+
+  /* ---------- Языковые профили ---------- */
+  var LANG={ru:{n:'Русский',f:'🇷🇺',c:'Ru'},en:{n:'Английский',f:'🇬🇧',c:'En'},it:{n:'Итальянский',f:'🇮🇹',c:'It'}};
+  var DEF_PROFILES=[
+    {id:'ru-ru',b:'ru',t:'ru'},{id:'ru-en',b:'ru',t:'en'},{id:'en-ru',b:'en',t:'ru'},
+    {id:'ru-it',b:'ru',t:'it'},{id:'it-ru',b:'it',t:'ru'},{id:'en-it',b:'en',t:'it'}
+  ];
+  function pfGet(){
+    if(!store.profiles)store.profiles=JSON.parse(JSON.stringify(DEF_PROFILES));
+    if(!store.profile)store.profile='ru-ru';
+    return store.profiles;
+  }
+  function pfRender(){
+    var list=pfGet(),cards=(store.set||[]),host=document.getElementById('pfList'),h='';
+    var words=cards.filter(function(c){return (c.ru||'').indexOf(' ')<0}).length;
+    list.forEach(function(pr){
+      var on=pr.id===store.profile;
+      h+='<div class="pf-item" data-id="'+pr.id+'">'+
+         '<button class="pf-star'+(on?' on':'')+'" data-star="'+pr.id+'" aria-label="Сделать активным"><svg viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.5 6.2 20.6l1.1-6.5L2.6 9.5l6.5-.9z"/></svg></button>'+
+         '<div class="pf-name">'+LANG[pr.b].c+'-'+LANG[pr.t].c+'</div>'+
+         '<button class="pf-edit" data-edit="'+pr.id+'" aria-label="Изменить"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="4" width="22" height="22" rx="2"/><path d="M9 21c1-2.4 2.2-3.7 4-4.4l6.4-6.4 2.4 2-6.4 6.4c-.7 1.9-2.3 3-4.4 3.6z"/></svg></button>'+
+         '<div class="pf-line"><span>Базовый язык</span><span class="v"><span class="fl">'+LANG[pr.b].f+'</span>'+LANG[pr.b].n+'</span></div>'+
+         '<div class="pf-line"><span>Изучаемый язык</span><span class="v"><span class="fl">'+LANG[pr.t].f+'</span>'+LANG[pr.t].n+'</span></div>'+
+         '<div class="pf-stats"><span>Карточек<b>'+(on?cards.length:0)+'</b></span><span>Слов<b>'+(on?words:0)+'</b></span><span>Фраз<b>'+(on?cards.length-words:0)+'</b></span></div>'+
+         '</div>';
+    });
+    host.innerHTML=h;
+  }
+  function pfOpen(){pfRender();document.getElementById('tabProfiles').hidden=false;document.getElementById('tabSettings').hidden=true;document.querySelector('header').style.display='none';var nb=document.querySelectorAll('#nav button');for(var i=0;i<nb.length;i++)nb[i].classList.toggle('on',nb[i].getAttribute('data-tab')==='settings')}
+  document.getElementById('stProfiles').addEventListener('click',pfOpen);
+  document.getElementById('stModes').addEventListener('click',msOpen);
+  document.getElementById('stRemind').addEventListener('click',function(){toast('Напоминания и цели — пришли скрин или видео')});
+  document.getElementById('stVer').addEventListener('click',function(){toast('Версия, язык, тема — пришли скрин')});
+  document.getElementById('pfBack').addEventListener('click',function(){document.getElementById('tabProfiles').hidden=true;setTab('settings')});
+  document.getElementById('pfCreate').addEventListener('click',function(){toast('Создать профиль — пришли скрин или видео, как это в оригинале')});
+  document.getElementById('pfList').addEventListener('click',function(e){
+    var st=e.target.closest?e.target.closest('[data-star]'):null;
+    if(st){store.profile=st.getAttribute('data-star');save();pfRender();var pr=pfGet().filter(function(x){return x.id===store.profile})[0];toast('Профиль: '+LANG[pr.b].c+'-'+LANG[pr.t].c);return}
+    var ed=e.target.closest?e.target.closest('[data-edit]'):null;
+    if(ed){toast('Редактирование профиля — пришли скрин')}
+  });
+
   document.getElementById('bulbBtn').addEventListener('click',function(){toast('Напиши слово или фразу и нажми «Перевести»')});
   document.getElementById('volBtn').addEventListener('click',function(){
     var v=dst.value.trim()||src.value.trim();
@@ -1011,6 +1100,7 @@ main#tabWalkSet, main#tabWalk{top:0;bottom:0;z-index:40}
   var tabs={add:'tabAdd',study:'tabStudy',sets:'tabSets',result:'tabResult',settings:'tabSettings'};
   function setTab(name){
     for(var k in tabs){document.getElementById(tabs[k]).hidden=(k!==name)}
+    var pfx=document.getElementById('tabProfiles'); if(pfx)pfx.hidden=true;
     var bs=document.querySelectorAll('#nav button');
     for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-tab')===name)}
     var hdr=document.querySelector('header');
