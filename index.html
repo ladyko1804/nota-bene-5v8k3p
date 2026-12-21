@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v89 -->
+<!-- версия v90 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -2040,7 +2040,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     var to=(t==='ru'?'ru':'en'),from=(t==='ru'?'en':'ru');
     var px=(stt.keys.proxy||'').trim();
     if(px){
-      return trFetch(px,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({provider:'yandex',key:k,folder:fid,text:text,target:to.toUpperCase(),source:from.toUpperCase()})},6000).then(function(j){
+      return trFetch(px,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({provider:'yandex',key:k,folder:fid,text:text,target:to,source:from})},6000).then(function(j){
         if(j&&j.translations&&j.translations[0])return j.translations[0].text;
         throw new Error((j&&j.message)||'Яндекс не ответил');
       });
