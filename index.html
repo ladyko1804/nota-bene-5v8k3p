@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v93 -->
+<!-- версия v94 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -521,6 +521,9 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 .tr-actions{display:flex;gap:8px;margin:12px 0}
 .tr-btn{flex:1;height:50px;border:0;border-radius:25px;background:#2d5262;color:#fff;font:inherit;font-size:17px}
 .tr-btn.g{background:#c9a227}
+.tr-lock{display:block;width:100%;height:46px;border:1px solid #c9a227;border-radius:23px;background:#fff;color:#8a6a12;font:inherit;font-size:16px;margin:0 0 10px}
+.tr-lock.on{background:#fdf6e3;color:#8a4a12;border-color:#b06a2c}
+.tr-k[readonly]{background:#f3f5f6;color:#5c6a72}
 .tr-res{margin-top:8px;font-size:16px;color:#22343e;line-height:1.4;white-space:pre-wrap}
 
 /* ---- лист «Заметка» ---- */
@@ -2070,15 +2073,16 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   }
   function trRender(){
     var t=trState();
-    var h='<div class="tr-note">Сверху — тот, кого пробуем первым. Галочка — включён. «Авто» — если переводчик не ответил за 4 секунды, берём следующий.</div>';
+    var h='<div class="tr-note">Сверху — тот, кого пробуем первым. Галочка — включён. «Авто» — если переводчик не ответил, берём следующий.</div>';
+    h+='<button class="tr-lock'+(t.frozen?' on':'')+'" id="trLock">'+(t.frozen?'🔓 Разморозить ключи':'🔒 Заморозить ключи')+'</button>';
     t.order.forEach(function(id,ix){
       h+='<div class="tr-row '+(t.on[id]?'on':'off')+'" data-id="'+id+'">'+
          '<span class="tr-chk"></span><span class="nm">'+TRN[id]+(id==='mymemory'?' <span class="st">(без ключа)</span>':'')+'</span>'+
          '<button class="tr-mv" data-up="'+id+'">↑</button><button class="tr-mv" data-dn="'+id+'">↓</button></div>';
-      if(id!=='mymemory')h+='<input class="tr-k" data-k="'+id+'" placeholder="'+(id==='deepl'?'Ключ DeepL (…:fx)':(id==='yandex'?'Ключ Яндекс.Переводчика':'Ключ Google API'))+'" value="'+(t.keys[id]||'')+'">';
-      if(id==='yandex')h+='<input class="tr-k" data-k="yandexFolder" placeholder="ID каталога (folder ID) для Яндекса" value="'+(t.keys.yandexFolder||'')+'">';
+      if(id!=='mymemory')h+='<input class="tr-k" '+(t.frozen?'readonly ':'')+'data-k="'+id+'" placeholder="'+(id==='deepl'?'Ключ DeepL (…:fx)':(id==='yandex'?'Ключ Яндекс.Переводчика':'Ключ Google API'))+'" value="'+(t.keys[id]||'')+'">';
+      if(id==='yandex')h+='<input class="tr-k" '+(t.frozen?'readonly ':'')+'data-k="yandexFolder" placeholder="ID каталога (folder ID) для Яндекса" value="'+(t.keys.yandexFolder||'')+'">';
     });
-    h+='<input class="tr-k" data-k="proxy" placeholder="Адрес прокси для DeepL (необязательно)" value="'+(t.keys.proxy||'')+'">';
+    h+='<input class="tr-k" '+(t.frozen?'readonly ':'')+'data-k="proxy" placeholder="Адрес прокси для DeepL (необязательно)" value="'+(t.keys.proxy||'')+'">';
     h+='<input class="tr-k" id="trWord" placeholder="Контрольное слово" value="'+(t.word||'')+'">';
     h+='<div class="tr-actions"><button class="tr-btn g" id="trTest">Проверить всех</button></div>';
     h+='<div class="tr-res" id="trRes"></div>';
@@ -2094,7 +2098,8 @@ main#tabTrans{top:0;z-index:24;background:#fff}
       if(j<0||j>=t.order.length)return;
       var tmp=t.order[idx];t.order[idx]=t.order[j];t.order[j]=tmp;save();trRender();
     })});
-    b.querySelectorAll('.tr-k[data-k]').forEach(function(inp){inp.addEventListener('change',function(){t.keys[inp.getAttribute('data-k')]=inp.value.trim();save()})});
+    b.querySelectorAll('.tr-k[data-k]').forEach(function(inp){inp.addEventListener('change',function(){if(t.frozen){inp.value=t.keys[inp.getAttribute('data-k')]||'';toast('Ключи заморожены — сначала разморозь');return}t.keys[inp.getAttribute('data-k')]=inp.value.trim();save()})});
+    var lk=document.getElementById('trLock');if(lk)lk.addEventListener('click',function(){t.frozen=t.frozen?0:1;save();trRender();toast(t.frozen?'Ключи заморожены':'Ключи разморожены')});
     var w=document.getElementById('trWord');if(w)w.addEventListener('change',function(){t.word=w.value.trim();save()});
     var tb=document.getElementById('trTest');
     if(tb)tb.addEventListener('click',function(){
