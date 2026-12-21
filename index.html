@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v94 -->
+<!-- версия v95 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -523,6 +523,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 .tr-btn.g{background:#c9a227}
 .tr-lock{display:block;width:100%;height:46px;border:1px solid #c9a227;border-radius:23px;background:#fff;color:#8a6a12;font:inherit;font-size:16px;margin:0 0 10px}
 .tr-lock.on{background:#fdf6e3;color:#8a4a12;border-color:#b06a2c}
+.tr-word{background:#f4f6f7;border-color:#e3e8ea;color:#6b7a82}
 .tr-k[readonly]{background:#f3f5f6;color:#5c6a72}
 .tr-res{margin-top:8px;font-size:16px;color:#22343e;line-height:1.4;white-space:pre-wrap}
 
@@ -2081,9 +2082,9 @@ main#tabTrans{top:0;z-index:24;background:#fff}
          '<button class="tr-mv" data-up="'+id+'">↑</button><button class="tr-mv" data-dn="'+id+'">↓</button></div>';
       if(id!=='mymemory')h+='<input class="tr-k" '+(t.frozen?'readonly ':'')+'data-k="'+id+'" placeholder="'+(id==='deepl'?'Ключ DeepL (…:fx)':(id==='yandex'?'Ключ Яндекс.Переводчика':'Ключ Google API'))+'" value="'+(t.keys[id]||'')+'">';
       if(id==='yandex')h+='<input class="tr-k" '+(t.frozen?'readonly ':'')+'data-k="yandexFolder" placeholder="ID каталога (folder ID) для Яндекса" value="'+(t.keys.yandexFolder||'')+'">';
+      if(id==='deepl')h+='<input class="tr-k" '+(t.frozen?'readonly ':'')+'data-k="proxy" placeholder="Адрес прокси для DeepL (необязательно)" value="'+(t.keys.proxy||'')+'">';
     });
-    h+='<input class="tr-k" '+(t.frozen?'readonly ':'')+'data-k="proxy" placeholder="Адрес прокси для DeepL (необязательно)" value="'+(t.keys.proxy||'')+'">';
-    h+='<input class="tr-k" id="trWord" placeholder="Контрольное слово" value="'+(t.word||'')+'">';
+    h+='<input class="tr-k tr-word" id="trWord" placeholder="Контрольное слово (не блокируется)" value="'+(t.word||'')+'">';
     h+='<div class="tr-actions"><button class="tr-btn g" id="trTest">Проверить всех</button></div>';
     h+='<div class="tr-res" id="trRes"></div>';
     var b=document.getElementById('trBody');b.innerHTML=h;
