@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v83 -->
+<!-- версия v84 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -2076,6 +2076,73 @@ main#tabTrans{top:0;z-index:24;background:#fff}
       });
     });
   }
+
+
+  /* ---- Версия, язык, тема ---- */
+  var VER=(document.documentElement.innerHTML.match(/версия v(\d+)/)||[])[1]||'—';
+  function setStatus(item,v){
+    if(!item)return;
+    if(item.sid&&item.sid!=='user'){var st=acStatuses(item.sid);st[item.idx]=v}
+    else{store.cst=store.cst||{};store.cst[item.idx]=v}
+    save();
+  }
+  function abOpen(){
+    document.getElementById('abVer').textContent='v'+VER;
+    document.getElementById('abLangV').textContent=store.lang==='en'?'English':'Русский';
+    document.getElementById('abThemeV').textContent=store.theme==='dark'?'Тёмная':'Светлая';
+    document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!=='tabAbout'});
+    document.querySelector('header').style.display='none';
+  }
+  document.getElementById('abBack').addEventListener('click',function(){document.getElementById('tabAbout').hidden=true;setTab('settings')});
+  document.getElementById('abLang').addEventListener('click',function(){store.lang=store.lang==='en'?'ru':'en';save();document.getElementById('abLangV').textContent=store.lang==='en'?'English':'Русский';toast(store.lang==='en'?'Язык: English (пока только подпись)':'Язык: Русский')});
+  document.getElementById('abTheme').addEventListener('click',function(){store.theme=store.theme==='dark'?'light':'dark';save();document.getElementById('abThemeV').textContent=store.theme==='dark'?'Тёмная':'Светлая';toast(store.theme==='dark'?'Тёмная тема — в разработке':'Тема: светлая')});
+  document.getElementById('abUpdate').addEventListener('click',function(){
+    toast('Проверяю обновление…');
+    if(navigator.serviceWorker){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()})}
+    setTimeout(function(){location.reload()},900);
+  });
+  document.getElementById('abExport').addEventListener('click',function(){
+    try{
+      var blob=new Blob([JSON.stringify(store)],{type:'application/json'});
+      var url=URL.createObjectURL(blob);
+      var a=document.createElement('a');a.href=url;a.download='notabene-kopiya.json';
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(url)},2000);
+      toast('Копия сохранена в «Загрузки»');
+    }catch(e){toast('Не удалось сохранить: '+e.message)}
+  });
+  document.getElementById('abImport').addEventListener('click',function(){document.getElementById('abFile').click()});
+  document.getElementById('abFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var d=JSON.parse(r.result);
+        if(!d||typeof d!=='object')throw new Error('плохой файл');
+        store=d;save();toast('Восстановлено');setTimeout(function(){location.reload()},600);
+      }catch(e){toast('Файл не подошёл: '+e.message)}
+    };
+    r.readAsText(f);
+  });
+  document.getElementById('abShow').addEventListener('click',function(){
+    var w=document.getElementById('abCopyWrap'),t=document.getElementById('abCopyText');
+    t.value=JSON.stringify(store);
+    w.hidden=false;t.focus();t.select();
+    toast('Вот копия — скопируй и пришли мне в чат');
+  });
+  document.getElementById('abCopyBtn').addEventListener('click',function(){
+    var t=document.getElementById('abCopyText');var txt=t.value;
+    function fallback(){
+      try{t.removeAttribute('readonly');t.focus();t.select();t.setSelectionRange(0,txt.length);var ok=document.execCommand('copy');t.setAttribute('readonly','');toast(ok?'Скопировано':'Не вышло — выдели текст долгим тапом и нажми «Копировать»')}
+      catch(e){toast('Выдели текст долгим тапом и нажми «Копировать»')}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast('Скопировано')},fallback)}else fallback();
+  });
+  document.getElementById('abShare').addEventListener('click',function(){
+    var txt=document.getElementById('abCopyText').value;
+    if(navigator.share){navigator.share({title:'Nota Bene — копия',text:txt}).catch(function(){})}
+    else toast('Нет «Поделиться» — скопируй кнопкой выше');
+  });
 
   function setTab(name){
     for(var k in tabs){document.getElementById(tabs[k]).hidden=(k!==name)}
