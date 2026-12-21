@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v81 -->
+<!-- версия v82 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -504,6 +504,25 @@ main#tabSets{top:0;z-index:24;background:#fff}
 .bs-foot{padding:10px 18px 16px;border-top:1px solid #e8dcc0}
 .bs-pick{width:100%;height:58px;border:0;border-radius:29px;background:#2d5262;color:#fff;font:inherit;font-size:21px}
 
+/* ---- Переводчики ---- */
+main#tabTrans{top:0;z-index:24;background:#fff}
+.tr-body{position:absolute;left:0;right:0;top:62px;bottom:0;overflow:auto;padding:12px 14px 100px}
+.tr-note{font-size:15px;color:#6c7d85;line-height:1.35;margin-bottom:12px}
+.tr-row{display:flex;align-items:center;gap:10px;border:1px solid #e2e7e9;border-radius:12px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.tr-row .nm{font-size:19px;color:#22343e;flex:1}
+.tr-row .st{font-size:13px;color:#8d9aa1}
+.tr-row.off .nm{color:#9aa8ae}
+.tr-chk{width:26px;height:26px;border:1.6px solid #c39a52;border-radius:6px;position:relative;flex:0 0 auto}
+.tr-row.on .tr-chk{background:#2d5262;border-color:#2d5262}
+.tr-row.on .tr-chk::after{content:"";position:absolute;left:7px;top:3px;width:9px;height:15px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(40deg)}
+.tr-mv{width:30px;height:30px;border:0;background:none;color:#2d5262;font-size:18px}
+.tr-k{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:15px;padding:10px 12px;border:1px solid #dfe4e6;border-radius:10px;margin:0 0 8px;outline:none}
+.tr-k::placeholder{color:#9aa8ae}
+.tr-actions{display:flex;gap:8px;margin:12px 0}
+.tr-btn{flex:1;height:50px;border:0;border-radius:25px;background:#2d5262;color:#fff;font:inherit;font-size:17px}
+.tr-btn.g{background:#c9a227}
+.tr-res{margin-top:8px;font-size:16px;color:#22343e;line-height:1.4;white-space:pre-wrap}
+
 /* ---- лист «Заметка» ---- */
 #noteOverlay{position:absolute;left:0;top:0;right:0;bottom:0;z-index:50}
 #noteOverlay .backdrop{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.6)}
@@ -891,9 +910,14 @@ main#tabSets{top:0;z-index:24;background:#fff}
   <div class="st2-list">
     <button class="st2-row" id="stProfiles"><span class="t">Языковые профили</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stModes"><span class="t">Запоминание &amp; Тестирование</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#a53a3a" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
+    <button class="st2-row" id="stTrans"><span class="t">Переводчики</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stRemind"><span class="t">Напоминания и цели</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#a53a3a" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stVer"><span class="t">Версия, язык, тема</span><span class="rf"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 10.4A9.6 9.6 0 0 1 23 7.2M23.2 2.4v5.4h-5.4"/><path d="M22.6 17.6A9.6 9.6 0 0 1 5 20.8M4.8 25.6v-5.4h5.4"/></svg></span></button>
   </div>
+</main>
+<main id="tabTrans" hidden>
+  <div class="st2-head"><button class="b" id="trBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button><h2>Переводчики</h2></div>
+  <div class="tr-body" id="trBody"></div>
 </main>
 <main id="tabAbout" hidden>
   <div class="st2-head"><button class="b" id="abBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button><h2>Версия, язык, тема</h2></div>
@@ -1120,12 +1144,15 @@ main#tabSets{top:0;z-index:24;background:#fff}
   document.getElementById('micDst').addEventListener('click',function(){mic(dst,this)});
 
   document.getElementById('translateBtn').addEventListener('click',function(){
-    if(!src.value.trim()&&!dst.value.trim()){toast('Заполни оба поля: базовый и изучаемый текст');src.focus();return}
-    toast('Перевод не нужен: оба языка русские');
+    var q=document.getElementById('src').value.trim();
+    if(!q){toast('Напиши слово или фразу в первом поле');return}
+    toast('Перевожу…');
+    translate(q,'en').then(function(r){document.getElementById('dst').value=r.text;toast('Перевод: '+TRN[r.src]);save()},
+      function(e){toast('Перевод не вышел: '+((e&&e.message)||'нет связи'))});
+    return;
   });
 
   document.getElementById('dotsSrc').addEventListener('click',function(){toast('Меню: вставить из буфера, очистить, озвучить')});
-  document.getElementById('dotsDst').addEventListener('click',function(){toast('Меню: вставить из буфера, очистить, озвучить')});
 
   var noteOv=document.getElementById('noteOverlay'), noteTa=document.getElementById('noteText'), notePh=document.getElementById('notePh');
   function noteSync(){notePh.hidden=noteTa.value.length>0}
@@ -1976,6 +2003,80 @@ main#tabSets{top:0;z-index:24;background:#fff}
     if(n)n.textContent=wrSetName();
   }
 
+
+  /* ---- Переводчики ---- */
+  var TR_DEF={order:['deepl','yandex','google','mymemory'],on:{deepl:1,yandex:1,google:1,mymemory:0},auto:1,keys:{deepl:'',yandex:'',google:''},word:'принимать решение'};
+  var TRN={deepl:'DeepL',yandex:'Яндекс',google:'Google',mymemory:'MyMemory'};
+  function trState(){if(!store.tr)store.tr=JSON.parse(JSON.stringify(TR_DEF));
+    var t=store.tr;if(!t.keys)t.keys={deepl:'',yandex:'',google:''};if(!t.on)t.on={deepl:1,yandex:1,google:1,mymemory:0};if(!t.order)t.order=TR_DEF.order.slice();
+    return t;}
+  function trKey(){return trState().keys.deepl||''}
+  function trFetch(url,opt,ms){
+    return new Promise(function(res,rej){
+      var c=new AbortController();var to=setTimeout(function(){c.abort();rej(new Error('timeout'))},ms||4000);
+      fetch(url,Object.assign({signal:c.signal},opt||{})).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(res,function(e){clearTimeout(to);rej(e)});
+    });
+  }
+  function trDeepL(text,t){var k=trState().keys.deepl;if(!k)return Promise.reject(new Error('нет ключа'));
+    return trFetch('https://api-free.deepl.com/v2/translate',{method:'POST',headers:{'Authorization':'DeepL-Auth-Key '+k,'Content-Type':'application/x-www-form-urlencoded'},body:'text='+encodeURIComponent(text)+'&target_lang='+(t==='ru'?'RU':'EN')}).then(function(j){return j.translations[0].text});}
+  function trYandex(text,t){var k=trState().keys.yandex;if(!k)return Promise.reject(new Error('нет ключа'));
+    return trFetch('https://translate.yandex.net/api/v1.5/tr.json/translate?key='+encodeURIComponent(k)+'&lang='+(t==='ru'?'en-ru':'ru-en')+'&text='+encodeURIComponent(text)).then(function(j){return (j.text||[]).join(' ')});}
+  function trGoogle(text,t){
+    return trFetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+(t==='ru'?'en':'ru')+'&tl='+(t==='ru'?'ru':'en')+'&dt=t&q='+encodeURIComponent(text)).then(function(j){return j[0].map(function(x){return x[0]}).join('')});}
+  function trMem(text,t){
+    return trFetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+(t==='ru'?'en|ru':'ru|en')).then(function(j){return j.responseData.translatedText});}
+  var TRF={deepl:trDeepL,yandex:trYandex,google:trGoogle,mymemory:trMem};
+  function translate(text,toLang,one){
+    var t=trState();var to=toLang||'en';
+    var list=one?[one]:t.order.filter(function(id){return t.on[id]});
+    var i=0;
+    return new Promise(function(res,rej){
+      function next(err){
+        if(i>=list.length){rej(err||new Error('все переводчики недоступны'));return}
+        var id=list[i++];
+        TRF[id](text,to).then(function(txt){res({text:txt,src:id})},function(e){next(e)});
+      }
+      next();
+    });
+  }
+  function trRender(){
+    var t=trState();
+    var h='<div class="tr-note">Сверху — тот, кого пробуем первым. Галочка — включён. «Авто» — если переводчик не ответил за 4 секунды, берём следующий.</div>';
+    t.order.forEach(function(id,ix){
+      h+='<div class="tr-row '+(t.on[id]?'on':'off')+'" data-id="'+id+'">'+
+         '<span class="tr-chk"></span><span class="nm">'+TRN[id]+(id==='mymemory'?' <span class="st">(без ключа)</span>':'')+'</span>'+
+         '<button class="tr-mv" data-up="'+id+'">↑</button><button class="tr-mv" data-dn="'+id+'">↓</button></div>';
+      if(id!=='mymemory')h+='<input class="tr-k" data-k="'+id+'" placeholder="'+(id==='deepl'?'Ключ DeepL (…:fx)':(id==='yandex'?'Ключ Яндекс.Переводчика':'Ключ Google API'))+'" value="'+(t.keys[id]||'')+'">';
+    });
+    h+='<input class="tr-k" id="trWord" placeholder="Контрольное слово" value="'+(t.word||'')+'">';
+    h+='<div class="tr-actions"><button class="tr-btn g" id="trTest">Проверить всех</button></div>';
+    h+='<div class="tr-res" id="trRes"></div>';
+    var b=document.getElementById('trBody');b.innerHTML=h;
+    b.querySelectorAll('.tr-row').forEach(function(r){r.addEventListener('click',function(e){
+      if(e.target.closest('.tr-mv'))return;
+      var id=r.getAttribute('data-id');t.on[id]=t.on[id]?0:1;save();trRender();
+    })});
+    b.querySelectorAll('.tr-mv').forEach(function(btn){btn.addEventListener('click',function(e){
+      e.stopPropagation();
+      var id=btn.getAttribute('data-up')||btn.getAttribute('data-dn');
+      var idx=t.order.indexOf(id),j=btn.hasAttribute('data-up')?idx-1:idx+1;
+      if(j<0||j>=t.order.length)return;
+      var tmp=t.order[idx];t.order[idx]=t.order[j];t.order[j]=tmp;save();trRender();
+    })});
+    b.querySelectorAll('.tr-k[data-k]').forEach(function(inp){inp.addEventListener('change',function(){t.keys[inp.getAttribute('data-k')]=inp.value.trim();save()})});
+    var w=document.getElementById('trWord');if(w)w.addEventListener('change',function(){t.word=w.value.trim();save()});
+    var tb=document.getElementById('trTest');
+    if(tb)tb.addEventListener('click',function(){
+      var out=document.getElementById('trRes');out.textContent='Проверяю…';
+      var ids=t.order.slice();var lines=[];var done=0;
+      ids.forEach(function(id){
+        var p=TRF[id]?(TRF[id]((t.word||'принимать решение'),'en')):Promise.reject(new Error('нет'));
+        p.then(function(txt){lines.push('✔ '+TRN[id]+': '+txt)},function(e){lines.push('✖ '+TRN[id]+': '+((e&&e.message)||'нет ответа'))})
+         .then(function(){done++;if(done>=ids.length)out.textContent=lines.join('\n')});
+      });
+    });
+  }
+
   function setTab(name){
     for(var k in tabs){document.getElementById(tabs[k]).hidden=(k!==name)}
     var pfx=document.getElementById('tabProfiles'); if(pfx)pfx.hidden=true;
@@ -1998,6 +2099,9 @@ main#tabSets{top:0;z-index:24;background:#fff}
   document.getElementById('acBack').addEventListener('click',function(){document.getElementById('tabAllCards').hidden=true;setTab('sets')});
   document.getElementById('acQ').addEventListener('input',acRender);
   document.getElementById('acStudy').addEventListener('click',function(){store.curSet=AC.setId||'all';save();document.getElementById('tabAllCards').hidden=true;setTab('study')});
+
+  document.getElementById('stTrans').addEventListener('click',function(){trRender();document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!=='tabTrans'});document.querySelector('header').style.display='none'});
+  document.getElementById('trBack').addEventListener('click',function(){document.getElementById('tabTrans').hidden=true;setTab('settings')});
   var navBs=document.querySelectorAll('#nav button');
   for(var i=0;i<navBs.length;i++){
     navBs[i].addEventListener('click',function(e){
