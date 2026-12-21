@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v85 -->
+<!-- версия v86 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -2005,9 +2005,13 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 
 
   /* ---- Переводчики ---- */
-  var TR_DEF={order:['deepl','yandex','google','mymemory'],on:{deepl:1,yandex:1,google:1,mymemory:0},auto:1,keys:{deepl:'',yandex:'',google:''},word:'принимать решение'};
+  var TR_DEF={order:['google','yandex','deepl','mymemory'],on:{deepl:0,yandex:1,google:1,mymemory:0},auto:1,keys:{deepl:'',yandex:'',google:''},word:'принимать решение'};
   var TRN={deepl:'DeepL',yandex:'Яндекс',google:'Google',mymemory:'MyMemory'};
-  function trState(){if(!store.tr)store.tr=JSON.parse(JSON.stringify(TR_DEF));
+  function trState(){
+    if(!store.tr||store.tr.ver!==2){
+      var k=(store.tr&&store.tr.keys)||{};
+      store.tr=JSON.parse(JSON.stringify(TR_DEF));store.tr.keys=k;store.tr.ver=2;
+    }
     var t=store.tr;if(!t.keys)t.keys={deepl:'',yandex:'',google:''};if(!t.on)t.on={deepl:1,yandex:1,google:1,mymemory:0};if(!t.order)t.order=TR_DEF.order.slice();
     return t;}
   function trKey(){return trState().keys.deepl||''}
