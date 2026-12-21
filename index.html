@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v86 -->
+<!-- версия v87 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -2005,7 +2005,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 
 
   /* ---- Переводчики ---- */
-  var TR_DEF={order:['google','yandex','deepl','mymemory'],on:{deepl:0,yandex:1,google:1,mymemory:0},auto:1,keys:{deepl:'',yandex:'',google:''},word:'принимать решение'};
+  var TR_DEF={order:['google','yandex','deepl','mymemory'],on:{deepl:0,yandex:1,google:1,mymemory:0},auto:1,keys:{deepl:'',yandex:'',google:'',proxy:''},word:'принимать решение'};
   var TRN={deepl:'DeepL',yandex:'Яндекс',google:'Google',mymemory:'MyMemory'};
   function trState(){
     if(!store.tr||store.tr.ver!==2){
@@ -2021,8 +2021,18 @@ main#tabTrans{top:0;z-index:24;background:#fff}
       fetch(url,Object.assign({signal:c.signal},opt||{})).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(res,function(e){clearTimeout(to);rej(e)});
     });
   }
-  function trDeepL(text,t){var k=trState().keys.deepl;if(!k)return Promise.reject(new Error('нет ключа'));
-    return trFetch('https://api-free.deepl.com/v2/translate',{method:'POST',headers:{'Authorization':'DeepL-Auth-Key '+k,'Content-Type':'application/x-www-form-urlencoded'},body:'text='+encodeURIComponent(text)+'&target_lang='+(t==='ru'?'RU':'EN')}).then(function(j){return j.translations[0].text});}
+  function trDeepL(text,t){
+    var stt=trState(),k=stt.keys.deepl,px=(stt.keys.proxy||'').trim();
+    if(!k)return Promise.reject(new Error('нет ключа'));
+    var lang=(t==='ru'?'RU':'EN');
+    if(px){
+      return trFetch(px,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:k,text:text,target:lang})},6000).then(function(j){
+        if(j&&j.translations&&j.translations[0])return j.translations[0].text;
+        throw new Error((j&&j.message)||'прокси не ответил');
+      });
+    }
+    return trFetch('https://api-free.deepl.com/v2/translate',{method:'POST',headers:{'Authorization':'DeepL-Auth-Key '+k,'Content-Type':'application/x-www-form-urlencoded'},body:'text='+encodeURIComponent(text)+'&target_lang='+lang}).then(function(j){return j.translations[0].text});
+  }
   function trYandex(text,t){var k=trState().keys.yandex;if(!k)return Promise.reject(new Error('нет ключа'));
     return trFetch('https://translate.yandex.net/api/v1.5/tr.json/translate?key='+encodeURIComponent(k)+'&lang='+(t==='ru'?'en-ru':'ru-en')+'&text='+encodeURIComponent(text)).then(function(j){return (j.text||[]).join(' ')});}
   function trGoogle(text,t){
@@ -2052,6 +2062,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
          '<button class="tr-mv" data-up="'+id+'">↑</button><button class="tr-mv" data-dn="'+id+'">↓</button></div>';
       if(id!=='mymemory')h+='<input class="tr-k" data-k="'+id+'" placeholder="'+(id==='deepl'?'Ключ DeepL (…:fx)':(id==='yandex'?'Ключ Яндекс.Переводчика':'Ключ Google API'))+'" value="'+(t.keys[id]||'')+'">';
     });
+    h+='<input class="tr-k" data-k="proxy" placeholder="Адрес прокси для DeepL (необязательно)" value="'+(t.keys.proxy||'')+'">';
     h+='<input class="tr-k" id="trWord" placeholder="Контрольное слово" value="'+(t.word||'')+'">';
     h+='<div class="tr-actions"><button class="tr-btn g" id="trTest">Проверить всех</button></div>';
     h+='<div class="tr-res" id="trRes"></div>';
