@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v84 -->
+<!-- версия v85 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -2247,9 +2247,12 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     var w=window.innerWidth;
     var ins=safeInsets();
     var stand=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
-    if(stand&&ins.b<10)ins.b=48;
-    if(stand&&ins.t<6)ins.t=24;
-    var h=stand?(window.screen.height||window.innerHeight):window.innerHeight;
+    var h=window.innerHeight;
+    if(stand){
+      var full=(window.screen&&Math.abs(h-window.screen.height)<150);
+      if(!full){ins.t=0;ins.b=0}
+      else{if(ins.t<6)ins.t=24;if(ins.b<10)ins.b=48}
+    } else {ins.t=0;ins.b=0}
     var availH=Math.max(200,h-ins.t-ins.b);
     if(!force && baseW && w===baseW){return}
     baseH=availH; baseW=w;
