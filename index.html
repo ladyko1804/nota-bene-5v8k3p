@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v100 -->
+<!-- версия v101 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -321,6 +321,15 @@ main#tabWalkSet, main#tabWalk{top:0;bottom:0;z-index:40}
 .pe-del{width:66px;height:54px;border-radius:12px;background:#d2624a;color:#fff;display:flex;align-items:center;justify-content:center}
 .pe-del svg{width:26px;height:28px}
 .pe-save{flex:1;height:54px;border-radius:12px;background:#2d5262;color:#fff;font-size:18px}
+.pe-chev{width:15px;height:9px;margin-left:auto;color:#8b9aa3;flex:0 0 15px}
+.pe-chk{display:flex;align-items:center;gap:12px;margin:22px 4px 0;font-size:18px;color:#26343c}
+.pe-chk input{position:absolute;opacity:0;width:0;height:0}
+.pe-box{width:22px;height:22px;border:1.5px solid #b9c6cc;border-radius:5px;flex:0 0 22px;position:relative;background:#fff}
+.pe-chk input:checked+.pe-box{background:#2d5262;border-color:#2d5262}
+.pe-chk input:checked+.pe-box:after{content:'';position:absolute;left:6px;top:2px;width:6px;height:12px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(40deg)}
+.pe-cancel{flex:1;height:54px;color:#9aa8ae;font-size:18px;background:none}
+.pe-card.pe-dup{padding:26px 22px 20px}
+.pe-ok{display:block;width:100%;height:50px;margin-top:22px;border-radius:10px;background:#2d5262;color:#fff;font-size:18px}
 .pe-ov{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(15,35,45,.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:22px}
 .pe-card{background:#fff;border-radius:18px;width:100%;max-width:320px;padding:24px 20px 16px;text-align:center}
 .pe-conf-ico{color:#8fa3ad;display:flex;justify-content:center;margin-bottom:10px}
@@ -985,22 +994,30 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 <main id="tabProfileEdit" hidden>
   <div class="st2-head">
     <button class="b" id="peBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button>
-    <h2>Языковой профиль</h2>
+    <h2 id="peTitle">Языковой профиль</h2>
   </div>
   <div class="pe-wrap">
     <div class="pe-name" id="peName">Ru-Ru</div>
     <div class="pe-stats" id="peStats"></div>
     <div class="pe-label">Базовый (родной) язык</div>
-    <button class="pe-field" id="peBase"><span class="fl" id="peBaseF">🇷🇺</span><span id="peBaseT">Русский (ru)</span></button>
+    <button class="pe-field" id="peBase"><span class="fl" id="peBaseF">🇷🇺</span><span id="peBaseT">Русский (ru)</span><svg class="pe-chev" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.4 1.4 7 6.6l5.6-5.2"/></svg></button>
     <div class="pe-label">Изучаемый язык</div>
-    <button class="pe-field" id="peLearn"><span class="fl" id="peLearnF">🇬🇧</span><span id="peLearnT">Английский (en)</span></button>
+    <button class="pe-field" id="peLearn"><span class="fl" id="peLearnF">🇬🇧</span><span id="peLearnT">Английский (en)</span><svg class="pe-chev" viewBox="0 0 14 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.4 1.4 7 6.6l5.6-5.2"/></svg></button>
+    <label class="pe-chk" id="peChkWrap"><input type="checkbox" id="peChk" checked><span class="pe-box"></span><span>Сделать профиль активным</span></label>
     <div class="pe-bottom">
+      <button class="pe-cancel" id="peCancel">Отмена</button>
       <button class="pe-del" id="peDel" aria-label="Удалить профиль"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.6h6V7M6.6 7l1 15.4h8.8l1-15.4M10 11v8M14 11v8"/></svg></button>
-      <button class="pe-save" id="peSave">Сохранить</button>
+      <button class="pe-save" id="peSave">✓ Сохранить</button>
     </div>
   </div>
 </main>
 <div id="pePickOv" class="pe-ov" hidden><div class="lp-sheet" id="pePickSheet"></div></div>
+<div id="peDupOv" class="pe-ov" hidden>
+  <div class="pe-card pe-dup">
+    <div class="pe-conf-txt" id="peDupTxt">Языковой профиль с текущей языковой парой уже существует</div>
+    <button class="pe-ok" id="peDupOk">OK</button>
+  </div>
+</div>
 <div id="peConfOv" class="pe-ov" hidden>
   <div class="pe-card">
     <div class="pe-conf-ico"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.6h6V7M6.6 7l1 15.4h8.8l1-15.4M10 11v8M14 11v8"/></svg></div>
@@ -1574,17 +1591,23 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   function peNavOn(){var nb=document.querySelectorAll('#nav button');for(var i=0;i<nb.length;i++)nb[i].classList.toggle('on',nb[i].getAttribute('data-tab')==='settings')}
   function peRender(){
     var cards=(store.set||[]),words=cards.filter(function(c){return (c.ru||'').indexOf(' ')<0}).length,active=(store.profile===PE.id);
+    document.getElementById('peTitle').textContent=PE.isNew?'Новый профиль':'Языковой профиль';
     document.getElementById('peName').textContent=LANG[PE.b].c+'-'+LANG[PE.t].c;
     document.getElementById('peStats').innerHTML='<span>Карточек<b>'+(active?cards.length:0)+'</b></span> <span>Слов<b>'+(active?words:0)+'</b></span> <span>Фраз<b>'+(active?cards.length-words:0)+'</b></span>';
+    document.getElementById('peName').style.display=PE.isNew?'none':'block';
+    document.getElementById('peStats').style.display=PE.isNew?'none':'block';
+    document.getElementById('peChkWrap').style.display=PE.isNew?'flex':'none';
+    document.getElementById('peCancel').style.display=PE.isNew?'block':'none';
+    document.getElementById('peDel').style.display=PE.isNew?'none':'flex';
     document.getElementById('peBaseF').textContent=LANG[PE.b].f;
     document.getElementById('peBaseT').textContent=LANG[PE.b].n+' ('+PE.b+')';
     document.getElementById('peLearnF').textContent=LANG[PE.t].f;
     document.getElementById('peLearnT').textContent=LANG[PE.t].n+' ('+PE.t+')';
-    document.getElementById('peDel').style.display=PE.isNew?'none':'flex';
   }
   function peOpen(id){
     var pr=id?pfGet().filter(function(x){return x.id===id})[0]:null;
     if(pr){PE.id=pr.id;PE.b=pr.b;PE.t=pr.t;PE.isNew=false}else{PE.id=null;PE.b='ru';PE.t='en';PE.isNew=true}
+    var ck=document.getElementById('peChk');if(ck)ck.checked=true;
     peRender();
     document.getElementById('tabProfiles').hidden=true;
     document.getElementById('tabSettings').hidden=true;
@@ -1609,14 +1632,17 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   document.getElementById('peLearn').addEventListener('click',function(){lpOpen('t')});
   document.getElementById('pePickOv').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
   document.getElementById('peBack').addEventListener('click',function(){peClose()});
+  document.getElementById('peCancel').addEventListener('click',function(){peClose()});
+  document.getElementById('peDupOk').addEventListener('click',function(){document.getElementById('peDupOv').hidden=true});
   document.getElementById('peSave').addEventListener('click',function(){
     var list=pfGet();
-    if(list.some(function(x){return x.b===PE.b&&x.t===PE.t&&x.id!==PE.id})){toast('Такой профиль уже есть');return}
+    if(list.some(function(x){return x.b===PE.b&&x.t===PE.t&&x.id!==PE.id})){document.getElementById('peDupOv').hidden=false;return}
     if(PE.isNew){
       var base=PE.b+'-'+PE.t,id=base,n=2;
       while(list.some(function(x){return x.id===id})){id=base+'-'+n;n++}
       list.push({id:id,b:PE.b,t:PE.t});
-      if(!store.profile)store.profile=id;
+      var ck2=document.getElementById('peChk');
+      if((ck2&&ck2.checked)||!store.profile)store.profile=id;
     } else {
       var pr=list.filter(function(x){return x.id===PE.id})[0];
       if(pr){pr.b=PE.b;pr.t=PE.t}
