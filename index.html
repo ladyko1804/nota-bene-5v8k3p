@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v107 -->
+<!-- версия v108 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -2430,6 +2430,8 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   document.getElementById('abBack').addEventListener('click',function(){document.getElementById('tabAbout').hidden=true;setTab('settings')});
   document.getElementById('abLang').addEventListener('click',function(){store.lang=store.lang==='en'?'ru':'en';save();document.getElementById('abLangV').textContent=store.lang==='en'?'English':'Русский';toast(store.lang==='en'?'Язык: English (пока только подпись)':'Язык: Русский')});
   document.getElementById('abTheme').addEventListener('click',function(){store.theme=store.theme==='dark'?'light':'dark';save();document.getElementById('abThemeV').textContent=store.theme==='dark'?'Тёмная':'Светлая';toast(store.theme==='dark'?'Тёмная тема — в разработке':'Тема: светлая')});
+  var _abr=document.getElementById('abRefresh');
+  if(_abr)_abr.addEventListener('click',function(){location.reload();});
   document.getElementById('abUpdate').addEventListener('click',function(){
     toast('Проверяю обновление…');
     if(navigator.serviceWorker){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()})}
