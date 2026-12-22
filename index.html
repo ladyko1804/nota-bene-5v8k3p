@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v110 -->
+<!-- версия v111 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -1216,7 +1216,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   grow(src);grow(dst);
 
   var tt;
-  function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2200)}
+  function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);var _ms=/Яндекс\.Диске|Диск:|Отправляю|Собираю/.test(msg)?8000:2200;tt=setTimeout(function(){t.classList.remove('show')},_ms)}
 
   function bindClear(btn,el){btn.addEventListener('click',function(){el.value='';persist();el.focus()})}
   bindClear(document.getElementById('clearSrc'),src);
