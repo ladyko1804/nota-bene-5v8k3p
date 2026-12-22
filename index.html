@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v106 -->
+<!-- версия v107 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -2435,7 +2435,23 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     if(navigator.serviceWorker){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()})}
     setTimeout(function(){location.reload()},900);
   });
+  
+function ydToken(){try{return localStorage.getItem('ya_disk_token')||''}catch(e){return ''}}
+function ydName(app){var d=new Date(),p=function(n){return (n<10?'0':'')+n};return app+'_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+'.json';}
+function ydSave(name,txt){
+  var tok=ydToken(); if(!tok) return Promise.reject(new Error('нет токена'));
+  var dir='/МойАгент_бэкап/Приложения'; var H={Authorization:'OAuth '+tok};
+  function jerr(r,what){ return r.text().then(function(t){var m='';try{m=JSON.parse(t).message||''}catch(e){m=String(t).slice(0,120)}throw new Error(what+' ['+r.status+'] '+(m||''));});}
+  return fetch('https://cloud-api.yandex.net/v1/disk/resources?path='+encodeURIComponent(dir),{method:'PUT',headers:H})
+    .then(function(r){ if(r.status===409||r.ok)return; return jerr(r,'папка'); })
+    .then(function(){ return fetch('https://cloud-api.yandex.net/v1/disk/resources/upload?overwrite=true&path='+encodeURIComponent(dir+'/'+name),{headers:H}); })
+    .then(function(r){ if(!r.ok)return jerr(r,'ссылка'); return r.json(); })
+    .then(function(j){ if(!j||!j.href)throw new Error('нет ссылки'); return fetch(j.href,{method:'PUT',body:txt}); })
+    .then(function(r){ if(!r.ok)throw new Error('загрузка ['+r.status+']'); return name; });
+}
+
   document.getElementById('abExport').addEventListener('click',function(){
+    if(ydToken()){ var yn=ydName('NotaBene'); toast('Отправляю на Яндекс.Диск…'); ydSave(yn,JSON.stringify(store)).then(function(nm){toast('На Яндекс.Диске: '+nm);}).catch(function(e){toast('Диск: '+e.message);}); return; }
     try{
       var blob=new Blob([JSON.stringify(store)],{type:'application/json'});
       var url=URL.createObjectURL(blob);
