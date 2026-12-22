@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v104 -->
+<!-- версия v105 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -2449,8 +2449,8 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   });
 
   function setTab(name){
+    var allM=document.querySelectorAll('main');for(var q=0;q<allM.length;q++)allM[q].hidden=true;
     for(var k in tabs){document.getElementById(tabs[k]).hidden=(k!==name)}
-    var pfx=document.getElementById('tabProfiles'); if(pfx)pfx.hidden=true;
     var bs=document.querySelectorAll('#nav button');
     for(var i=0;i<bs.length;i++){bs[i].classList.toggle('on',bs[i].getAttribute('data-tab')===name)}
     var hdr=document.querySelector('header');
