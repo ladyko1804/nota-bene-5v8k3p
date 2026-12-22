@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v101 -->
+<!-- версия v102 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -1546,14 +1546,21 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 
 
   /* ---------- Языковые профили ---------- */
-  var LANG={ru:{n:'Русский',f:'🇷🇺',c:'Ru'},en:{n:'Английский',f:'🇬🇧',c:'En'},it:{n:'Итальянский',f:'🇮🇹',c:'It'},la:{n:'Латинский',f:'🏳️',c:'La'}};
+  var LANG={ru:{n:'Русский',f:'🇷🇺',c:'Ru'},en:{n:'Английский',f:'🇬🇧',c:'En'},it:{n:'Итальянский',f:'🇮🇹',c:'It'},la:{n:'Латинский',f:'🇻🇦',c:'La'}};
   var DEF_PROFILES=[
     {id:'ru-ru',b:'ru',t:'ru'},{id:'ru-en',b:'ru',t:'en'},{id:'en-ru',b:'en',t:'ru'},
-    {id:'ru-it',b:'ru',t:'it'},{id:'it-ru',b:'it',t:'ru'},{id:'en-it',b:'en',t:'it'}
+    {id:'ru-it',b:'ru',t:'it'},{id:'it-ru',b:'it',t:'ru'},{id:'en-it',b:'en',t:'it'},
+    {id:'ru-la',b:'ru',t:'la'},{id:'en-la',b:'en',t:'la'},{id:'it-la',b:'it',t:'la'}
   ];
   function pfGet(){
     if(!store.profiles)store.profiles=JSON.parse(JSON.stringify(DEF_PROFILES));
     if(!store.profile)store.profile='ru-ru';
+    if(store.pfMig!==2){
+      DEF_PROFILES.forEach(function(d){
+        if(!store.profiles.some(function(x){return x.b===d.b&&x.t===d.t}))store.profiles.push({id:d.id,b:d.b,t:d.t});
+      });
+      store.pfMig=2;save();
+    }
     return store.profiles;
   }
   function pfRender(){
