@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v103 -->
+<!-- версия v104 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -309,6 +309,10 @@ main#tabWalkSet, main#tabWalk{top:0;bottom:0;z-index:40}
 .st2-row .rf{margin-left:auto;width:42px;height:42px;border-radius:8px;background:#a83b3b;color:#fff;display:flex;align-items:center;justify-content:center}
 .st2-row .rf svg{width:28px;height:28px}
 #tabProfiles{position:absolute;left:0;top:0;right:0;bottom:0;z-index:25;background:#fff}
+#tabHow3{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.hw-text{padding:14px 18px 26px;font-size:16.5px;line-height:1.5;color:#26343c;overflow:auto}
+.hw-text p{margin:0 0 14px}
+.hw-text b{font-weight:500;color:#1c2b33}
 .pl-body{padding:0 0 24px}
 .pl-sec{padding:14px 16px 8px;border-bottom:8px solid #f4f1e8}
 .pl-lbl{font-size:15.5px;color:#3b4b53;margin-bottom:2px}
@@ -972,6 +976,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     <button class="st2-row" id="stModes"><span class="t">Запоминание &amp; Тестирование</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#a53a3a" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stTrans"><span class="t">Переводчики</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stRemind"><span class="t">Напоминания и цели</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#a53a3a" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
+    <button class="st2-row" id="stHow"><span class="t">Как учить</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stVer"><span class="t">Версия, язык, тема</span><span class="rf"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 10.4A9.6 9.6 0 0 1 23 7.2M23.2 2.4v5.4h-5.4"/><path d="M22.6 17.6A9.6 9.6 0 0 1 5 20.8M4.8 25.6v-5.4h5.4"/></svg></span></button>
   </div>
 </main>
@@ -1008,6 +1013,24 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 </main>
 
 
+<main id="tabHow" hidden>
+  <div class="st2-head"><button class="b" id="hwBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button><h2>Как учить</h2></div>
+  <div class="st2-list">
+    <button class="st2-row" id="hw3"><span class="t">Как учить 3 языка</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
+  </div>
+</main>
+<main id="tabHow3" hidden>
+  <div class="st2-head"><button class="b" id="h3Back" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button><h2>Как учить 3 языка</h2></div>
+  <div class="hw-text" id="hwText">
+    <p><b>Главное.</b> Активный профиль в Nota Bene один. Английский — каждый день, он для работы. Итальянский и латынь добавляются только после дневной нормы английского.</p>
+    <p><b>Этап 1. Только английский (недели 1–4).</b> Профиль Ru-En. Ежедневно 15–20 минут: 5 мин «Пишем», 5 мин «Выбираю», 5 мин «На слух» или «Учить на ходу». 2–3 новых сета в неделю. Идти дальше, когда в «Пишем» 80% и больше правильных 5 дней из 7 две недели подряд.</p>
+    <p><b>Этап 2. Английский + итальянский (с 5-й недели).</b> Английский остаётся ежедневным. Итальянский — 2 раза в неделю по 10 минут, после английского, в лёгких режимах («Выбираю», «На слух»). Профиль менять не чаще раза в неделю.</p>
+    <p><b>Когда добавлять итальянский:</b> 1) английский 5 дней из 7 две недели подряд; 2) есть стабильные свободные 10–15 минут в день; 3) в «Сложно» не висят старые карточки.</p>
+    <p><b>Этап 3. Латынь.</b> Не раньше чем через 3–4 недели после итальянского и когда итальянские карточки уже узнаются в тексте. 1 раз в неделю 5–10 минут: крылатые выражения, термины, корни слов. Не в один день с итальянским — они похожи, легко путать.</p>
+    <p><b>Если стало тяжело:</b> в «Пишем» больше половины ошибок или не хочется открывать приложение — сократить до 5 минут и только «На слух». Не бросать совсем: один сет на «Знаю» лучше, чем ноль.</p>
+    <p><b>График на неделю:</b> пн–пт — английский 15–20 минут; вт и чт — плюс итальянский 10 минут; вс — латынь 5–10 минут; сб — отдых или только «Учить на ходу».</p>
+  </div>
+</main>
 <main id="tabPlan" hidden>
   <div class="st2-head">
     <button class="b" id="plBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button>
@@ -1607,6 +1630,11 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   function pfOpen(){pfRender();document.getElementById('tabProfiles').hidden=false;document.getElementById('tabSettings').hidden=true;document.querySelector('header').style.display='none';var nb=document.querySelectorAll('#nav button');for(var i=0;i<nb.length;i++)nb[i].classList.toggle('on',nb[i].getAttribute('data-tab')==='settings')}
   document.getElementById('stProfiles').addEventListener('click',pfOpen);
   document.getElementById('stModes').addEventListener('click',msOpen);
+  function hwOpen(id){document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!==id});document.querySelector('header').style.display='none';var nb=document.querySelectorAll('#nav button');for(var i=0;i<nb.length;i++)nb[i].classList.toggle('on',nb[i].getAttribute('data-tab')==='settings')}
+  document.getElementById('stHow').addEventListener('click',function(){hwOpen('tabHow')});
+  document.getElementById('hw3').addEventListener('click',function(){hwOpen('tabHow3')});
+  document.getElementById('hwBack').addEventListener('click',function(){hwOpen('tabSettings')});
+  document.getElementById('h3Back').addEventListener('click',function(){hwOpen('tabHow')});
   document.getElementById('stRemind').addEventListener('click',function(){plOpen()});
   document.getElementById('stVer').addEventListener('click',function(){abOpen()});
   document.getElementById('pfBack').addEventListener('click',function(){document.getElementById('tabProfiles').hidden=true;setTab('settings')});
