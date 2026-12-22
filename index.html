@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v108 -->
+<!-- версия v109 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -977,6 +977,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     <button class="st2-row" id="stTrans"><span class="t">Переводчики</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stRemind"><span class="t">Напоминания и цели</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#a53a3a" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stHow"><span class="t">Как учить</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
+    <button class="st2-row" id="stBackup"><span class="t">Сохранить копию</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stVer"><span class="t">Версия, язык, тема</span><span class="rf"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 10.4A9.6 9.6 0 0 1 23 7.2M23.2 2.4v5.4h-5.4"/><path d="M22.6 17.6A9.6 9.6 0 0 1 5 20.8M4.8 25.6v-5.4h5.4"/></svg></span></button>
   </div>
 </main>
@@ -1656,6 +1657,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   document.getElementById('h3Back').addEventListener('click',function(){hwOpen('tabHow')});
   document.getElementById('stRemind').addEventListener('click',function(){plOpen()});
   document.getElementById('stVer').addEventListener('click',function(){abOpen()});
+  document.getElementById('stBackup').addEventListener('click',function(){ document.getElementById('abExport').click(); });
   document.getElementById('pfBack').addEventListener('click',function(){document.getElementById('tabProfiles').hidden=true;setTab('settings')});
   document.getElementById('pfCreate').addEventListener('click',function(){peOpen(null)});
   document.getElementById('pfList').addEventListener('click',function(e){
