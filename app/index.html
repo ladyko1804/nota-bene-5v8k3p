@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v99 -->
+<!-- версия v100 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -309,6 +309,33 @@ main#tabWalkSet, main#tabWalk{top:0;bottom:0;z-index:40}
 .st2-row .rf{margin-left:auto;width:42px;height:42px;border-radius:8px;background:#a83b3b;color:#fff;display:flex;align-items:center;justify-content:center}
 .st2-row .rf svg{width:28px;height:28px}
 #tabProfiles{position:absolute;left:0;top:0;right:0;bottom:0;z-index:25;background:#fff}
+.pe-wrap{padding:0 16px 20px}
+.pe-name{font-size:27px;font-weight:300;color:#16222a;margin:16px 0 4px}
+.pe-stats{font-size:13.5px;color:#93a1a8;margin:0 0 6px}
+.pe-stats span{display:inline-block;margin-right:18px}
+.pe-stats b{font-weight:400;color:#56707c;margin-left:5px}
+.pe-label{font-size:19px;color:#26343c;text-align:center;margin:18px 0 12px}
+.pe-field{display:flex;align-items:center;gap:12px;width:100%;height:54px;border:1px solid #dfe5e8;border-radius:12px;padding:0 16px;font-size:19px;color:#26343c;background:#fff;text-align:left}
+.pe-field .fl{font-size:22px;line-height:1}
+.pe-bottom{display:flex;gap:14px;margin-top:28px}
+.pe-del{width:66px;height:54px;border-radius:12px;background:#d2624a;color:#fff;display:flex;align-items:center;justify-content:center}
+.pe-del svg{width:26px;height:28px}
+.pe-save{flex:1;height:54px;border-radius:12px;background:#2d5262;color:#fff;font-size:18px}
+.pe-ov{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(15,35,45,.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:22px}
+.pe-card{background:#fff;border-radius:18px;width:100%;max-width:320px;padding:24px 20px 16px;text-align:center}
+.pe-conf-ico{color:#8fa3ad;display:flex;justify-content:center;margin-bottom:10px}
+.pe-conf-ico svg{width:52px;height:56px}
+.pe-conf-txt{font-size:19px;line-height:1.35;color:#25343c}
+.pe-conf-txt .warn{color:#e6a817}
+.pe-conf-btns{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.pe-conf-btns button{font-size:18px;padding:10px 26px;border-radius:10px}
+#peConfNo{color:#9aa8ae}
+#peConfYes{background:#2d5262;color:#fff}
+.lp-sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;z-index:61;padding:6px 0 14px;box-shadow:0 -4px 20px rgba(20,40,50,.25)}
+.lp-row{display:flex;align-items:center;gap:14px;width:100%;padding:16px 22px;font-size:19px;border-bottom:1px solid #eef1f2;text-align:left}
+.lp-row:last-child{border-bottom:0}
+.lp-row.cur{color:#2d5262;font-weight:500}
+.lp-row .fl{font-size:22px}
 .pf-item{padding:8px 16px 10px 48px;position:relative;border-bottom:1px solid #efe6cf}
 .pf-star{position:absolute;left:14px;top:12px;width:26px;height:26px;color:#c9c9c4}
 .pf-star.on{color:#d9a72b}
@@ -955,6 +982,33 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 </main>
 
 
+<main id="tabProfileEdit" hidden>
+  <div class="st2-head">
+    <button class="b" id="peBack" aria-label="Назад"><svg viewBox="0 0 15 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 1.8 2.4 15l10.2 13.2"/></svg></button>
+    <h2>Языковой профиль</h2>
+  </div>
+  <div class="pe-wrap">
+    <div class="pe-name" id="peName">Ru-Ru</div>
+    <div class="pe-stats" id="peStats"></div>
+    <div class="pe-label">Базовый (родной) язык</div>
+    <button class="pe-field" id="peBase"><span class="fl" id="peBaseF">🇷🇺</span><span id="peBaseT">Русский (ru)</span></button>
+    <div class="pe-label">Изучаемый язык</div>
+    <button class="pe-field" id="peLearn"><span class="fl" id="peLearnF">🇬🇧</span><span id="peLearnT">Английский (en)</span></button>
+    <div class="pe-bottom">
+      <button class="pe-del" id="peDel" aria-label="Удалить профиль"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.6h6V7M6.6 7l1 15.4h8.8l1-15.4M10 11v8M14 11v8"/></svg></button>
+      <button class="pe-save" id="peSave">Сохранить</button>
+    </div>
+  </div>
+</main>
+<div id="pePickOv" class="pe-ov" hidden><div class="lp-sheet" id="pePickSheet"></div></div>
+<div id="peConfOv" class="pe-ov" hidden>
+  <div class="pe-card">
+    <div class="pe-conf-ico"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.6h6V7M6.6 7l1 15.4h8.8l1-15.4M10 11v8M14 11v8"/></svg></div>
+    <div class="pe-conf-txt" id="peConfTxt"></div>
+    <div class="pe-conf-btns"><button id="peConfNo">Нет</button><button id="peConfYes">✓ Да</button></div>
+  </div>
+</div>
+
 <nav id="nav">
   <button data-tab="add" class="on">
     <svg viewBox="0 0 26 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
@@ -1475,7 +1529,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 
 
   /* ---------- Языковые профили ---------- */
-  var LANG={ru:{n:'Русский',f:'🇷🇺',c:'Ru'},en:{n:'Английский',f:'🇬🇧',c:'En'},it:{n:'Итальянский',f:'🇮🇹',c:'It'}};
+  var LANG={ru:{n:'Русский',f:'🇷🇺',c:'Ru'},en:{n:'Английский',f:'🇬🇧',c:'En'},it:{n:'Итальянский',f:'🇮🇹',c:'It'},la:{n:'Латинский',f:'🏳️',c:'La'}};
   var DEF_PROFILES=[
     {id:'ru-ru',b:'ru',t:'ru'},{id:'ru-en',b:'ru',t:'en'},{id:'en-ru',b:'en',t:'ru'},
     {id:'ru-it',b:'ru',t:'it'},{id:'it-ru',b:'it',t:'ru'},{id:'en-it',b:'en',t:'it'}
@@ -1507,12 +1561,79 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   document.getElementById('stRemind').addEventListener('click',function(){toast('Напоминания и цели — пришли скрин или видео')});
   document.getElementById('stVer').addEventListener('click',function(){abOpen()});
   document.getElementById('pfBack').addEventListener('click',function(){document.getElementById('tabProfiles').hidden=true;setTab('settings')});
-  document.getElementById('pfCreate').addEventListener('click',function(){toast('Создать профиль — пришли скрин или видео, как это в оригинале')});
+  document.getElementById('pfCreate').addEventListener('click',function(){peOpen(null)});
   document.getElementById('pfList').addEventListener('click',function(e){
     var st=e.target.closest?e.target.closest('[data-star]'):null;
     if(st){store.profile=st.getAttribute('data-star');save();pfRender();var pr=pfGet().filter(function(x){return x.id===store.profile})[0];toast('Профиль: '+LANG[pr.b].c+'-'+LANG[pr.t].c);return}
     var ed=e.target.closest?e.target.closest('[data-edit]'):null;
-    if(ed){toast('Редактирование профиля — пришли скрин')}
+    if(ed){peOpen(ed.getAttribute('data-edit'))}
+  });
+
+  /* ---------- Языковой профиль: редактирование / создание ---------- */
+  var PE={id:null,b:'ru',t:'en',isNew:true,field:'b'};
+  function peNavOn(){var nb=document.querySelectorAll('#nav button');for(var i=0;i<nb.length;i++)nb[i].classList.toggle('on',nb[i].getAttribute('data-tab')==='settings')}
+  function peRender(){
+    var cards=(store.set||[]),words=cards.filter(function(c){return (c.ru||'').indexOf(' ')<0}).length,active=(store.profile===PE.id);
+    document.getElementById('peName').textContent=LANG[PE.b].c+'-'+LANG[PE.t].c;
+    document.getElementById('peStats').innerHTML='<span>Карточек<b>'+(active?cards.length:0)+'</b></span> <span>Слов<b>'+(active?words:0)+'</b></span> <span>Фраз<b>'+(active?cards.length-words:0)+'</b></span>';
+    document.getElementById('peBaseF').textContent=LANG[PE.b].f;
+    document.getElementById('peBaseT').textContent=LANG[PE.b].n+' ('+PE.b+')';
+    document.getElementById('peLearnF').textContent=LANG[PE.t].f;
+    document.getElementById('peLearnT').textContent=LANG[PE.t].n+' ('+PE.t+')';
+    document.getElementById('peDel').style.display=PE.isNew?'none':'flex';
+  }
+  function peOpen(id){
+    var pr=id?pfGet().filter(function(x){return x.id===id})[0]:null;
+    if(pr){PE.id=pr.id;PE.b=pr.b;PE.t=pr.t;PE.isNew=false}else{PE.id=null;PE.b='ru';PE.t='en';PE.isNew=true}
+    peRender();
+    document.getElementById('tabProfiles').hidden=true;
+    document.getElementById('tabSettings').hidden=true;
+    document.getElementById('tabProfileEdit').hidden=false;
+    document.querySelector('header').style.display='none';
+    peNavOn();
+  }
+  function peClose(){document.getElementById('tabProfileEdit').hidden=true;document.getElementById('tabProfileEdit').hidden=true;document.getElementById('tabProfiles').hidden=false;pfRender()}
+  function lpOpen(field){
+    PE.field=field;
+    var h='';
+    ['ru','en','it','la'].forEach(function(k){
+      var cur=(PE[field]===k);
+      h+='<button class="lp-row'+(cur?' cur':'')+'" data-l="'+k+'"><span class="fl">'+LANG[k].f+'</span>'+LANG[k].n+' ('+k+')'+(cur?' ✓':'')+'</button>';
+    });
+    var ov=document.getElementById('pePickOv');
+    document.getElementById('pePickSheet').innerHTML=h;
+    ov.hidden=false;
+    ov.querySelectorAll('.lp-row').forEach(function(r){r.addEventListener('click',function(){PE[PE.field]=r.getAttribute('data-l');ov.hidden=true;peRender()})});
+  }
+  document.getElementById('peBase').addEventListener('click',function(){lpOpen('b')});
+  document.getElementById('peLearn').addEventListener('click',function(){lpOpen('t')});
+  document.getElementById('pePickOv').addEventListener('click',function(e){if(e.target===this)this.hidden=true});
+  document.getElementById('peBack').addEventListener('click',function(){peClose()});
+  document.getElementById('peSave').addEventListener('click',function(){
+    var list=pfGet();
+    if(list.some(function(x){return x.b===PE.b&&x.t===PE.t&&x.id!==PE.id})){toast('Такой профиль уже есть');return}
+    if(PE.isNew){
+      var base=PE.b+'-'+PE.t,id=base,n=2;
+      while(list.some(function(x){return x.id===id})){id=base+'-'+n;n++}
+      list.push({id:id,b:PE.b,t:PE.t});
+      if(!store.profile)store.profile=id;
+    } else {
+      var pr=list.filter(function(x){return x.id===PE.id})[0];
+      if(pr){pr.b=PE.b;pr.t=PE.t}
+    }
+    save();peClose();toast('Профиль сохранён');
+  });
+  document.getElementById('peDel').addEventListener('click',function(){
+    var cards=(store.set||[]).length,active=(store.profile===PE.id);
+    document.getElementById('peConfTxt').innerHTML='<span class="warn">⚠</span> Вы действительно хотите удалить языковой профиль с '+(active?cards:0)+' карточками?<br><br>Подтверждаете?';
+    document.getElementById('peConfOv').hidden=false;
+  });
+  document.getElementById('peConfNo').addEventListener('click',function(){document.getElementById('peConfOv').hidden=true});
+  document.getElementById('peConfYes').addEventListener('click',function(){
+    var list=pfGet();
+    store.profiles=list.filter(function(x){return x.id!==PE.id});
+    if(store.profile===PE.id)store.profile=(store.profiles[0]||{}).id||'';
+    save();document.getElementById('peConfOv').hidden=true;peClose();toast('Профиль удалён');
   });
 
   document.getElementById('bulbBtn').addEventListener('click',function(){toast('Заполни поле и нажми «Перевести»')});
