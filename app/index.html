@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v105 -->
+<!-- версия v106 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -44,7 +44,7 @@ main.screen{display:flex;flex-direction:column;padding-top:14px;bottom:86.2px}
 .c1{height:261.7px;flex:261.7 0 auto;margin-top:0}
 .c2{height:294.1px;flex:294.1 0 auto;margin-top:6.1px}
 
-.lang{position:absolute;left:20.4px;top:17.8px;font-size:17px;line-height:1;color:#b9c1c4}
+.lang{position:absolute;left:20.4px;top:15.4px;font-size:23px;line-height:1;color:#8ea3ac;letter-spacing:.4px}
 .card textarea{position:absolute;left:66px;width:204px;top:9px;height:120px;border:0;outline:0;resize:none;background:transparent;padding:0;font-family:inherit;font-weight:300;font-size:24.4px;line-height:31.2px;color:#26343c;overflow:hidden}
 .card textarea::placeholder{color:#b6bebf;opacity:1}
 .x{position:absolute;left:307.1px;top:35.9px;width:27.5px;height:27.5px;color:#405156}
@@ -627,7 +627,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
 <main class="screen" id="tabAdd">
 
   <section class="card c1">
-    <span class="lang">ru</span>
+    <span class="lang" id="langA">ru</span>
     <textarea id="src" placeholder="Текст на базовом языке" autocomplete="off" autocapitalize="sentences"></textarea>
     <button class="x" id="clearSrc" aria-label="Очистить">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"><path d="M3.5 3.5l17 17M20.5 3.5l-17 17"/></svg>
@@ -662,7 +662,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   </div>
 
   <section class="card c2">
-    <span class="lang">ru</span>
+    <span class="lang" id="langB">ru</span>
     <textarea id="dst" placeholder="Текст на изучаемом языке" autocomplete="off"></textarea>
     <button class="x" id="clearDst" aria-label="Очистить">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5l17 17M20.5 3.5l-17 17"/></svg>
@@ -1274,7 +1274,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     var q=document.getElementById('src').value.trim();
     if(!q){toast('Напиши слово или фразу в первом поле');return}
     toast('Перевожу…');
-    translate(q,'en').then(function(r){document.getElementById('dst').value=r.text;toast('Перевод: '+TRN[r.src]);save()},
+    translate(q,curLangs().t).then(function(r){document.getElementById('dst').value=r.text;toast('Перевод: '+TRN[r.src]);save()},
       function(e){toast('Перевод не вышел: '+((e&&e.message)||'нет связи'))});
     return;
   });
@@ -1611,6 +1611,25 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     }
     return store.profiles;
   }
+  var PROF_KEYS=['set','sets','cst','done','views','vt','vm','score','day','week','month','stt','dl','curSet','curFlt','studySet'];
+  function profBucket(id){store.byProf=store.byProf||{};if(!store.byProf[id])store.byProf[id]={};return store.byProf[id]}
+  function profStash(id){var b=profBucket(id);PROF_KEYS.forEach(function(k){if(store[k]!==undefined)b[k]=store[k];else delete b[k]})}
+  function profLoad(id){var b=profBucket(id);PROF_KEYS.forEach(function(k){if(b[k]!==undefined)store[k]=b[k];else delete store[k]})}
+  function profSwitch(id){
+    if(!id||id===store.profile)return;
+    profStash(store.profile);store.profile=id;profLoad(id);save();
+    addLabels();
+  }
+  function profCounts(id){
+    var src=null;
+    if(id===store.profile)src={set:store.set||[],sets:store.sets||[]};
+    else src=(store.byProf&&store.byProf[id])||{};
+    var arr=(src.set||[]).slice(),n=arr.length,w=0;
+    arr.forEach(function(c){if((c.ru||'').indexOf(' ')<0)w++});
+    var pn=0;
+    (src.sets||[]).forEach(function(st){(st.cards||[]).forEach(function(c){pn++;if((c.ru||'').indexOf(' ')<0)w++})});
+    return {n:n+pn,w:w,p:n+pn-w};
+  }
   function pfRender(){
     var list=pfGet(),cards=(store.set||[]),host=document.getElementById('pfList'),h='';
     var words=cards.filter(function(c){return (c.ru||'').indexOf(' ')<0}).length;
@@ -1622,7 +1641,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
          '<button class="pf-edit" data-edit="'+pr.id+'" aria-label="Изменить"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="4" y="4" width="22" height="22" rx="2"/><path d="M9 21c1-2.4 2.2-3.7 4-4.4l6.4-6.4 2.4 2-6.4 6.4c-.7 1.9-2.3 3-4.4 3.6z"/></svg></button>'+
          '<div class="pf-line"><span>Базовый язык</span><span class="v"><span class="fl">'+LANG[pr.b].f+'</span>'+LANG[pr.b].n+'</span></div>'+
          '<div class="pf-line"><span>Изучаемый язык</span><span class="v"><span class="fl">'+LANG[pr.t].f+'</span>'+LANG[pr.t].n+'</span></div>'+
-         '<div class="pf-stats"><span>Карточек<b>'+(on?cards.length:0)+'</b></span><span>Слов<b>'+(on?words:0)+'</b></span><span>Фраз<b>'+(on?cards.length-words:0)+'</b></span></div>'+
+         (function(){var cn=profCounts(pr.id);return '<div class="pf-stats"><span>Карточек<b>'+cn.n+'</b></span><span>Слов<b>'+cn.w+'</b></span><span>Фраз<b>'+cn.p+'</b></span></div>'})()+
          '</div>';
     });
     host.innerHTML=h;
@@ -1641,7 +1660,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   document.getElementById('pfCreate').addEventListener('click',function(){peOpen(null)});
   document.getElementById('pfList').addEventListener('click',function(e){
     var st=e.target.closest?e.target.closest('[data-star]'):null;
-    if(st){store.profile=st.getAttribute('data-star');save();pfRender();var pr=pfGet().filter(function(x){return x.id===store.profile})[0];toast('Профиль: '+LANG[pr.b].c+'-'+LANG[pr.t].c);return}
+    if(st){var want=st.getAttribute('data-star');if(want!==store.profile){profSwitch(want);pfRender();}var pr=pfGet().filter(function(x){return x.id===store.profile})[0];toast('Профиль: '+LANG[pr.b].c+'-'+LANG[pr.t].c);return}
     var ed=e.target.closest?e.target.closest('[data-edit]'):null;
     if(ed){peOpen(ed.getAttribute('data-edit'))}
   });
@@ -1702,7 +1721,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
       while(list.some(function(x){return x.id===id})){id=base+'-'+n;n++}
       list.push({id:id,b:PE.b,t:PE.t});
       var ck2=document.getElementById('peChk');
-      if((ck2&&ck2.checked)||!store.profile)store.profile=id;
+      if((ck2&&ck2.checked)||!store.profile){if(store.profile)profStash(store.profile);store.profile=id;profLoad(id)}
     } else {
       var pr=list.filter(function(x){return x.id===PE.id})[0];
       if(pr){pr.b=PE.b;pr.t=PE.t}
@@ -1718,7 +1737,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   document.getElementById('peConfYes').addEventListener('click',function(){
     var list=pfGet();
     store.profiles=list.filter(function(x){return x.id!==PE.id});
-    if(store.profile===PE.id)store.profile=(store.profiles[0]||{}).id||'';
+    if(store.profile===PE.id){var nid=(store.profiles[0]||{}).id||'';store.profile=nid;profLoad(nid)}
     save();document.getElementById('peConfOv').hidden=true;peClose();toast('Профиль удалён');
   });
 
@@ -2287,10 +2306,19 @@ main#tabTrans{top:0;z-index:24;background:#fff}
       fetch(url,Object.assign({signal:c.signal},opt||{})).then(function(r){clearTimeout(to);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(res,function(e){clearTimeout(to);rej(e)});
     });
   }
+  function curLangs(){
+    var list=(typeof pfGet==='function'?pfGet():[]),pr=list.filter(function(x){return x.id===store.profile})[0]||list[0]||{b:'ru',t:'en'};
+    return {b:pr.b||'ru',t:pr.t||'en'};
+  }
+  function addLabels(){
+    var p=curLangs(),a=document.getElementById('langA'),b=document.getElementById('langB');
+    if(a)a.textContent=(LANG[p.b]?LANG[p.b].c:'Ru').toLowerCase();
+    if(b)b.textContent=(LANG[p.t]?LANG[p.t].c:'En').toLowerCase();
+  }
   function trDeepL(text,t){
     var stt=trState(),k=stt.keys.deepl,px=(stt.keys.proxy||'').trim();
     if(!k)return Promise.reject(new Error('нет ключа'));
-    var lang=(t==='ru'?'RU':'EN');
+    var lang=((t||curLangs().t)||'en').toUpperCase();
     if(px){
       return trFetch(px,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({key:k,text:text,target:lang})},6000).then(function(j){
         if(j&&j.translations&&j.translations[0])return j.translations[0].text;
@@ -2303,7 +2331,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     var stt=trState(),k=stt.keys.yandex,fid=(stt.keys.yandexFolder||'').trim();
     if(!k)return Promise.reject(new Error('нет ключа'));
     if(!fid)return Promise.reject(new Error('нет ID каталога'));
-    var to=(t==='ru'?'ru':'en'),from=(t==='ru'?'en':'ru');
+    var p2=curLangs(),to=(t||p2.t),from=p2.b;
     var px=(stt.keys.proxy||'').trim();
     if(px){
       return trFetch(px,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({provider:'yandex',key:k,folder:fid,text:text,target:to,source:from})},12000).then(function(j){
@@ -2317,9 +2345,11 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     });
   }
   function trGoogle(text,t){
-    return trFetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+(t==='ru'?'en':'ru')+'&tl='+(t==='ru'?'ru':'en')+'&dt=t&q='+encodeURIComponent(text)).then(function(j){return j[0].map(function(x){return x[0]}).join('')});}
+    var p=curLangs(),to=t||p.t;
+    return trFetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+p.b+'&tl='+to+'&dt=t&q='+encodeURIComponent(text)).then(function(j){return j[0].map(function(x){return x[0]}).join('')});}
   function trMem(text,t){
-    return trFetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+(t==='ru'?'en|ru':'ru|en')).then(function(j){return j.responseData.translatedText});}
+    var p=curLangs();
+    return trFetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+p.b+'|'+(t||p.t)).then(function(j){return j.responseData.translatedText});}
   var TRF={deepl:trDeepL,yandex:trYandex,google:trGoogle,mymemory:trMem};
   function translate(text,toLang,one){
     var t=trState();var to=toLang||'en';
@@ -2460,6 +2490,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
       document.getElementById('back').style.visibility=(name==='add')?'visible':'hidden';
       document.getElementById('bulbBtn').style.visibility=(name==='add')?'visible':'hidden';
     }
+    if(name==='add')addLabels();
     if(name==='result')rsRender();
     if(name==='study')stSetRow();
     if(name==='sets')st3Render();
@@ -2582,6 +2613,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   window.addEventListener('orientationchange',function(){setTimeout(function(){baseH=0;fitStage(true)},180)});
   fitStage(true);
   stage.classList.add('ready');
+  addLabels();
   stSetRow();
   (function(){var sv=document.getElementById('setVer');if(sv)sv.textContent='v'+VER})();
 
