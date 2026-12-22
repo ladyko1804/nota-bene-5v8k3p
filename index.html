@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v96 -->
+<!-- версия v97 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -21,7 +21,8 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior-y:contain;margin:0;padding:0}
 body{background:#fff;color:#26343c;font-family:'Roboto',-apple-system,'Segoe UI',Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden}
-#stage{position:absolute;left:0;top:0;width:390px;height:804px;transform-origin:0 0;background:#fff;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:390px;height:804px;transform-origin:0 0;background:#fff;overflow:hidden;visibility:hidden}
+#stage.ready{visibility:visible}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 svg{display:block}
 [hidden]{display:none!important}
@@ -2303,11 +2304,26 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     stage.style.left=Math.max(0,(w-390*sc)/2)+'px';
     stage.style.top=ins.t+'px';
     stage.style.height=(availH/sc)+'px';
+    curSc=sc;
     document.documentElement.style.overflow='hidden';
   }
-  window.addEventListener('resize',function(){fitStage(false)});
+  var curSc=1;
+  window.addEventListener('resize',function(){
+    if(baseW && window.innerWidth===baseW){
+      var ins2=safeInsets();
+      var st2=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
+      var h2=window.innerHeight, t2=0, b2=0;
+      if(st2){var full2=(window.screen&&Math.abs(h2-window.screen.height)<150);if(full2){t2=ins2.t<6?24:ins2.t;b2=ins2.b<10?48:ins2.b}}
+      var a2=Math.max(200,h2-t2-b2);
+      stage.style.top=t2+'px';
+      stage.style.height=(a2/curSc)+'px';
+      return;
+    }
+    fitStage(false);
+  });
   window.addEventListener('orientationchange',function(){setTimeout(function(){baseH=0;fitStage(true)},180)});
   fitStage(true);
+  stage.classList.add('ready');
   stSetRow();
   (function(){var sv=document.getElementById('setVer');if(sv)sv.textContent='v'+VER})();
 
