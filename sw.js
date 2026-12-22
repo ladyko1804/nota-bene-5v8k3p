@@ -1,4 +1,4 @@
-const C='notabene-v88';
+const C='notabene-v89';
 const ASSETS=['./','./index.html','./manifest.json?v=5','./icon-192.png?v=3','./icon-512.png?v=3','./icon-maskable-512.png?v=3','./icon-180.png?v=3','./icon.svg','./ear.png','./fonts/roboto-cyrillic.woff2','./fonts/roboto-latin.woff2'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(C).then(function(c){return c.addAll(ASSETS)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C}).map(function(k){caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
