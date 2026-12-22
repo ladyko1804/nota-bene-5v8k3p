@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v97 -->
+<!-- версия v98 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -934,6 +934,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     <button class="st2-row" id="abTheme"><span class="t">Тема</span><span class="ab-v" id="abThemeV">Светлая</span></button>
     <button class="st2-row" id="abUpdate"><span class="t">Проверить обновление</span><span class="ab-v">↻</span></button>
     <button class="st2-row" id="abExport"><span class="t">Сохранить копию файлом</span><span class="ab-v">↓</span></button>
+    <div class="st2-row" style="display:block;font-size:13px;color:#7d919c;line-height:1.5" id="abDbg"></div>
     <button class="st2-row" id="abShow"><span class="t">Показать текст копии</span><span class="ab-v">⤢</span></button>
     <button class="st2-row" id="abImport"><span class="t">Восстановить из копии</span><span class="ab-v">↑</span></button>
     <input type="file" id="abFile" accept="application/json,.json" hidden>
@@ -2131,6 +2132,8 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   }
   function abOpen(){
     document.getElementById('abVer').textContent='v'+VER;
+    (function(){var d=document.getElementById('abDbg');if(!d)return;var i=safeInsets();var vv=window.visualViewport||{};var st=stage.getBoundingClientRect();
+      d.textContent='отладка: iw='+window.innerWidth+' ih='+window.innerHeight+' scr='+(window.screen?window.screen.height:'-')+' vvh='+(vv.height?Math.round(vv.height):'-')+' ins='+Math.round(i.t)+'/'+Math.round(i.b)+' sc='+curSc.toFixed(3)+' stage='+Math.round(st.width)+'×'+Math.round(st.height)+' top='+Math.round(st.top)+' bot='+Math.round(st.bottom);})();
     document.getElementById('abLangV').textContent=store.lang==='en'?'English':'Русский';
     document.getElementById('abThemeV').textContent=store.theme==='dark'?'Тёмная':'Светлая';
     document.querySelectorAll('main').forEach(function(m){m.hidden=m.id!=='tabAbout'});
