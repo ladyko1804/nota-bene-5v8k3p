@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v98 -->
+<!-- версия v99 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -2294,15 +2294,12 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     var ins=safeInsets();
     var stand=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
     var h=window.innerHeight;
-    if(stand){
-      var full=(window.screen&&Math.abs(h-window.screen.height)<150);
-      if(!full){ins.t=0;ins.b=0}
-      else{if(ins.t<6)ins.t=24;if(ins.b<10)ins.b=48}
-    } else {ins.t=0;ins.b=0}
+    if(!stand){ins.t=0;ins.b=0}
     var availH=Math.max(200,h-ins.t-ins.b);
     if(!force && baseW && w===baseW){return}
     baseH=availH; baseW=w;
-    var sc=Math.min(w/390, availH/804);
+    var sc=w/390;
+    if(availH/sc < 640){ sc=Math.min(sc, availH/804); }
     stage.style.transform='scale('+sc+')';
     stage.style.left=Math.max(0,(w-390*sc)/2)+'px';
     stage.style.top=ins.t+'px';
@@ -2316,7 +2313,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
       var ins2=safeInsets();
       var st2=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
       var h2=window.innerHeight, t2=0, b2=0;
-      if(st2){var full2=(window.screen&&Math.abs(h2-window.screen.height)<150);if(full2){t2=ins2.t<6?24:ins2.t;b2=ins2.b<10?48:ins2.b}}
+      if(st2){t2=ins2.t;b2=ins2.b}
       var a2=Math.max(200,h2-t2-b2);
       stage.style.top=t2+'px';
       stage.style.height=(a2/curSc)+'px';
