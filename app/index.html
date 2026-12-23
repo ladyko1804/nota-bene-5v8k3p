@@ -12,7 +12,7 @@
 <link rel="icon" href="icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
 <link rel="apple-touch-icon" href="icon-180.png?v=3">
-<!-- версия v106 -->
+<!-- версия v111 -->
 <style>
 html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;}
 
@@ -977,6 +977,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
     <button class="st2-row" id="stTrans"><span class="t">Переводчики</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stRemind"><span class="t">Напоминания и цели</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#a53a3a" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stHow"><span class="t">Как учить</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
+    <button class="st2-row" id="stBackup"><span class="t">Сохранить копию</span><span class="ch"><svg viewBox="0 0 10 18" fill="none" stroke="#8a9aa5" stroke-width="1.6" stroke-linecap="round"><path d="M1.6 1.6 8.4 9l-6.8 7.4"/></svg></span></button>
     <button class="st2-row" id="stVer"><span class="t">Версия, язык, тема</span><span class="rf"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 10.4A9.6 9.6 0 0 1 23 7.2M23.2 2.4v5.4h-5.4"/><path d="M22.6 17.6A9.6 9.6 0 0 1 5 20.8M4.8 25.6v-5.4h5.4"/></svg></span></button>
   </div>
 </main>
@@ -1215,7 +1216,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   grow(src);grow(dst);
 
   var tt;
-  function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2200)}
+  function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);var _ms=/Яндекс\.Диске|Диск:|Отправляю|Собираю/.test(msg)?8000:2200;tt=setTimeout(function(){t.classList.remove('show')},_ms)}
 
   function bindClear(btn,el){btn.addEventListener('click',function(){el.value='';persist();el.focus()})}
   bindClear(document.getElementById('clearSrc'),src);
@@ -1656,6 +1657,7 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   document.getElementById('h3Back').addEventListener('click',function(){hwOpen('tabHow')});
   document.getElementById('stRemind').addEventListener('click',function(){plOpen()});
   document.getElementById('stVer').addEventListener('click',function(){abOpen()});
+  document.getElementById('stBackup').addEventListener('click',function(){ document.getElementById('abExport').click(); });
   document.getElementById('pfBack').addEventListener('click',function(){document.getElementById('tabProfiles').hidden=true;setTab('settings')});
   document.getElementById('pfCreate').addEventListener('click',function(){peOpen(null)});
   document.getElementById('pfList').addEventListener('click',function(e){
@@ -2430,12 +2432,30 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   document.getElementById('abBack').addEventListener('click',function(){document.getElementById('tabAbout').hidden=true;setTab('settings')});
   document.getElementById('abLang').addEventListener('click',function(){store.lang=store.lang==='en'?'ru':'en';save();document.getElementById('abLangV').textContent=store.lang==='en'?'English':'Русский';toast(store.lang==='en'?'Язык: English (пока только подпись)':'Язык: Русский')});
   document.getElementById('abTheme').addEventListener('click',function(){store.theme=store.theme==='dark'?'light':'dark';save();document.getElementById('abThemeV').textContent=store.theme==='dark'?'Тёмная':'Светлая';toast(store.theme==='dark'?'Тёмная тема — в разработке':'Тема: светлая')});
+  var _abr=document.getElementById('abRefresh');
+  if(_abr)_abr.addEventListener('click',function(){location.reload();});
   document.getElementById('abUpdate').addEventListener('click',function(){
     toast('Проверяю обновление…');
     if(navigator.serviceWorker){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()})}
     setTimeout(function(){location.reload()},900);
   });
+  
+function ydToken(){try{return localStorage.getItem('ya_disk_token')||''}catch(e){return ''}}
+function ydName(app){var d=new Date(),p=function(n){return (n<10?'0':'')+n};return app+'_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+'.json';}
+function ydSave(name,txt){
+  var tok=ydToken(); if(!tok) return Promise.reject(new Error('нет токена'));
+  var dir='/МойАгент_бэкап/Копии данных приложений'; var H={Authorization:'OAuth '+tok};
+  function jerr(r,what){ return r.text().then(function(t){var m='';try{m=JSON.parse(t).message||''}catch(e){m=String(t).slice(0,120)}throw new Error(what+' ['+r.status+'] '+(m||''));});}
+  return fetch('https://cloud-api.yandex.net/v1/disk/resources?path='+encodeURIComponent(dir),{method:'PUT',headers:H})
+    .then(function(r){ if(r.status===409||r.ok)return; return jerr(r,'папка'); })
+    .then(function(){ return fetch('https://cloud-api.yandex.net/v1/disk/resources/upload?overwrite=true&path='+encodeURIComponent(dir+'/'+name),{headers:H}); })
+    .then(function(r){ if(!r.ok)return jerr(r,'ссылка'); return r.json(); })
+    .then(function(j){ if(!j||!j.href)throw new Error('нет ссылки'); return fetch(j.href,{method:'PUT',body:txt}); })
+    .then(function(r){ if(!r.ok)throw new Error('загрузка ['+r.status+']'); return name; });
+}
+
   document.getElementById('abExport').addEventListener('click',function(){
+    if(ydToken()){ var yn=ydName('NotaBene'); toast('Отправляю на Яндекс.Диск…'); ydSave(yn,JSON.stringify(store)).then(function(nm){toast('На Яндекс.Диске: '+nm);}).catch(function(e){toast('Диск: '+e.message);}); return; }
     try{
       var blob=new Blob([JSON.stringify(store)],{type:'application/json'});
       var url=URL.createObjectURL(blob);
