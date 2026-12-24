@@ -2434,10 +2434,16 @@ main#tabTrans{top:0;z-index:24;background:#fff}
   document.getElementById('abTheme').addEventListener('click',function(){store.theme=store.theme==='dark'?'light':'dark';save();document.getElementById('abThemeV').textContent=store.theme==='dark'?'Тёмная':'Светлая';toast(store.theme==='dark'?'Тёмная тема — в разработке':'Тема: светлая')});
   var _abr=document.getElementById('abRefresh');
   if(_abr)_abr.addEventListener('click',function(){location.reload();});
+  /* принудительное обновление: сброс кэшей + перезагрузка */
+  async function hardReload(){
+    try{ if("serviceWorker" in navigator){ var rs=await navigator.serviceWorker.getRegistrations(); for(var i=0;i<rs.length;i++){ try{ await rs[i].update(); }catch(e){} } } }catch(e){}
+    try{ if(window.caches&&caches.keys){ var ks=await caches.keys(); for(var j=0;j<ks.length;j++){ try{ await caches.delete(ks[j]); }catch(e){} } } }catch(e){}
+    location.replace(location.pathname+(location.search?'&':'?')+'u='+Date.now());
+  }
+  
   document.getElementById('abUpdate').addEventListener('click',function(){
-    toast('Проверяю обновление…');
-    if(navigator.serviceWorker){navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()})}
-    setTimeout(function(){location.reload()},900);
+    toast('Обновляю…');
+    hardReload();
   });
   
 function ydToken(){try{return localStorage.getItem('ya_disk_token')||''}catch(e){return ''}}
